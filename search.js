@@ -12,6 +12,8 @@
   // atteint SEUIL_INTENTION ; sinon score fusionné log(p) + BETA × BM25, ramené à une probabilité,
   // et réponse si elle atteint SEUIL_FUSION. Valeurs fixées avec tests/eval.mjs.
   var SEUIL_INTENTION = 0.3, BETA = 0.5, SEUIL_FUSION = 0.4;
+  // « Hors sujet » coupe court à la recherche : on l'exige un peu plus sûr (sinon « font is too small » s'y perd).
+  var SEUIL_HORS_SUJET = 0.4;
   // Si le modèle connaît moins de 35 % des n-grammes de la question (« xyz »), on n'écoute que BM25.
   var COUVERTURE_CLASSIFIEUR = 0.35;
   var K1 = 1.2, B = 0.75;  // paramètres classiques de BM25
@@ -277,7 +279,7 @@
   function parFusion(question, l, classes) {
     var top = classes[0];
     var arrondi = function (x) { return Math.round(x * 100) / 100; };
-    if (!parId.get(top.classe).source && top.p >= SEUIL_INTENTION) return { r: depuisClasse(top.classe, l, arrondi(top.p)) };
+    if (!parId.get(top.classe).source && top.p >= (top.classe === 'hors_sujet' ? SEUIL_HORS_SUJET : SEUIL_INTENTION)) return { r: depuisClasse(top.classe, l, arrondi(top.p)) };
     var bm = {}, liste = chercher(question, l, Infinity);
     liste.forEach(function (x) { bm[x.fiche.id] = x.score; });
     var s = classes.map(function (c) { return { classe: c.classe, v: Math.log(c.p) + BETA * (bm[c.classe] || 0) }; });
