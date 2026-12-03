@@ -15,6 +15,10 @@ const TYPES = {
   '.svg': 'image/svg+xml', '.png': 'image/png'
 };
 
+// Même politique de sécurité qu'en ligne : lue dans netlify.toml pour n'en tenir qu'une.
+const CSP = (fs.readFileSync(path.join(RACINE, 'netlify.toml'), 'utf8')
+  .match(/Content-Security-Policy = "([^"]+)"/) || [])[1];
+
 const serveur = http.createServer((req, res) => {
   let nom;
   try {
@@ -31,7 +35,9 @@ const serveur = http.createServer((req, res) => {
     res.writeHead(200, {
       'Content-Type': TYPES[path.extname(nom)],
       'Cache-Control': 'no-cache', // le service worker gère le hors-ligne
-      'X-Content-Type-Options': 'nosniff'
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+      ...(CSP ? { 'Content-Security-Policy': CSP } : {})
     });
     res.end(req.method === 'HEAD' ? undefined : contenu);
   });

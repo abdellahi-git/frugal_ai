@@ -2,3 +2,4 @@ tests/captures/
 .env
 node_modules/
 .impeccable/
+dist/

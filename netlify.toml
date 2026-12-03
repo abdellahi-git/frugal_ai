@@ -1,0 +1,22 @@
+# Déploiement Netlify : seul le dossier dist/ est publié (voir scripts/construire.js).
+[build]
+  command = "node scripts/construire.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Mêmes en-têtes que server.js : tout vient du site lui-même, rien d'extérieur n'est chargé.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Le service worker doit toujours être revérifié, sinon les mises à jour n'arrivent pas.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -84,13 +84,16 @@ async function touche(key, shift = false) {
   await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...p });
 }
 
-const requetes = [];
+const requetes = [], violations = [];
+let csp = null;
 try {
   await connecter();
-  await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Network.enable');
+  await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Network.enable'); await cdp('Log.enable');
   ecouteurs.push(m => {
     if (m.method === 'Network.responseReceived') requetes.push({ url: m.params.response.url, sw: m.params.response.fromServiceWorker });
     if (m.method === 'Network.loadingFailed') requetes.push({ url: '(échec)', sw: false });
+    if (m.method === 'Log.entryAdded' && /Content Security Policy/i.test(m.params.entry.text)) violations.push(m.params.entry.text);
+    if (m.method === 'Network.responseReceived' && m.params.type === 'Document') csp = Object.entries(m.params.response.headers).find(([k]) => k.toLowerCase() === 'content-security-policy')?.[1] || csp;
   });
 
   console.log('1. En ligne');
@@ -168,6 +171,9 @@ try {
   verifier(!(await visible('بدون إنترنت', 'ar')), 'AR sans aucune voix → bouton caché');
   await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier });
   await js(`document.querySelector('[data-lang=fr]').click()`);
+
+  verifier(/default-src 'self'/.test(csp || ''), 'en-tête Content-Security-Policy envoyé');
+  verifier(violations.length === 0, 'aucune violation de CSP' + (violations.length ? ' : ' + violations[0] : ''));
 
   console.log('2. Serveur arrêté (équivalent du mode avion)');
   serveur.kill(); await attendre(300);
