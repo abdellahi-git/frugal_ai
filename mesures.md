@@ -118,3 +118,48 @@ Mesuré par `node tests/navigateur.mjs`. Le serveur est arrêté et le réseau e
 | السلام عليكم | Hors ligne | « مرحبا! أنا مساعد الذكاء الاصطناعي المقتصد. اسألني عن هذا التطبيق … » |
 | merci | Hors ligne | « Avec plaisir ! Avez-vous une autre question ? » |
 | quel temps fait-il ? | Hors sujet | « Je ne peux répondre qu'aux questions sur cet assistant, l'IA frugale, l'accessibilité, l'inclusion numérique et la sécurité en ligne. Je n'ai pas d'information fiable sur ce sujet. » |
+
+## Mode IA générative locale (Ollama, facultatif)
+
+Mesures du 3 décembre 2026, sur le même PC (i5-1235U, 7,7 Go de RAM, sans carte graphique), avec Ollama 0.40.19 et `qwen2.5:1.5b`. Pendant les mesures, VS Code et Edge étaient ouverts : il restait entre 0,5 et 1,6 Go de RAM libre.
+
+Commande : `node tests/comparer-ollama.mjs --froid`. Les 10 questions viennent de `tests/eval.json` (4 FR, 3 EN, 3 AR), donc absentes des données d'entraînement.
+
+### Comparaison
+
+| Mesure | Classifieur + BM25 | IA locale (Ollama) |
+| --- | --- | --- |
+| Temps de réponse moyen (10 questions) | 3,4 ms dans Node (0,1 à 2,3 ms dans le navigateur) | **3,7 s** (médiane 3,2 s, maximum 7,2 s) |
+| 1re réponse | 12 ms (démarrage du moteur JavaScript) | 3,2 s après préchauffage ; 5,7 s si le modèle n'est pas chargé |
+| Préchauffage au démarrage de `server.js` | — | 3,3 s |
+| Mémoire utilisée | 2,6 Mo (index + modèle) | **1,2 Go** (`ollama ps`, contexte de 4 096 jetons) |
+| Taille téléchargée | 101 Ko (gzip), une seule fois | 986 Mo (modèle) + environ 3,4 Go (installation d'Ollama) |
+| Réseau pendant une réponse | aucun | aucun en dehors du PC : 0 connexion d'Ollama hors de 127.0.0.1 |
+| Bonne fiche (10 questions) | **8/10** | 5 réponses rédigées sur 10 ; **4** citent la bonne fiche |
+| Fonctionne sur téléphone ou sur Netlify | oui | non (repli automatique sur classifieur + BM25) |
+
+Les 5 autres questions ont reçu `JE_NE_SAIS_PAS`, un refus libre ou une réponse sans fiche citée. L'application a alors affiché la réponse du classifieur + BM25.
+
+### Réponses côte à côte
+
+| Langue | Question | Attendu | Classifieur + BM25 | IA locale |
+| --- | --- | --- | --- | --- |
+| fr | ça tourne sans wifi ? | k02 | k02 ✓ | refus → réponse locale (3,2 s) |
+| fr | t'es qui toi ? | k01 | k01 ✓ | k01 : « Je suis un assistant virtuel conçu pour répondre à vos questions de manière simple et rapide… » (3,2 s) |
+| fr | comment je fais pour te demander un truc | k03 | Pas sûr + 3 suggestions | refus → réponse locale (2,4 s) |
+| fr | je veux l'anglais | k04 | k04 ✓ | refus → réponse locale (2,6 s) |
+| en | read it out loud please | k05 | k05 ✓ | k05 : « Press the "Listen" button to hear the answer read aloud… » (3,4 s) |
+| en | why did you say you don't know | k06 | k06 ✓ | k06 : « …it responds with "I'm not sure" instead of guessing. » (2,4 s) |
+| en | do you keep my chats | k07 | k19 ✗ | refus → réponse locale (1,9 s) |
+| ar | كيف أضعه على هاتفي | k08 | k08 ✓ | refus → réponse locale (7,2 s) |
+| ar | بدون فأرة كيف أتنقل | k09 | k09 ✓ | k09 : reprise presque mot pour mot de la fiche (5,4 s) |
+| ar | الكتابة صغيرة جدا | k10 | k10 ✓ | **k28 ✗**, avec une phrase inventée sur les couleurs (5,1 s) |
+
+### Ce qu'il faut en retenir
+
+- **Le mode IA locale est 1 000 fois plus lent et 500 fois plus gourmand en mémoire**, pour une précision plus faible sur ces 10 questions. Il reformule les fiches de façon plus naturelle, mais un modèle de 1,5 milliard de paramètres invente encore : sur l'exemple k10, il cite une mauvaise fiche avec une phrase fausse.
+- **Les garde-fous de `server.js` limitent les dégâts** : le modèle ne voit que 3 fiches relues côté serveur, il doit citer l'une d'elles, ses refus sont détectés et le délai est de 15 s. Dans tous les autres cas, c'est la réponse classifieur + BM25 qui s'affiche.
+- **Il reste une erreur que les garde-fous ne voient pas** : une mauvaise fiche citée parmi les 3 passages fournis (k28 ci-dessus).
+- **Sous pression mémoire, le temps explose** : une question en arabe a pris 286 s quand il ne restait que 0,5 Go de RAM libre. Dans l'application, elle aurait été coupée à 15 s, puis remplacée par la réponse locale.
+- **Le mode par défaut reste donc classifieur + BM25.** Le mode IA locale est un bonus pour un PC qui a de la mémoire libre ; il n'est jamais nécessaire.
+- **Wi-Fi coupé** : Ollama tourne sur 127.0.0.1 et n'ouvre aucune connexion vers l'extérieur pendant une réponse (vérifié avec `Get-NetTCPConnection`). Le test en vrai, Wi-Fi coupé, est décrit dans le README. Il n'a pas été fait ici, car couper le Wi-Fi aurait coupé la session de travail.
