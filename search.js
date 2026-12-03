@@ -1,11 +1,19 @@
-/* search.js — Recherche locale BM25 en français, anglais et arabe.
-   Aucune dépendance, aucun appel réseau. Fonctionne dans le navigateur et dans Node (tests). */
+/* search.js — Compréhension locale en français, anglais et arabe : classifieur (classifier.js)
+   puis recherche BM25. Aucune dépendance, aucun appel réseau. Navigateur et Node (tests). */
 (function (global) {
   'use strict';
+
+  var Classifieur = (typeof module === 'object' && module.exports) ? require('./classifier.js') : global.FrugalClassifieur;
 
   // Seuils de réponse, fixés avec tests/eval.mjs (60 questions + 6 hors sujet). En dessous : « pas sûr ».
   var SEUIL = 1.5, COUVERTURE = 0.5;          // cas normal : la moitié des mots de la question trouvés
   var SEUIL_FORT = 3.5, COUVERTURE_MIN = 0.3; // peu de mots trouvés, mais très spécifiques à la fiche
+  // Avec le classifieur : une intention (salutation, hors sujet…) est retenue si sa probabilité
+  // atteint SEUIL_INTENTION ; sinon score fusionné log(p) + BETA × BM25, ramené à une probabilité,
+  // et réponse si elle atteint SEUIL_FUSION. Valeurs fixées avec tests/eval.mjs.
+  var SEUIL_INTENTION = 0.3, BETA = 0.5, SEUIL_FUSION = 0.4;
+  // Si le modèle connaît moins de 35 % des n-grammes de la question (« xyz »), on n'écoute que BM25.
+  var COUVERTURE_CLASSIFIEUR = 0.35;
   var K1 = 1.2, B = 0.75;  // paramètres classiques de BM25
   var LANGUES = ['fr', 'en', 'ar'];
   var ARABE = /[\u0600-\u06ff]/;
@@ -173,12 +181,17 @@
     return meilleur;
   }
 
-  var index = null;
+  var index = null, parId = new Map(), avecClassifieur = false;
 
-  function charger(fiches, dicoSynonymes) {
+  // fiches : knowledge.json (fiches sourcées + réponses des intentions) ; modele : model.json (facultatif).
+  function charger(fiches, dicoSynonymes, modele) {
     if (!Array.isArray(fiches)) throw new Error('knowledge.json doit contenir une liste de fiches');
     var valides = fiches.filter(function (f) { return f && f.id && f.fr && f.source; });
     if (!valides.length) throw new Error('Aucune fiche valide dans knowledge.json');
+    parId = new Map();
+    fiches.forEach(function (f) { if (f && f.id && f.fr) parId.set(f.id, f); });
+    avecClassifieur = !!(modele && Classifieur);
+    if (avecClassifieur) Classifieur.charger(modele);
     chargerSynonymes(dicoSynonymes);
     index = {};
     LANGUES.forEach(function (l) { index[l] = creerIndex(valides, l); });
@@ -188,8 +201,8 @@
   // Langue de la question : écriture arabe → ar ; sinon on compte les mots courants anglais et français.
   // À égalité (ex. « wifi ? »), on garde la langue de l'interface si c'est l'anglais, sinon le français.
   var MARQUEURS = {
-    en: new Set('the is are am do does did can could how what why who where when my your you it this that with without will i me to of'.split(' ')),
-    fr: new Set(normaliser('le la les est sont je tu il que quoi comment pourquoi qui où quand mon ma mes ton ta tes avec sans pas ça un une des du de vous nous').split(' '))
+    en: new Set('the is are am do does did can could how what why who where when my your you it this that with without will i me to of hello hi hey thanks thank bye goodbye please'.split(' ')),
+    fr: new Set(normaliser('le la les est sont je tu il que quoi comment pourquoi qui où quand mon ma mes ton ta tes avec sans pas ça un une des du de vous nous bonjour salut bonsoir coucou merci revoir stp svp').split(' '))
   };
   function detecterLangue(question, defaut) {
     if (ARABE.test(question)) return 'ar';
@@ -242,15 +255,63 @@
       (r.score >= SEUIL_FORT && r.couverture >= COUVERTURE_MIN));
   }
 
+  // Réponse à partir d'une classe : fiche sourcée, ou intention (salutation, aide… et hors sujet).
+  function depuisClasse(id, l, score) {
+    var f = parId.get(id);
+    if (!f) return null;
+    if (f.intention) {
+      return { texte: f[l] || f.fr, source: null, mode: id === 'hors_sujet' ? 'hors-sujet' : 'conversation',
+        score: score, id: id, langue: l };
+    }
+    return { texte: f[l] || f.fr, source: f.source, mode: 'hors-ligne', score: score, id: f.id, langue: l };
+  }
+
+  // Sans classifieur (model.json absent) : BM25 seul, avec ses seuils.
+  function parBM25(question, l) {
+    var bm = chercher(question, l, 3);
+    if (suffisant(bm[0])) return { r: depuisClasse(bm[0].fiche.id, l, Math.round(bm[0].score * 100) / 100), proches: [] };
+    return { r: null, proches: bm.map(function (x) { return x.fiche.id; }), score: bm[0] ? bm[0].score : 0 };
+  }
+
+  // Classifieur + BM25 : probabilités du classifieur, renforcées par les scores BM25 des fiches.
+  function parFusion(question, l, classes) {
+    var top = classes[0];
+    var arrondi = function (x) { return Math.round(x * 100) / 100; };
+    if (!parId.get(top.classe).source && top.p >= SEUIL_INTENTION) return { r: depuisClasse(top.classe, l, arrondi(top.p)) };
+    var bm = {}, liste = chercher(question, l, Infinity);
+    liste.forEach(function (x) { bm[x.fiche.id] = x.score; });
+    var s = classes.map(function (c) { return { classe: c.classe, v: Math.log(c.p) + BETA * (bm[c.classe] || 0) }; });
+    var max = Math.max.apply(null, s.map(function (x) { return x.v; })), total = 0;
+    s.forEach(function (x) { x.v = Math.exp(x.v - max); total += x.v; });
+    s.sort(function (a, b) { return b.v - a.v; });
+    var conf = s[0].v / total;
+    // Réponse si la fusion est assez sûre, ou si BM25 est sûr de lui et désigne la même fiche.
+    if (conf >= SEUIL_FUSION || (suffisant(liste[0]) && liste[0].fiche.id === s[0].classe)) {
+      return { r: depuisClasse(s[0].classe, l, arrondi(conf)) };
+    }
+    return { r: null, proches: s.map(function (x) { return x.classe; }), score: arrondi(conf) };
+  }
+
   // Point d'entrée unique de l'assistant (voir PLAN.md, section 2).
   // langue = langue de l'interface ; la réponse est donnée dans la langue de la question.
+  // Sans réponse assez sûre : « Je ne suis pas sûr » + 3 questions suggérées (les fiches les plus proches).
   function repondre(question, langue) {
     var l = detecterLangue(question, langue);
-    var meilleur = chercher(question, l, 1)[0];
-    var score = meilleur ? Math.round(meilleur.score * 100) / 100 : 0;
-    if (!suffisant(meilleur)) return { texte: INCERTAIN[l], source: null, mode: 'incertain', score: score, langue: l };
-    var f = meilleur.fiche;
-    return { texte: f[l] || f.fr, source: f.source, mode: 'hors-ligne', score: score, id: f.id, langue: l };
+    var vide = !mots(question).length && !String(question).trim();
+    var classes = !vide && avecClassifieur ? Classifieur.predire(question, Infinity) : null;
+    var d = vide ? { r: null, proches: [], score: 0 }
+      : classes && classes.couverture >= COUVERTURE_CLASSIFIEUR ? parFusion(question, l, classes) : parBM25(question, l);
+    if (d.r) return d.r;
+    // Fiches proches : celles de la fusion ou de BM25, sinon celles du classifieur, sinon les premières.
+    var proches = [];
+    d.proches.concat((classes || []).map(function (c) { return c.classe; }), Array.from(parId.keys())).forEach(function (id) {
+      var f = parId.get(id);
+      if (f && f.source && proches.length < 3 && proches.indexOf(f) < 0) proches.push(f);
+    });
+    return { texte: INCERTAIN[l], source: null, mode: 'incertain', score: Math.round(d.score * 100) / 100, langue: l,
+      suggestions: proches.map(function (f) {
+        return { id: f.id, texte: (f.questions && f.questions[l] && f.questions[l][0]) || f[l] };
+      }) };
   }
 
   var api = { charger: charger, chercher: chercher, repondre: repondre, detecterLangue: detecterLangue,

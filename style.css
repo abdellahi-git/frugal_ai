@@ -112,6 +112,9 @@ button {
 .badge-hors-ligne { background: var(--hors-ligne); }
 .badge-en-ligne { background: var(--en-ligne); }
 .badge-incertain { background: var(--erreur); }
+.badge-conversation { background: var(--hors-ligne); }
+.badge-hors-sujet { background: var(--texte-2); }
+.proposer { margin: 0.75rem 0 0.4rem; font-weight: 600; }
 
 .reseau, .intro { color: var(--texte-2); font-size: 0.95rem; }
 .intro { margin: 0; }

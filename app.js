@@ -12,7 +12,8 @@
       label: 'Votre question', exemple: 'Ex. : Ça marche sans Internet ?', envoyer: 'Envoyer',
       pied: "Réponses calculées sur votre appareil. Aucune question n'est enregistrée.",
       vous: 'Vous', assistant: 'Assistant', source: 'Source :', duree: 'Réponse en {ms} ms',
-      modes: { 'hors-ligne': 'Hors ligne', 'incertain': 'Pas sûr' },
+      modes: { 'hors-ligne': 'Hors ligne', 'conversation': 'Hors ligne', 'hors-sujet': 'Hors sujet', 'incertain': 'Pas sûr' },
+      proposer: 'Vous vouliez peut-être demander :',
       ecouter: 'Écouter', arreter: 'Arrêter', ecouterLabel: 'Écouter la réponse',
       reseauOui: 'Réseau : connecté', reseauNon: "Réseau : coupé — l'assistant répond quand même",
       pret: 'Disponible hors ligne', chargement: 'Chargement des fiches…',
@@ -27,7 +28,8 @@
       label: 'Your question', exemple: 'E.g. Does it work without Internet?', envoyer: 'Send',
       pied: 'Answers computed on your device. No question is stored.',
       vous: 'You', assistant: 'Assistant', source: 'Source:', duree: 'Answered in {ms} ms',
-      modes: { 'hors-ligne': 'Offline', 'incertain': 'Not sure' },
+      modes: { 'hors-ligne': 'Offline', 'conversation': 'Offline', 'hors-sujet': 'Off topic', 'incertain': 'Not sure' },
+      proposer: 'Did you mean:',
       ecouter: 'Listen', arreter: 'Stop', ecouterLabel: 'Listen to the answer',
       reseauOui: 'Network: connected', reseauNon: 'Network: off — the assistant still answers',
       pret: 'Available offline', chargement: 'Loading cards…',
@@ -42,7 +44,8 @@
       label: 'سؤالك', exemple: 'مثال: هل يعمل بدون إنترنت؟', envoyer: 'إرسال',
       pied: 'تُحسب الإجابات على جهازك. لا يُحفظ أي سؤال.',
       vous: 'أنت', assistant: 'المساعد', source: 'المصدر:', duree: 'الإجابة في {ms} ميلي ثانية',
-      modes: { 'hors-ligne': 'بدون إنترنت', 'incertain': 'غير متأكد' },
+      modes: { 'hors-ligne': 'بدون إنترنت', 'conversation': 'بدون إنترنت', 'hors-sujet': 'خارج الموضوع', 'incertain': 'غير متأكد' },
+      proposer: 'ربما تقصد:',
       ecouter: 'استمع', arreter: 'إيقاف', ecouterLabel: 'استمع إلى الإجابة',
       reseauOui: 'الشبكة: متصلة', reseauNon: 'الشبكة: مقطوعة — المساعد يجيب رغم ذلك',
       pret: 'متاح بدون إنترنت', chargement: 'جار تحميل البطاقات…',
@@ -137,6 +140,7 @@
     fil.appendChild(li);
   }
 
+  var compteur = 0;
   function messageAssistant(r, duree) {
     var li = element('li', 'message message-assistant' + (r.mode === 'incertain' ? ' message-incertain' : ''));
     li.lang = langue;
@@ -153,6 +157,24 @@
     if (synthese) meta.appendChild(boutonEcouter(r.texte, lr));
     if (r.source) meta.appendChild(ligneSource(r.source));
     li.appendChild(meta);
+    // Pas sûr : 3 questions proches à essayer, dans la langue de la question.
+    if (r.suggestions && r.suggestions.length) {
+      var titre = element('p', 'proposer', TEXTES[lr].proposer);
+      titre.id = 'proposer-' + (++compteur);
+      li.appendChild(titre);
+      var zone = element('div', 'suggestions');
+      zone.setAttribute('role', 'group');
+      zone.setAttribute('aria-labelledby', titre.id);
+      zone.lang = lr;
+      zone.dir = lr === 'ar' ? 'rtl' : 'ltr';
+      r.suggestions.forEach(function (s) {
+        var b = element('button', '', s.texte);
+        b.type = 'button';
+        b.addEventListener('click', function () { envoyer(s.texte); });
+        zone.appendChild(b);
+      });
+      li.appendChild(zone);
+    }
     fil.appendChild(li);
     li.scrollIntoView({ block: 'nearest' });
   }
@@ -245,10 +267,11 @@
     });
   }
 
-  // Les fiches sont indispensables ; sans synonymes, l'assistant marche quand même (un peu moins bien).
-  Promise.all([lireJSON('knowledge.json'), lireJSON('synonymes.json').catch(function () { return undefined; })])
+  // Les fiches sont indispensables ; sans synonymes ni modèle, l'assistant marche quand même (moins bien).
+  var facultatif = function () { return undefined; };
+  Promise.all([lireJSON('knowledge.json'), lireJSON('synonymes.json').catch(facultatif), lireJSON('model.json').catch(facultatif)])
     .then(function (donnees) {
-      window.FrugalAI.charger(donnees[0], donnees[1]);
+      window.FrugalAI.charger(donnees[0], donnees[1], donnees[2]);
       pret = true;
       etatChargement = 'pret';
       champ.disabled = bouton.disabled = false;

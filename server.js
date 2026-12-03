@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const RACINE = __dirname;
 const PORT = Number(process.env.PORT) || 8080;
-const PUBLICS = new Set(['index.html', 'style.css', 'app.js', 'search.js', 'knowledge.json', 'synonymes.json',
+const PUBLICS = new Set(['index.html', 'style.css', 'app.js', 'classifier.js', 'search.js', 'knowledge.json', 'model.json', 'synonymes.json',
   'sw.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png']);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',

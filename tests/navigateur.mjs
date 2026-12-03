@@ -109,7 +109,11 @@ try {
   let r = await demander('Est-ce que ça marche sans Internet ?');
   verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte) && r.source?.includes('MDN'), `réponse FR sourcée (${r.duree})`);
   r = await demander('Quelle est la capitale du Japon ?');
-  verifier(r.badge === 'Pas sûr' && r.texte.startsWith('Je ne suis pas sûr') && !r.source, 'hors sujet → « Je ne suis pas sûr », sans source');
+  verifier(r.badge === 'Hors sujet' && r.texte.startsWith('Je ne peux répondre') && !r.source, 'hors sujet → réponse polie, sans source');
+  r = await demander('xyz');
+  const proposees = await js(`[...document.querySelectorAll('.message-assistant')].pop().querySelectorAll('.suggestions button').length`);
+  verifier(r.badge === 'Pas sûr' && r.texte.startsWith('Je ne suis pas sûr') && !r.source && proposees === 3,
+    `question inconnue → « Je ne suis pas sûr » + ${proposees} questions proposées`);
   await capture('1-fr.png');
 
   await js(`document.querySelector('[data-lang=ar]').click()`);
