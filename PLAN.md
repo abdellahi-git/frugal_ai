@@ -102,6 +102,7 @@ Palette inspirée de la Mauritanie (vert du drapeau, sable, or), avec des contra
 | Badge « en ligne » | Vert | `#15803D` |
 | Badge « hors ligne » | Orange brûlé | `#B45309` |
 | Erreur / « pas sûr » | Rouge | `#B91C1C` |
+| Badge « IA locale » (Ollama) | Violet | `#6D28D9` |
 
 Variables CSS à utiliser :
 
@@ -116,6 +117,7 @@ Variables CSS à utiliser :
   --en-ligne: #15803D;
   --hors-ligne: #B45309;
   --erreur: #B91C1C;
+  --ia-locale: #6D28D9;
 }
 ```
 

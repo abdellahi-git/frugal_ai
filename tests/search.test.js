@@ -186,3 +186,12 @@ test('salutations courtes ou avec fautes', () => {
   }
   assert.strictEqual(IA.repondre('zzz', 'fr').mode, 'incertain'); // le charabia reste « pas sûr »
 });
+
+test('passages pour l’IA locale : jamais pour les intentions ni le hors sujet', () => {
+  const p = q => IA.passages(q, IA.repondre(q, 'fr'));
+  for (const q of ['bonjour', 'merci', 'hello', 'مرحبا', 'quel temps fait-il ?', 'xyz']) assert.deepStrictEqual(p(q), [], q);
+  const ids = p('Ça marche sans Internet ?');
+  assert.strictEqual(ids[0], 'k02');               // la fiche retenue d'abord
+  assert.ok(ids.length <= 3 && new Set(ids).size === ids.length);
+  assert.ok(ids.every(id => /^k\d+$/.test(id)));    // seulement des fiches sourcées
+});

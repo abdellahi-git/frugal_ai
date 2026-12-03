@@ -334,7 +334,22 @@
       }) };
   }
 
-  var api = { charger: charger, chercher: chercher, repondre: repondre, detecterLangue: detecterLangue,
+  // Mode IA générative locale : ids des 3 fiches à confier au modèle pour une réponse r de repondre().
+  // Fiche retenue (ou fiches proches si « pas sûr »), puis meilleures fiches BM25. Intentions et hors sujet : aucune.
+  // « Pas sûr » sans aucun mot trouvé par BM25 (« xyz ») : aucune non plus, le modèle n'y gagnerait rien.
+  function passages(question, r, n) {
+    if (!r || (r.mode !== 'hors-ligne' && r.mode !== 'incertain')) return [];
+    var bm = chercher(question, r.langue, 3).map(function (x) { return x.fiche.id; });
+    if (r.mode === 'incertain' && !bm.length) return [];
+    var ids = [];
+    [r.id].concat((r.suggestions || []).map(function (s) { return s.id; }), bm).forEach(function (id) {
+      var f = parId.get(id);
+      if (f && f.source && ids.length < (n || 3) && ids.indexOf(id) < 0) ids.push(id);
+    });
+    return ids;
+  }
+
+  var api = { charger: charger, chercher: chercher, repondre: repondre, passages: passages, detecterLangue: detecterLangue,
     normaliser: normaliser, mots: mots, racine: racine, distance: distance, SEUIL: SEUIL };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.FrugalAI = api;

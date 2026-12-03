@@ -2,8 +2,10 @@
 // Lancer : node tests/navigateur.mjs        Variable NAVIGATEUR = chemin du navigateur si besoin.
 // 1) en ligne : chargement, question FR, arabe RTL, clavier ; 2) serveur arrêté : la page recharge
 // depuis le cache et l'assistant répond toujours. Captures dans tests/captures/.
+// Ollama est remplacé par un faux (port 11499) : arrêté pendant la partie 1, puis lancé pour la partie 1 b (IA locale).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -24,7 +26,20 @@ function verifier(ok, message) { console.log((ok ? '  ✓ ' : '  ✗ ') + messag
 
 fs.mkdirSync(CAPTURES, { recursive: true });
 const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'frugal-'));
-let serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, PORT } });
+const PORT_OLLAMA = 11499;
+let serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, PORT, OLLAMA_URL: `http://127.0.0.1:${PORT_OLLAMA}` } });
+// Faux Ollama : répond `fausse` après `lenteur` ms et compte les questions reçues.
+const faux = { reponse: 'Oui, même sans réseau. [k02]', lenteur: 600, questions: 0 };
+const fauxOllama = http.createServer((req, res) => {
+  let corps = '';
+  req.on('data', m => { corps += m; });
+  req.on('end', () => {
+    if (req.url === '/api/tags') return res.end(JSON.stringify({ models: [{ name: 'qwen2.5:1.5b' }] }));
+    if (!JSON.parse(corps).messages.length) return res.end('{}');
+    faux.questions++;
+    setTimeout(() => res.end(JSON.stringify({ message: { content: faux.reponse } })), faux.lenteur);
+  });
+});
 const nav = spawn(NAV, ['--headless=new', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${profil}`,
   '--no-first-run', '--window-size=412,900', 'about:blank'], { stdio: 'ignore' });
 
@@ -90,6 +105,20 @@ async function taper(question) {
       source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.meta span:nth-child(2)').textContent };
   })()`);
 }
+// Envoie une question et attend la réponse (l'IA locale répond de façon asynchrone).
+async function demanderEtAttendre(question) {
+  const avant = await js(`document.querySelectorAll('.message-assistant').length`);
+  await js(`(() => { document.getElementById('question').value = ${JSON.stringify(question)};
+    document.getElementById('formulaire').requestSubmit(); })()`);
+  const attente = await js(`!!document.querySelector('.message-attente')`);
+  await jusqua(`document.querySelectorAll('.message-assistant').length > ${avant}`, 20000);
+  const r = await js(`(() => {
+    const m = [...document.querySelectorAll('.message-assistant')].pop();
+    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.badge').textContent,
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.meta span:nth-child(2)').textContent };
+  })()`);
+  return { ...r, attente };
+}
 async function touche(key, shift = false) {
   const p = { key, code: key, windowsVirtualKeyCode: key === 'Tab' ? 9 : 13, modifiers: shift ? 8 : 0 };
   if (key === 'Enter') p.text = String.fromCharCode(13);
@@ -97,14 +126,15 @@ async function touche(key, shift = false) {
   await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...p });
 }
 
-const requetes = [], violations = [], consoleInfos = [];
+const requetes = [], violations = [], consoleInfos = [], urls = new Map();
 let csp = null;
 try {
   await connecter();
   await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Network.enable'); await cdp('Log.enable');
   ecouteurs.push(m => {
     if (m.method === 'Network.responseReceived') requetes.push({ url: m.params.response.url, sw: m.params.response.fromServiceWorker });
-    if (m.method === 'Network.loadingFailed') requetes.push({ url: '(échec)', sw: false });
+    if (m.method === 'Network.requestWillBeSent') urls.set(m.params.requestId, m.params.request.url);
+    if (m.method === 'Network.loadingFailed') requetes.push({ url: urls.get(m.params.requestId) || '(échec)', sw: false });
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'info') consoleInfos.push(m.params.args.map(a => a.value).join(' '));
     if (m.method === 'Log.entryAdded' && /Content Security Policy/i.test(m.params.entry.text)) violations.push(m.params.entry.text);
     if (m.method === 'Network.responseReceived' && m.params.type === 'Document') csp = Object.entries(m.params.response.headers).find(([k]) => k.toLowerCase() === 'content-security-policy')?.[1] || csp;
@@ -190,6 +220,35 @@ try {
   await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier });
   await js(`document.querySelector('[data-lang=fr]').click()`);
 
+  console.log('1 b. IA locale (faux Ollama lancé)');
+  verifier(!(await js(`document.getElementById('reseau').textContent.includes('IA locale')`)), 'Ollama arrêté : pas de « IA locale prête » (réponses BM25 ci-dessus)');
+  await new Promise(ok => fauxOllama.listen(PORT_OLLAMA, '127.0.0.1', ok));
+  await attendre(5200); // server.js garde l'état d'Ollama 5 s
+  await cdp('Page.reload');
+  await jusqua(`!document.getElementById('question').disabled`);
+  verifier(await jusqua(`document.getElementById('reseau').textContent.includes('IA locale prête')`), 'statut « IA locale prête »');
+  r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
+  verifier(r.attente, "indicateur « L'IA réfléchit… » pendant l'attente");
+  verifier(r.badge === 'IA locale' && r.texte === 'Oui, même sans réseau.' && r.source?.includes('MDN'), `badge « IA locale » + source de la fiche citée (${r.duree})`);
+  await capture('5-ia-locale.png');
+  const recues = faux.questions;
+  r = await demanderEtAttendre('bonjour');
+  verifier(r.badge === 'Hors ligne' && r.texte.startsWith('Bonjour') && faux.questions === recues, 'salutation : réponse du classifieur, Ollama non appelé');
+  r = await demanderEtAttendre('Quelle est la capitale du Japon ?');
+  verifier(r.badge === 'Hors sujet' && faux.questions === recues, 'hors sujet : Ollama non appelé');
+  faux.reponse = 'JE_NE_SAIS_PAS';
+  r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
+  verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte) && r.source?.includes('MDN'), 'JE_NE_SAIS_PAS → réponse classifieur + BM25');
+  faux.reponse = 'Trop lent. [k02]'; faux.lenteur = 16000;
+  r = await demanderEtAttendre('Mes questions sont-elles enregistrées ?');
+  verifier(r.badge === 'Hors ligne' && r.source, `délai dépassé (15 s) → réponse classifieur + BM25 (${r.duree})`);
+  faux.lenteur = 600; faux.reponse = 'Oui. [k02]';
+  fauxOllama.close(); fauxOllama.closeAllConnections();
+  await attendre(5200);
+  r = await demanderEtAttendre('Ça fonctionne en mode avion ?');
+  verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte), 'Ollama arrêté en cours de route → réponse BM25, sans erreur visible');
+  verifier(await js(`!document.querySelector('.message-attente') && !document.getElementById('envoyer').disabled`), "plus d'indicateur, bouton Envoyer actif");
+
   verifier(/default-src 'self'/.test(csp || ''), 'en-tête Content-Security-Policy envoyé');
   verifier(violations.length === 0, 'aucune violation de CSP' + (violations.length ? ' : ' + violations[0] : ''));
 
@@ -217,14 +276,16 @@ try {
     verifier(r.texte.startsWith(debut) && r.badge === badge && !r.source, `« ${q} » → « ${debut}… »`);
   }
   await capture('4-conversation.png');
-  const reseau = requetes.filter(x => !x.sw);
-  verifier(reseau.length === 0, `aucune requête hors cache (${requetes.length} fichiers servis par le service worker)`);
+  // Seule exception : /api/etat (jamais en cache) échoue en silence, et l'assistant reste en classifieur + BM25.
+  const reseau = requetes.filter(x => !x.sw && !x.url.endsWith('/api/etat'));
+  verifier(reseau.length === 0, `aucune requête hors cache sauf /api/etat (${requetes.filter(x => x.sw).length} fichiers servis par le service worker)` +
+    (reseau.length ? ' : ' + reseau.map(x => x.url).join(', ') : ''));
   await capture('3-hors-ligne.png');
 } catch (e) {
   console.error('Erreur :', e.message); echecs++;
 } finally {
   try { ws?.close(); } catch (e) { /* déjà fermé */ }
-  nav.kill(); serveur.kill();
+  nav.kill(); serveur.kill(); fauxOllama.close();
   await attendre(500);
   try { fs.rmSync(profil, { recursive: true, force: true }); } catch (e) { /* fichiers encore verrouillés */ }
 }

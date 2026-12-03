@@ -9,6 +9,7 @@
   --en-ligne: #15803D;
   --hors-ligne: #B45309;
   --erreur: #B91C1C;
+  --ia-locale: #6D28D9; /* violet : réponse rédigée par le modèle local (Ollama) ; blanc dessus : 7,1:1 */
   --bord: #E7E0D2;
   --rayon: 14px;
 }
@@ -114,6 +115,16 @@ button {
 .badge-incertain { background: var(--erreur); }
 .badge-conversation { background: var(--hors-ligne); }
 .badge-hors-sujet { background: var(--texte-2); }
+.badge-ia-locale { background: var(--ia-locale); }
+.message-attente {
+  align-self: flex-start;
+  color: var(--texte-2);
+  font-style: italic;
+  border-inline-start: 4px solid var(--ia-locale);
+  animation: pulsation 1.4s ease-in-out infinite;
+}
+@keyframes pulsation { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .message-attente { animation: none; } }
 .proposer { margin: 0.75rem 0 0.4rem; font-weight: 600; }
 
 .reseau, .intro { color: var(--texte-2); font-size: 0.95rem; }

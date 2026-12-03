@@ -12,7 +12,8 @@
       label: 'Votre question', exemple: 'Ex. : Ça marche sans Internet ?', envoyer: 'Envoyer',
       pied: "Réponses calculées sur votre appareil. Aucune question n'est enregistrée.",
       vous: 'Vous', assistant: 'Assistant', source: 'Source :', duree: 'Réponse en {ms} ms',
-      modes: { 'hors-ligne': 'Hors ligne', 'conversation': 'Hors ligne', 'hors-sujet': 'Hors sujet', 'incertain': 'Pas sûr' },
+      modes: { 'hors-ligne': 'Hors ligne', 'conversation': 'Hors ligne', 'hors-sujet': 'Hors sujet', 'incertain': 'Pas sûr', 'ia-locale': 'IA locale' },
+      reflechit: "L'IA réfléchit…", iaPrete: 'IA locale prête',
       proposer: 'Vous vouliez peut-être demander :',
       ecouter: 'Écouter', arreter: 'Arrêter', ecouterLabel: 'Écouter la réponse',
       reseauOui: 'Réseau : connecté', reseauNon: "Réseau : coupé — l'assistant répond quand même",
@@ -28,7 +29,8 @@
       label: 'Your question', exemple: 'E.g. Does it work without Internet?', envoyer: 'Send',
       pied: 'Answers computed on your device. No question is stored.',
       vous: 'You', assistant: 'Assistant', source: 'Source:', duree: 'Answered in {ms} ms',
-      modes: { 'hors-ligne': 'Offline', 'conversation': 'Offline', 'hors-sujet': 'Off topic', 'incertain': 'Not sure' },
+      modes: { 'hors-ligne': 'Offline', 'conversation': 'Offline', 'hors-sujet': 'Off topic', 'incertain': 'Not sure', 'ia-locale': 'Local AI' },
+      reflechit: 'The AI is thinking…', iaPrete: 'Local AI ready',
       proposer: 'Did you mean:',
       ecouter: 'Listen', arreter: 'Stop', ecouterLabel: 'Listen to the answer',
       reseauOui: 'Network: connected', reseauNon: 'Network: off — the assistant still answers',
@@ -44,7 +46,8 @@
       label: 'سؤالك', exemple: 'مثال: هل يعمل بدون إنترنت؟', envoyer: 'إرسال',
       pied: 'تُحسب الإجابات على جهازك. لا يُحفظ أي سؤال.',
       vous: 'أنت', assistant: 'المساعد', source: 'المصدر:', duree: 'الإجابة في {ms} ميلي ثانية',
-      modes: { 'hors-ligne': 'بدون إنترنت', 'conversation': 'بدون إنترنت', 'hors-sujet': 'خارج الموضوع', 'incertain': 'غير متأكد' },
+      modes: { 'hors-ligne': 'بدون إنترنت', 'conversation': 'بدون إنترنت', 'hors-sujet': 'خارج الموضوع', 'incertain': 'غير متأكد', 'ia-locale': 'ذكاء اصطناعي محلي' },
+      reflechit: 'الذكاء الاصطناعي يفكر…', iaPrete: 'الذكاء الاصطناعي المحلي جاهز',
       proposer: 'ربما تقصد:',
       ecouter: 'استمع', arreter: 'إيقاف', ecouterLabel: 'استمع إلى الإجابة',
       reseauOui: 'الشبكة: متصلة', reseauNon: 'الشبكة: مقطوعة — المساعد يجيب رغم ذلك',
@@ -116,6 +119,7 @@
     var morceaux = [navigator.onLine ? T().reseauOui : T().reseauNon];
     if (etatChargement !== 'pret') morceaux.push(T()[etatChargement]);
     else if (horsLignePret) morceaux.push(T().pret);
+    if (ia.dispo) morceaux.push(T().iaPrete);
     reseau.textContent = morceaux.join(' · ');
   }
 
@@ -153,7 +157,7 @@
     li.appendChild(texte);
     var meta = element('div', 'meta');
     meta.appendChild(element('span', 'badge badge-' + r.mode, T().modes[r.mode]));
-    meta.appendChild(element('span', '', T().duree.replace('{ms}', duree.toFixed(1))));
+    meta.appendChild(element('span', '', T().duree.replace('{ms}', duree < 100 ? duree.toFixed(1) : Math.round(duree))));
     if (synthese) meta.appendChild(boutonEcouter(r.texte, lr));
     if (r.source) meta.appendChild(ligneSource(r.source));
     li.appendChild(meta);
@@ -179,9 +183,55 @@
     li.scrollIntoView({ block: 'nearest' });
   }
 
+  /* Mode IA générative locale (facultatif) : seulement si server.js trouve Ollama sur cette machine.
+     Sur Netlify ou sur un téléphone, /api/etat n'existe pas : tout marche comme avant, sans message d'erreur.
+     navigator.onLine n'est pas consulté : Wi-Fi coupé, localhost répond quand même. */
+  var DELAI_IA = 16000; // ms ; le serveur coupe lui-même à 15 s
+  var ia = { dispo: false, verifie: 0, enCours: false };
+  function verifierIA(force) {
+    if (ia.enCours || (!force && Date.now() - ia.verifie < 30000)) return;
+    ia.enCours = true;
+    fetch('api/etat', { cache: 'no-store' })
+      .then(function (rep) { return rep.ok ? rep.json() : {}; })
+      .then(function (e) { ia.dispo = !!e && e.ollama === true; }, function () { ia.dispo = false; })
+      .then(function () { ia.enCours = false; ia.verifie = Date.now(); afficherReseau(); });
+  }
+
+  function demanderIA(question, langueQ, ids) {
+    var ctrl = new AbortController(), minuteur = setTimeout(function () { ctrl.abort(); }, DELAI_IA);
+    return fetch('api/ask', {
+      method: 'POST', cache: 'no-store', signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: question, langue: langueQ, passages: ids })
+    }).then(function (rep) {
+      clearTimeout(minuteur);
+      if (!rep.ok) throw new Error('HTTP ' + rep.status);
+      return rep.json();
+    }, function (e) { clearTimeout(minuteur); throw e; });
+  }
+
+  function messageAttente() {
+    var li = element('li', 'message message-attente');
+    li.setAttribute('aria-busy', 'true');
+    li.appendChild(element('p', '', T().reflechit));
+    fil.appendChild(li);
+    li.scrollIntoView({ block: 'nearest' });
+    return li;
+  }
+
+  // Diagnostic dans la console du navigateur, sans le texte de la question (rien n'est enregistré).
+  function journal(r, duree) {
+    var dg = r.diagnostic;
+    if (!dg) return;
+    console.info('[Frugal AI] ' + dg.chemin + ' · classifieur : ' + (dg.classe || '—') + ' (confiance ' + dg.confiance +
+      ', n-grammes connus ' + dg.couverture + ') · BM25 : ' + (dg.bm25 ? dg.bm25.id + ' ' + dg.bm25.score : '—') +
+      ' → ' + r.mode + (r.id ? ' ' + r.id : '') + ' en ' + duree.toFixed(1) + ' ms');
+  }
+
+  var occupe = false;
   function envoyer(question) {
     question = String(question || '').trim();
-    if (!question || !pret) return;
+    if (!question || !pret || occupe) return;
     messageVous(question);
     var debut = performance.now(), r;
     try {
@@ -189,16 +239,35 @@
     } catch (e) {
       r = { texte: T().erreur, source: null, mode: 'incertain', score: 0 };
     }
-    var duree = performance.now() - debut, dg = r.diagnostic;
-    // Diagnostic dans la console du navigateur, sans le texte de la question (rien n'est enregistré).
-    if (dg) {
-      console.info('[Frugal AI] ' + dg.chemin + ' · classifieur : ' + (dg.classe || '—') + ' (confiance ' + dg.confiance +
-        ', n-grammes connus ' + dg.couverture + ') · BM25 : ' + (dg.bm25 ? dg.bm25.id + ' ' + dg.bm25.score : '—') +
-        ' → ' + r.mode + (r.id ? ' ' + r.id : '') + ' en ' + duree.toFixed(1) + ' ms');
-    }
-    messageAssistant(r, duree);
+    journal(r, performance.now() - debut);
     champ.value = '';
     champ.focus();
+    // Intentions (salutation, merci, aide…) et hors sujet : jamais envoyées au modèle.
+    var ids = ia.dispo && r.diagnostic ? window.FrugalAI.passages(question, r) : [];
+    if (!ids.length) {
+      messageAssistant(r, performance.now() - debut);
+      verifierIA(false);
+      return;
+    }
+    occupe = bouton.disabled = true;
+    var attente = messageAttente();
+    demanderIA(question, r.langue, ids).then(function (g) {
+      if (g.statut !== 'ok') { console.info('[Frugal AI] IA locale : pas de réponse sûre → classifieur + BM25'); return r; }
+      console.info('[Frugal AI] IA locale (' + ids.join(', ') + ') → ' + g.id + ' en ' + g.duree + ' ms');
+      return { texte: g.texte, source: g.source, mode: 'ia-locale', id: g.id, langue: r.langue };
+    }, function (e) {
+      // Ollama arrêté, délai dépassé : réponse locale, et l'état sera revérifié plus tard.
+      console.info('[Frugal AI] IA locale indisponible (' + (e.name === 'AbortError' ? 'délai' : e.message) + ') → classifieur + BM25');
+      ia.dispo = false;
+      ia.verifie = Date.now();
+      afficherReseau();
+      return r;
+    }).then(function (rep) {
+      fil.removeChild(attente);
+      occupe = false;
+      bouton.disabled = false;
+      messageAssistant(rep, performance.now() - debut);
+    });
   }
 
   /* Lecture vocale : seulement avec une voix locale de l'appareil (fonctionne hors ligne).
@@ -258,7 +327,7 @@
     e.preventDefault();
     envoyer(champ.value);
   });
-  window.addEventListener('online', afficherReseau);
+  window.addEventListener('online', function () { afficherReseau(); verifierIA(true); });
   window.addEventListener('offline', afficherReseau);
   if (synthese) {
     synthese.addEventListener('voiceschanged', majBoutonsEcouter);
@@ -284,6 +353,7 @@
       champ.disabled = bouton.disabled = false;
       afficherSuggestions();
       afficherReseau();
+      verifierIA(true);
     })
     .catch(function () {
       etatChargement = 'erreur';
