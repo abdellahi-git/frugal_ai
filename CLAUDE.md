@@ -120,7 +120,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 # État du projet
 
-> Mis à jour le 3 décembre 2026, vers 20 h. Lire aussi PLAN.md avant toute tâche.
+> Mis à jour le 3 décembre 2026, vers 21 h. Lire aussi PLAN.md avant toute tâche.
 
 **Sujet national : pas encore connu.** L'assistant est un module à brancher dans l'application du sujet national. Pour l'adapter, seul `knowledge.json` change (30 fiches sourcées). Le module est composé de la section `#assistant-frugal` de index.html, de search.js, app.js et knowledge.json.
 
@@ -128,42 +128,43 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 - **search.js** : BM25 en FR/EN/AR. Normalisation arabe : diacritiques retirés, آ إ أ ٱ → ا, ى → ي, ة → ه. Racines légères, tolérance d'une faute (deux si le mot est long).
 - **repondre(question, langue)** renvoie `{ texte, source, mode, score, id }`. Si la question est écrite dans une autre langue que l'interface, la recherche essaie les autres langues.
-- **Seuil** : `SEUIL = 1.5` et couverture ≥ 0,5. Bonnes réponses : score ≥ 2,02. Hors sujet : 0, ou une couverture de 0,33. En dessous du seuil : « Je ne suis pas sûr », mode `incertain`, sans source.
-- **knowledge.json** : 15 fiches provisoires en fr, en et ar, sur l'usage de l'assistant et l'inclusion numérique.
-- **index.html, style.css, app.js** : choix FR/EN/AR (gardé dans localStorage), `dir="rtl"` en arabe, badge « Hors ligne », source sous chaque réponse, temps de réponse affiché, 3 questions proposées, lien d'évitement, focus visible, labels ARIA. Chaque message garde le sens d'écriture de sa langue.
-- **Lecture vocale** : bouton Écouter / Arrêter avec speechSynthesis. L'application choisit de préférence une voix locale (hors ligne).
-- **sw.js, manifest.json, icon.svg** : PWA installable, tout en cache au premier chargement. Le cache est servi en premier ; `/api/` passe toujours par le réseau.
-- **server.js** : Node sans dépendance. Il ne sert que la liste blanche des fichiers de l'application et n'écrit aucun journal.
-- **Taille du frontend** : 45,9 Ko (limite 100 Ko).
-- **Tests**
-  - `node --test` : 30 questions réelles et hors sujet en FR/EN/AR, normalisation arabe, fautes de frappe.
-  - `node tests/navigateur.mjs` : test de bout en bout dans Edge ou Chrome headless : chargement, FR, arabe RTL, clavier, lecture vocale, puis serveur coupé et réseau désactivé. Dans cette dernière phase, la page recharge depuis le cache et l'assistant répond (0 requête hors cache). Captures dans `tests/captures/`, hors git.
+- **Seuil** : `SEUIL = 1.5` et couverture ≥ 0,5. En dessous : « Je ne suis pas sûr », mode `incertain`, sans source.
+- **knowledge.json** : 15 fiches provisoires en fr, en et ar. Les sources de k11 (UIT), k12 (AFNOR SPEC 2314) et k15 (cybermalveillance.gouv.fr) ont été vérifiées sur les pages elles-mêmes, et leur texte a été aligné sur ce que disent ces pages.
+- **Interface (index.html, style.css, app.js)** : FR/EN/AR (choix gardé dans localStorage), `dir="rtl"` en arabe, badge « Hors ligne », source sous chaque réponse, temps de réponse, clavier complet, labels ARIA.
+- **Lecture vocale** : uniquement avec une voix `localService` de la langue (accepte `fr_FR`). Sans voix locale, le bouton Écouter est caché, puis réévalué à `voiceschanged`.
+- **PWA (sw.js, manifest.json, icon.svg, icon-192.png, icon-512.png)** : installable, selon la vérification faite par le navigateur lui-même. Icône 512 px aussi en « maskable ». Tout est en cache au premier chargement ; `/api/` passe toujours par le réseau.
+- **Version du cache automatique** : `VERSION` dans sw.js est une empreinte SHA-256 des fichiers servis, calculée par `scripts/version.js`. Elle est recalculée par le hook `.githooks/pre-commit` et par le build Netlify.
+- **server.js** : Node sans dépendance, fichiers en liste blanche, aucun journal. Il envoie la même CSP qu'en ligne, lue dans netlify.toml.
+- **Netlify** : `netlify.toml` lance `scripts/construire.js`, qui publie uniquement `dist/` (les 10 fichiers servis). CSP stricte et `sw.js` en no-cache. **Pas encore mis en ligne.**
+- **Taille du frontend** : 61,6 Ko, dont 15 Ko d'icônes PNG (limite 100 Ko).
+- **Tests** :
+  - `node --test` : 8 tests, dont la recherche sur 30 questions et le script de version.
+  - `node tests/navigateur.mjs` : 24 vérifications dans Edge ou Chrome headless : installabilité, CSP sans violation, arabe RTL, clavier, voix (réelles et simulées), puis rechargement avec serveur et réseau coupés.
 
 ## Règles techniques à retenir
 
-- **Après toute modification** d'un fichier servi, changer `VERSION` dans sw.js, sinon les appareils gardent l'ancienne version en cache.
-- **Ajouter un fichier servi** dans `FICHIERS` (sw.js) et dans `PUBLICS` (server.js).
-- **Après une modification** de search.js ou knowledge.json, relancer `node --test`. Ajouter les nouvelles questions types dans `tests/search.test.js`.
+- **Une fois par clone** : `git config core.hooksPath .githooks`, pour que VERSION se recalcule à chaque commit.
+- **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js). La version et `dist/` suivent toutes seules.
+- **Si icon.svg change** : `node scripts/icones.mjs` régénère les PNG.
+- **La CSP** se modifie uniquement dans netlify.toml (server.js la lit).
+- **Après une modification** de search.js ou knowledge.json : `node --test`, et ajouter les questions types dans `tests/search.test.js`.
 - **Aucune question ne doit être enregistrée** : pas de localStorage, pas de journal serveur.
 
 ## À faire
 
-- Coller le sujet national, choisir le cas d'usage, écrire 30 fiches sourcées (phase 1 et 2 de PLAN.md).
+- Coller le sujet national, choisir le cas d'usage, écrire 30 fiches sourcées (phases 1 et 2 de PLAN.md).
 - Pages principales de l'application du sujet national (4 au plus), puis y brancher le module.
-- Test réel en mode avion sur un téléphone, puis déploiement sur Vercel ou Netlify (phase 3).
-- Phase 4 : `POST /api/ask` dans server.js, mode `en-ligne` avec un délai de 5 s puis bascule, badge « En ligne ».
+- Créer le dépôt GitHub, pousser, connecter Netlify. Puis test réel en mode avion sur un téléphone et installation sur Android (phase 3).
+- Phase 4 : mode en ligne. Netlify ne fait pas tourner server.js : `/api/ask` devra être une Netlify Function (dossier `netlify/functions/`), avec la clé API dans les variables d'environnement Netlify. Penser à autoriser l'URL de l'API dans `connect-src` si l'appel se fait depuis le navigateur ; sinon passer par la fonction, ce qui garde `'self'`.
 - Phase 6 : mesures.md, README.md, FICHE-TECHNIQUE.md, vidéo de 3 minutes.
 - Bonus : quelques phrases en hassaniya.
 
 ## Bugs et limites connus
 
-- **Fichiers au-dessus des cibles de PLAN.md (section 3)** : app.js fait 11,6 Ko (cible 10 Ko) et search.js 7,8 Ko (cible 5 Ko). Le total reste bien sous la limite.
-- **Icône** : le manifest n'a qu'une icône SVG (`sizes: any`), conformément à PLAN.md. L'installation sur Android n'est pas encore vérifiée ; si elle échoue, ajouter des PNG de 192 et 512 px.
-- **Mode avion non testé sur appareil réel.** Le test automatique coupe le serveur et le réseau via DevTools ; reste à le faire sur un vrai téléphone.
-- **Vérification du service worker** : en ligne, le navigateur revérifie sw.js (1,4 Ko) à chaque ouverture. C'est le comportement normal des navigateurs. Hors ligne : 0 requête.
-- **Salutations** : « bonjour » ou « merci » donnent « Je ne suis pas sûr ». Ajouter une fiche « salutations » si besoin.
-- **Voix arabe** : elle dépend de l'appareil. Sur ce PC, Edge a des voix locales fr-FR, en-US et ar-SA. Sur un téléphone sans voix arabe, le bouton ne lit rien.
-- **Sources à vérifier avant le rendu** :
-  - k11 : chiffre UIT de 2,6 milliards de personnes hors ligne en 2024.
-  - k12 : AFNOR Spec 2314, citée sans URL.
-  - k15 : lien vers la page d'accueil de cybermalveillance.gouv.fr, pas vers la fiche elle-même.
+- **Fichiers au-dessus des cibles de PLAN.md (section 3)** : app.js fait 12,6 Ko (cible 10 Ko) et search.js 7,8 Ko (cible 5 Ko). Le total reste sous la limite.
+- **Pas encore vérifié sur un vrai téléphone** : le mode avion et l'installation sur Android (vérifiés seulement dans Edge sur PC).
+- **Icône iOS** : `apple-touch-icon` a des coins transparents ; iOS peut les remplir en noir. C'est mineur.
+- **Vérification du service worker** : en ligne, le navigateur revérifie sw.js (1,4 Ko) à chaque ouverture. C'est le comportement normal. Hors ligne : 0 requête.
+- **Salutations** : « bonjour » ou « merci » donnent « Je ne suis pas sûr ».
+- **Voix arabe** : beaucoup de téléphones n'ont pas de voix arabe locale ; le bouton Écouter y est alors caché.
+- **Page AFNOR (k12)** : la page boutique ne propose qu'une « consultation libre ». Le téléchargement gratuit est annoncé sur https://www.afnor.org/actualites/referentiel-pour-mesurer-et-reduire-impact-environnemental-de-ia/
