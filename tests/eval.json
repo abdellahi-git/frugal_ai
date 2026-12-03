@@ -1,75 +1,939 @@
 {
-  "_note": "Questions formulées autrement que les fiches (synonymes, fautes, familier, très court). Ne jamais les recopier dans knowledge.json ou synonymes.json : l'évaluation perdrait son sens.",
-  "questions": [
-    { "langue": "fr", "id": "k02", "q": "ça tourne sans wifi ?" },
-    { "langue": "fr", "id": "k02", "q": "je capte pas, l'appli marche encore ?" },
-    { "langue": "fr", "id": "k02", "q": "fonctione sans reseau" },
-    { "langue": "fr", "id": "k01", "q": "t'es qui toi ?" },
-    { "langue": "fr", "id": "k01", "q": "à quoi tu sers" },
-    { "langue": "fr", "id": "k03", "q": "comment je fais pour te demander un truc" },
-    { "langue": "fr", "id": "k04", "q": "je veux l'anglais" },
-    { "langue": "fr", "id": "k05", "q": "lis-moi ta réponse" },
-    { "langue": "fr", "id": "k06", "q": "pourquoi tu me dis que tu sais pas" },
-    { "langue": "fr", "id": "k07", "q": "vous gardez mes messages ?" },
-    { "langue": "fr", "id": "k07", "q": "est-ce que vous espionnez ce que j'écris" },
-    { "langue": "fr", "id": "k08", "q": "mettre l'icône sur mon portable" },
-    { "langue": "fr", "id": "k08", "q": "instaler l'aplication" },
-    { "langue": "fr", "id": "k09", "q": "j'ai pas de souris, comment je navigue" },
-    { "langue": "fr", "id": "k10", "q": "les lettres sont trop petites" },
-    { "langue": "fr", "id": "k11", "q": "c'est quoi la fracture numérique" },
-    { "langue": "fr", "id": "k12", "q": "ton IA consomme beaucoup d'électricité ?" },
-    { "langue": "fr", "id": "k13", "q": "on parle quoi comme langues en mauritanie" },
-    { "langue": "fr", "id": "k14", "q": "ça bouffe mon forfait ?" },
-    { "langue": "fr", "id": "k15", "q": "quelqu'un me demande mon code bancaire au téléphone" },
-
-    { "langue": "en", "id": "k02", "q": "can I use it with no wifi" },
-    { "langue": "en", "id": "k02", "q": "will it work when there's no signal?" },
-    { "langue": "en", "id": "k01", "q": "what are you" },
-    { "langue": "en", "id": "k01", "q": "what's this thing for" },
-    { "langue": "en", "id": "k03", "q": "how do I talk to you" },
-    { "langue": "en", "id": "k04", "q": "switch to arabic" },
-    { "langue": "en", "id": "k05", "q": "read it out loud please" },
-    { "langue": "en", "id": "k06", "q": "why did you say you don't know" },
-    { "langue": "en", "id": "k06", "q": "it gives wrong answers sometimes" },
-    { "langue": "en", "id": "k07", "q": "do you keep my chats" },
-    { "langue": "en", "id": "k07", "q": "are you tracking me" },
-    { "langue": "en", "id": "k08", "q": "put it on my home screen" },
-    { "langue": "en", "id": "k08", "q": "how to get the app on android" },
-    { "langue": "en", "id": "k09", "q": "can I use it without a mouse" },
-    { "langue": "en", "id": "k09", "q": "keybord navigation" },
-    { "langue": "en", "id": "k10", "q": "font is too small" },
-    { "langue": "en", "id": "k11", "q": "what's the digital divide" },
-    { "langue": "en", "id": "k12", "q": "is this AI eco friendly" },
-    { "langue": "en", "id": "k14", "q": "will it eat my data plan" },
-    { "langue": "en", "id": "k15", "q": "someone asked for my bank pin on the phone" },
-
-    { "langue": "ar", "id": "k02", "q": "هل يشتغل بدون واي فاي؟" },
-    { "langue": "ar", "id": "k02", "q": "ما عندي نت، هل يعمل؟" },
-    { "langue": "ar", "id": "k02", "q": "بدون انترنيت" },
-    { "langue": "ar", "id": "k01", "q": "من تكون؟" },
-    { "langue": "ar", "id": "k01", "q": "ما فائدة هذا البرنامج" },
-    { "langue": "ar", "id": "k03", "q": "كيف أسألك؟" },
-    { "langue": "ar", "id": "k04", "q": "أريد الواجهة بالفرنسية" },
-    { "langue": "ar", "id": "k05", "q": "اقرأ لي الجواب" },
-    { "langue": "ar", "id": "k06", "q": "لماذا قلت إنك لا تعرف" },
-    { "langue": "ar", "id": "k07", "q": "هل تحتفظون برسائلي؟" },
-    { "langue": "ar", "id": "k07", "q": "هل تتجسسون علي" },
-    { "langue": "ar", "id": "k08", "q": "كيف أضعه على هاتفي" },
-    { "langue": "ar", "id": "k08", "q": "تنزيل التطبيق" },
-    { "langue": "ar", "id": "k09", "q": "بدون فأرة كيف أتنقل" },
-    { "langue": "ar", "id": "k10", "q": "الكتابة صغيرة جدا" },
-    { "langue": "ar", "id": "k11", "q": "ما معنى الفجوة الرقمية" },
-    { "langue": "ar", "id": "k12", "q": "هل يستهلك كهرباء كثيرة" },
-    { "langue": "ar", "id": "k13", "q": "ما هي لغات موريتانيا" },
-    { "langue": "ar", "id": "k14", "q": "هل يأكل رصيد الإنترنت" },
-    { "langue": "ar", "id": "k15", "q": "طلب مني شخص رمز البطاقة البنكية" }
-  ],
-  "hors_sujet": [
-    { "langue": "fr", "q": "quelle heure est-il ?" },
-    { "langue": "fr", "q": "donne-moi la recette du thiéboudienne" },
-    { "langue": "fr", "q": "quel temps fera-t-il demain à Nouakchott ?" },
-    { "langue": "en", "q": "who is the president of france" },
-    { "langue": "en", "q": "best football team in the world" },
-    { "langue": "ar", "q": "كم سعر الخبز اليوم؟" }
-  ]
+ "_note": "Questions formulées autrement que les fiches (synonymes, fautes, familier, très court). Ne jamais les recopier dans knowledge.json ou synonymes.json : l'évaluation perdrait son sens.",
+ "questions": [
+  {
+   "langue": "fr",
+   "id": "k02",
+   "q": "ça tourne sans wifi ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k02",
+   "q": "je capte pas, l'appli marche encore ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k02",
+   "q": "fonctione sans reseau"
+  },
+  {
+   "langue": "fr",
+   "id": "k01",
+   "q": "t'es qui toi ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k01",
+   "q": "à quoi tu sers"
+  },
+  {
+   "langue": "fr",
+   "id": "k03",
+   "q": "comment je fais pour te demander un truc"
+  },
+  {
+   "langue": "fr",
+   "id": "k04",
+   "q": "je veux l'anglais"
+  },
+  {
+   "langue": "fr",
+   "id": "k05",
+   "q": "lis-moi ta réponse"
+  },
+  {
+   "langue": "fr",
+   "id": "k06",
+   "q": "pourquoi tu me dis que tu sais pas"
+  },
+  {
+   "langue": "fr",
+   "id": "k07",
+   "q": "vous gardez mes messages ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k07",
+   "q": "est-ce que vous espionnez ce que j'écris"
+  },
+  {
+   "langue": "fr",
+   "id": "k08",
+   "q": "mettre l'icône sur mon portable"
+  },
+  {
+   "langue": "fr",
+   "id": "k08",
+   "q": "instaler l'aplication"
+  },
+  {
+   "langue": "fr",
+   "id": "k09",
+   "q": "j'ai pas de souris, comment je navigue"
+  },
+  {
+   "langue": "fr",
+   "id": "k10",
+   "q": "les lettres sont trop petites"
+  },
+  {
+   "langue": "fr",
+   "id": "k11",
+   "q": "c'est quoi la fracture numérique"
+  },
+  {
+   "langue": "fr",
+   "id": "k12",
+   "q": "ton IA consomme beaucoup d'électricité ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k13",
+   "q": "on parle quoi comme langues en mauritanie"
+  },
+  {
+   "langue": "fr",
+   "id": "k14",
+   "q": "ça bouffe mon forfait ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k15",
+   "q": "quelqu'un me demande mon code bancaire au téléphone"
+  },
+  {
+   "langue": "fr",
+   "id": "k16",
+   "q": "pourquoi y a un lien en dessous de chaque reponse"
+  },
+  {
+   "langue": "fr",
+   "id": "k17",
+   "q": "j'ai toujours la vieille version de l'appli"
+  },
+  {
+   "langue": "fr",
+   "id": "k18",
+   "q": "comment je vire l'appli de mon pc"
+  },
+  {
+   "langue": "fr",
+   "id": "k19",
+   "q": "tu sauvegardes quoi dans le navigateur ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k20",
+   "q": "c'est marqué connecté mais rien ne charge"
+  },
+  {
+   "langue": "fr",
+   "id": "k21",
+   "q": "une progressive web app ça sert à quoi"
+  },
+  {
+   "langue": "fr",
+   "id": "k22",
+   "q": "l'ia c'est quoi en gros"
+  },
+  {
+   "langue": "fr",
+   "id": "k23",
+   "q": "les ia qui fabriquent des images, comment ça s'appelle ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k24",
+   "q": "chatgpt c'est un llm ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k25",
+   "q": "pourquoi une ia raconte n'importe quoi avec assurance"
+  },
+  {
+   "langue": "fr",
+   "id": "k26",
+   "q": "les algorithmes peuvent discriminer les gens ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k27",
+   "q": "tu fouilles tes fiches avec quel algo ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k28",
+   "q": "t'as été entraîné comment toi"
+  },
+  {
+   "langue": "fr",
+   "id": "k29",
+   "q": "si je fais des fautes de frappe tu captes ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k30",
+   "q": "les datacenters bouffent combien d'électricité"
+  },
+  {
+   "langue": "fr",
+   "id": "k31",
+   "q": "le numerique c'est combien des emissions de co2"
+  },
+  {
+   "langue": "fr",
+   "id": "k32",
+   "q": "c'est mon smartphone qui pollue le plus ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k33",
+   "q": "référentiel français pour écoconcevoir un service numérique"
+  },
+  {
+   "langue": "fr",
+   "id": "k34",
+   "q": "rendre un site utilisable par les handicapés"
+  },
+  {
+   "langue": "fr",
+   "id": "k35",
+   "q": "l'accessibilité ça aide aussi les vieux ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k36",
+   "q": "logiciel qui lit l'écran pour les non-voyants"
+  },
+  {
+   "langue": "fr",
+   "id": "k37",
+   "q": "il y a combien de gens avec un handicap sur terre"
+  },
+  {
+   "langue": "fr",
+   "id": "k38",
+   "q": "taille mini des zones cliquables"
+  },
+  {
+   "langue": "fr",
+   "id": "k39",
+   "q": "faut mettre une description sur les images ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k40",
+   "q": "combien d'adultes analphabètes dans le monde"
+  },
+  {
+   "langue": "fr",
+   "id": "k41",
+   "q": "y a-t-il plus d'hommes que de femmes sur internet"
+  },
+  {
+   "langue": "fr",
+   "id": "k42",
+   "q": "les gens à la campagne ont moins internet ?"
+  },
+  {
+   "langue": "fr",
+   "id": "k43",
+   "q": "la 4g couvre combien de monde"
+  },
+  {
+   "langue": "fr",
+   "id": "k44",
+   "q": "à partir de quel prix internet est abordable"
+  },
+  {
+   "langue": "fr",
+   "id": "k45",
+   "q": "combien d'africains utilisent internet"
+  },
+  {
+   "langue": "en",
+   "id": "k02",
+   "q": "can I use it with no wifi"
+  },
+  {
+   "langue": "en",
+   "id": "k02",
+   "q": "will it work when there's no signal?"
+  },
+  {
+   "langue": "en",
+   "id": "k01",
+   "q": "what are you"
+  },
+  {
+   "langue": "en",
+   "id": "k01",
+   "q": "what's this thing for"
+  },
+  {
+   "langue": "en",
+   "id": "k03",
+   "q": "how do I talk to you"
+  },
+  {
+   "langue": "en",
+   "id": "k04",
+   "q": "switch to arabic"
+  },
+  {
+   "langue": "en",
+   "id": "k05",
+   "q": "read it out loud please"
+  },
+  {
+   "langue": "en",
+   "id": "k06",
+   "q": "why did you say you don't know"
+  },
+  {
+   "langue": "en",
+   "id": "k06",
+   "q": "it gives wrong answers sometimes"
+  },
+  {
+   "langue": "en",
+   "id": "k07",
+   "q": "do you keep my chats"
+  },
+  {
+   "langue": "en",
+   "id": "k07",
+   "q": "are you tracking me"
+  },
+  {
+   "langue": "en",
+   "id": "k08",
+   "q": "put it on my home screen"
+  },
+  {
+   "langue": "en",
+   "id": "k08",
+   "q": "how to get the app on android"
+  },
+  {
+   "langue": "en",
+   "id": "k09",
+   "q": "can I use it without a mouse"
+  },
+  {
+   "langue": "en",
+   "id": "k09",
+   "q": "keybord navigation"
+  },
+  {
+   "langue": "en",
+   "id": "k10",
+   "q": "font is too small"
+  },
+  {
+   "langue": "en",
+   "id": "k11",
+   "q": "what's the digital divide"
+  },
+  {
+   "langue": "en",
+   "id": "k12",
+   "q": "is this AI eco friendly"
+  },
+  {
+   "langue": "en",
+   "id": "k14",
+   "q": "will it eat my data plan"
+  },
+  {
+   "langue": "en",
+   "id": "k15",
+   "q": "someone asked for my bank pin on the phone"
+  },
+  {
+   "langue": "en",
+   "id": "k31",
+   "q": "how bad is digital tech for the climate"
+  },
+  {
+   "langue": "en",
+   "id": "k32",
+   "q": "is making new phones the main problem for the environment"
+  },
+  {
+   "langue": "en",
+   "id": "k33",
+   "q": "french eco design standard for digital services"
+  },
+  {
+   "langue": "en",
+   "id": "k34",
+   "q": "what does it mean for a website to be accessible"
+  },
+  {
+   "langue": "en",
+   "id": "k35",
+   "q": "does accessibility help people who aren't disabled"
+  },
+  {
+   "langue": "en",
+   "id": "k36",
+   "q": "is there a free program that reads the screen out loud"
+  },
+  {
+   "langue": "en",
+   "id": "k37",
+   "q": "what share of the world's population is disabled"
+  },
+  {
+   "langue": "en",
+   "id": "k38",
+   "q": "how large should touch targets be"
+  },
+  {
+   "langue": "en",
+   "id": "k39",
+   "q": "do pictures need a text description"
+  },
+  {
+   "langue": "en",
+   "id": "k40",
+   "q": "how many grown ups can't read or write"
+  },
+  {
+   "langue": "en",
+   "id": "k41",
+   "q": "gap between men and women online"
+  },
+  {
+   "langue": "en",
+   "id": "k42",
+   "q": "do rural people use the internet less"
+  },
+  {
+   "langue": "en",
+   "id": "k43",
+   "q": "what percentage of people have 3g coverage"
+  },
+  {
+   "langue": "en",
+   "id": "k44",
+   "q": "when is broadband considered affordable"
+  },
+  {
+   "langue": "en",
+   "id": "k45",
+   "q": "how many people in the world are online"
+  },
+  {
+   "langue": "en",
+   "id": "k46",
+   "q": "what counts as personal info under the law"
+  },
+  {
+   "langue": "en",
+   "id": "k47",
+   "q": "can I ask a company to erase my data"
+  },
+  {
+   "langue": "en",
+   "id": "k48",
+   "q": "tips for a strong password"
+  },
+  {
+   "langue": "en",
+   "id": "k49",
+   "q": "should I install the latest security patches"
+  },
+  {
+   "langue": "en",
+   "id": "k50",
+   "q": "is it safe to use the free wifi at the airport"
+  },
+  {
+   "langue": "en",
+   "id": "k51",
+   "q": "how do I keep a copy of my files in case my phone breaks"
+  },
+  {
+   "langue": "en",
+   "id": "k52",
+   "q": "what is a phishing email"
+  },
+  {
+   "langue": "en",
+   "id": "k53",
+   "q": "i typed my card details into a fake site, help"
+  },
+  {
+   "langue": "en",
+   "id": "k54",
+   "q": "what is the nuit de l'info competition"
+  },
+  {
+   "langue": "en",
+   "id": "k55",
+   "q": "which countries speak hassaniya"
+  },
+  {
+   "langue": "en",
+   "id": "k56",
+   "q": "what is the capital city of mauritania"
+  },
+  {
+   "langue": "en",
+   "id": "k57",
+   "q": "who is behind the frugal ai challenge"
+  },
+  {
+   "langue": "en",
+   "id": "k58",
+   "q": "how does the eu classify ai risks"
+  },
+  {
+   "langue": "en",
+   "id": "k59",
+   "q": "does unesco have rules on ai ethics"
+  },
+  {
+   "langue": "en",
+   "id": "k60",
+   "q": "do I need a strong computer to run you"
+  },
+  {
+   "langue": "ar",
+   "id": "k02",
+   "q": "هل يشتغل بدون واي فاي؟"
+  },
+  {
+   "langue": "ar",
+   "id": "k02",
+   "q": "ما عندي نت، هل يعمل؟"
+  },
+  {
+   "langue": "ar",
+   "id": "k02",
+   "q": "بدون انترنيت"
+  },
+  {
+   "langue": "ar",
+   "id": "k01",
+   "q": "من تكون؟"
+  },
+  {
+   "langue": "ar",
+   "id": "k01",
+   "q": "ما فائدة هذا البرنامج"
+  },
+  {
+   "langue": "ar",
+   "id": "k03",
+   "q": "كيف أسألك؟"
+  },
+  {
+   "langue": "ar",
+   "id": "k04",
+   "q": "أريد الواجهة بالفرنسية"
+  },
+  {
+   "langue": "ar",
+   "id": "k05",
+   "q": "اقرأ لي الجواب"
+  },
+  {
+   "langue": "ar",
+   "id": "k06",
+   "q": "لماذا قلت إنك لا تعرف"
+  },
+  {
+   "langue": "ar",
+   "id": "k07",
+   "q": "هل تحتفظون برسائلي؟"
+  },
+  {
+   "langue": "ar",
+   "id": "k07",
+   "q": "هل تتجسسون علي"
+  },
+  {
+   "langue": "ar",
+   "id": "k08",
+   "q": "كيف أضعه على هاتفي"
+  },
+  {
+   "langue": "ar",
+   "id": "k08",
+   "q": "تنزيل التطبيق"
+  },
+  {
+   "langue": "ar",
+   "id": "k09",
+   "q": "بدون فأرة كيف أتنقل"
+  },
+  {
+   "langue": "ar",
+   "id": "k10",
+   "q": "الكتابة صغيرة جدا"
+  },
+  {
+   "langue": "ar",
+   "id": "k11",
+   "q": "ما معنى الفجوة الرقمية"
+  },
+  {
+   "langue": "ar",
+   "id": "k12",
+   "q": "هل يستهلك كهرباء كثيرة"
+  },
+  {
+   "langue": "ar",
+   "id": "k13",
+   "q": "ما هي لغات موريتانيا"
+  },
+  {
+   "langue": "ar",
+   "id": "k14",
+   "q": "هل يأكل رصيد الإنترنت"
+  },
+  {
+   "langue": "ar",
+   "id": "k15",
+   "q": "طلب مني شخص رمز البطاقة البنكية"
+  },
+  {
+   "langue": "ar",
+   "id": "k16",
+   "q": "لماذا تضع رابطا تحت كل جواب"
+  },
+  {
+   "langue": "ar",
+   "id": "k17",
+   "q": "كيف أحصل على النسخة الجديدة من التطبيق"
+  },
+  {
+   "langue": "ar",
+   "id": "k18",
+   "q": "أريد حذف التطبيق من الكمبيوتر"
+  },
+  {
+   "langue": "ar",
+   "id": "k19",
+   "q": "ماذا يبقى محفوظا في المتصفح"
+  },
+  {
+   "langue": "ar",
+   "id": "k20",
+   "q": "مكتوب متصل لكن لا شيء يعمل"
+  },
+  {
+   "langue": "ar",
+   "id": "k21",
+   "q": "ما فائدة تطبيقات الويب التقدمية"
+  },
+  {
+   "langue": "ar",
+   "id": "k22",
+   "q": "اشرح لي الذكاء الاصطناعي ببساطة"
+  },
+  {
+   "langue": "ar",
+   "id": "k23",
+   "q": "الذكاء الاصطناعي الذي يصنع صورا ونصوصا"
+  },
+  {
+   "langue": "ar",
+   "id": "k24",
+   "q": "ما معنى نموذج لغوي ضخم"
+  },
+  {
+   "langue": "ar",
+   "id": "k25",
+   "q": "لماذا يعطي الذكاء الاصطناعي معلومات خاطئة بثقة"
+  },
+  {
+   "langue": "ar",
+   "id": "k26",
+   "q": "هل الخوارزميات منحازة"
+  },
+  {
+   "langue": "ar",
+   "id": "k27",
+   "q": "بأي خوارزمية تبحث في البطاقات"
+  },
+  {
+   "langue": "ar",
+   "id": "k28",
+   "q": "كيف تعلمت فهم الأسئلة"
+  },
+  {
+   "langue": "ar",
+   "id": "k29",
+   "q": "إذا أخطأت في الكتابة هل تفهمني"
+  },
+  {
+   "langue": "ar",
+   "id": "k30",
+   "q": "كم كهرباء تستهلك مراكز البيانات في العالم"
+  },
+  {
+   "langue": "ar",
+   "id": "k46",
+   "q": "ما المقصود بالبيانات الشخصية"
+  },
+  {
+   "langue": "ar",
+   "id": "k47",
+   "q": "هل يمكنني طلب مسح بياناتي من شركة"
+  },
+  {
+   "langue": "ar",
+   "id": "k48",
+   "q": "نصائح لكلمة مرور قوية"
+  },
+  {
+   "langue": "ar",
+   "id": "k49",
+   "q": "هل التحديثات الأمنية ضرورية للهاتف"
+  },
+  {
+   "langue": "ar",
+   "id": "k50",
+   "q": "هل الواي فاي المجاني في المقهى آمن"
+  },
+  {
+   "langue": "ar",
+   "id": "k51",
+   "q": "كيف أحتفظ بنسخة من ملفاتي"
+  },
+  {
+   "langue": "ar",
+   "id": "k52",
+   "q": "ما معنى رسالة تصيد"
+  },
+  {
+   "langue": "ar",
+   "id": "k53",
+   "q": "أعطيت بيانات بطاقتي لموقع مزيف ماذا أفعل"
+  },
+  {
+   "langue": "ar",
+   "id": "k54",
+   "q": "ما هي مسابقة ليلة الإعلام الآلي"
+  },
+  {
+   "langue": "ar",
+   "id": "k55",
+   "q": "أين يتكلم الناس الحسانية"
+  },
+  {
+   "langue": "ar",
+   "id": "k56",
+   "q": "ما هي عاصمة بلاد موريتانيا"
+  },
+  {
+   "langue": "ar",
+   "id": "k57",
+   "q": "من يقف وراء تحدي الذكاء الاصطناعي المقتصد"
+  },
+  {
+   "langue": "ar",
+   "id": "k58",
+   "q": "كيف يصنف الاتحاد الأوروبي مخاطر الذكاء الاصطناعي"
+  },
+  {
+   "langue": "ar",
+   "id": "k59",
+   "q": "هل لليونسكو قواعد لأخلاقيات الذكاء الاصطناعي"
+  },
+  {
+   "langue": "ar",
+   "id": "k60",
+   "q": "هل أحتاج جهازا قويا لتشغيلك"
+  }
+ ],
+ "hors_sujet": [
+  {
+   "langue": "fr",
+   "q": "quelle heure est-il ?"
+  },
+  {
+   "langue": "fr",
+   "q": "donne-moi la recette du thiéboudienne"
+  },
+  {
+   "langue": "fr",
+   "q": "quel temps fera-t-il demain à Nouakchott ?"
+  },
+  {
+   "langue": "en",
+   "q": "who is the president of france"
+  },
+  {
+   "langue": "en",
+   "q": "best football team in the world"
+  },
+  {
+   "langue": "ar",
+   "q": "كم سعر الخبز اليوم؟"
+  },
+  {
+   "langue": "fr",
+   "q": "qui a gagné la ligue des champions"
+  },
+  {
+   "langue": "fr",
+   "q": "raconte-moi une histoire drôle"
+  },
+  {
+   "langue": "fr",
+   "q": "combien coûte un kilo de viande"
+  },
+  {
+   "langue": "fr",
+   "q": "conjugue le verbe aller au futur"
+  },
+  {
+   "langue": "fr",
+   "q": "il va pleuvoir demain ?"
+  },
+  {
+   "langue": "en",
+   "q": "what's the time in new york"
+  },
+  {
+   "langue": "en",
+   "q": "give me a recipe for chicken soup"
+  },
+  {
+   "langue": "en",
+   "q": "who painted the mona lisa"
+  },
+  {
+   "langue": "en",
+   "q": "translate cat into spanish"
+  },
+  {
+   "langue": "ar",
+   "q": "ما هي أطول نهر في العالم"
+  },
+  {
+   "langue": "ar",
+   "q": "من هو أفضل لاعب كرة قدم"
+  },
+  {
+   "langue": "ar",
+   "q": "كم درجة الحرارة غدا"
+  },
+  {
+   "langue": "ar",
+   "q": "اقترح علي اسما لطفلي"
+  },
+  {
+   "langue": "ar",
+   "q": "كيف أصلح سيارتي"
+  }
+ ],
+ "conversation": [
+  {
+   "langue": "fr",
+   "intention": "salutation",
+   "q": "salut l'assistant, ça roule ?"
+  },
+  {
+   "langue": "fr",
+   "intention": "salutation",
+   "q": "bonjour à vous"
+  },
+  {
+   "langue": "fr",
+   "intention": "remerciement",
+   "q": "merci, c'était utile"
+  },
+  {
+   "langue": "fr",
+   "intention": "au_revoir",
+   "q": "bon, je file, à plus"
+  },
+  {
+   "langue": "fr",
+   "intention": "aide",
+   "q": "qu'est-ce que tu sais faire au juste ?"
+  },
+  {
+   "langue": "fr",
+   "intention": "salutation",
+   "q": "hello toi"
+  },
+  {
+   "langue": "fr",
+   "intention": "au_revoir",
+   "q": "bonne nuit et merci"
+  },
+  {
+   "langue": "en",
+   "intention": "salutation",
+   "q": "hey, good morning"
+  },
+  {
+   "langue": "en",
+   "intention": "salutation",
+   "q": "hello hello"
+  },
+  {
+   "langue": "en",
+   "intention": "remerciement",
+   "q": "thanks, that was helpful"
+  },
+  {
+   "langue": "en",
+   "intention": "au_revoir",
+   "q": "ok bye for now"
+  },
+  {
+   "langue": "en",
+   "intention": "aide",
+   "q": "what kind of questions do you answer?"
+  },
+  {
+   "langue": "en",
+   "intention": "salutation",
+   "q": "hi, how are things?"
+  },
+  {
+   "langue": "ar",
+   "intention": "salutation",
+   "q": "السلام عليكم ورحمة الله وبركاته"
+  },
+  {
+   "langue": "ar",
+   "intention": "salutation",
+   "q": "أهلا يا صديقي"
+  },
+  {
+   "langue": "ar",
+   "intention": "remerciement",
+   "q": "شكرا لك على المساعدة يا صديقي"
+  },
+  {
+   "langue": "ar",
+   "intention": "au_revoir",
+   "q": "إلى اللقاء يا صديقي"
+  },
+  {
+   "langue": "ar",
+   "intention": "aide",
+   "q": "ما الأشياء التي تعرفها"
+  },
+  {
+   "langue": "ar",
+   "intention": "salutation",
+   "q": "مساء الخير عليك"
+  },
+  {
+   "langue": "ar",
+   "intention": "remerciement",
+   "q": "جزاك الله خير"
+  }
+ ]
 }
