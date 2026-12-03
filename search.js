@@ -1,0 +1,166 @@
+/* search.js — Recherche locale BM25 en français, anglais et arabe.
+   Aucune dépendance, aucun appel réseau. Fonctionne dans le navigateur et dans Node (tests). */
+(function (global) {
+  'use strict';
+
+  var SEUIL = 1.5;         // score BM25 minimal pour répondre (fixé avec tests/search.test.js)
+  var COUVERTURE = 0.5;    // part minimale des mots de la question trouvés dans la fiche
+  var K1 = 1.2, B = 0.75;  // paramètres classiques de BM25
+  var LANGUES = ['fr', 'en', 'ar'];
+  var ARABE = /[؀-ۿ]/;
+
+  var VIDES = {
+    fr: "le la les l un une des de du d et ou est sont c ce cet cette ces que qu qui quoi quel quelle quels quelles comment pourquoi pour par sur dans avec à a au aux en y ne n pas je j tu il elle on nous vous ils elles me m te t se s mon ma mes ton ta tes son sa ses moi toi être ai as avez peut peux puis faire fait si ça",
+    en: 'the a an of to in on for with is are am be can could i you it its this that what how why do does did my your me we they and or not at by from as which who will would',
+    ar: 'في من على إلى عن ما ماذا هل كيف لماذا متى أين هذا هذه ذلك تلك أن إن هو هي أنا أنت نحن هم لا أو ثم مع كل أي التي الذي يمكن'
+  };
+  var INCERTAIN = {
+    fr: "Je ne suis pas sûr. Reformulez votre question avec d'autres mots.",
+    en: "I'm not sure. Try asking your question with other words.",
+    ar: 'لست متأكدا. أعد صياغة سؤالك بكلمات أخرى.'
+  };
+  var PREFIXES_AR = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال'];
+  var SUFFIXES_AR = ['ها', 'ان', 'ات', 'ون', 'ين', 'يه', 'ه', 'ي'];
+
+  // Minuscules, sans accents latins ni diacritiques arabes ; آ إ أ ٱ → ا, ى → ي, ة → ه.
+  function normaliser(texte) {
+    return String(texte).toLowerCase().normalize('NFD')
+      .replace(/[̀-ͯؐ-ًؚ-ٰٟۖ-ۭـ]/g, '')
+      .replace(/[آأإٱ]/g, 'ا')
+      .replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  }
+
+  var vides = {};
+  LANGUES.forEach(function (l) { vides[l] = new Set(normaliser(VIDES[l]).split(' ')); });
+
+  // Racine légère : préfixes et suffixes courants en arabe ; pluriel puis 6 premières lettres en FR/EN.
+  function racine(mot) {
+    var i;
+    if (ARABE.test(mot)) {
+      for (i = 0; i < PREFIXES_AR.length; i++) {
+        if (mot.indexOf(PREFIXES_AR[i]) === 0 && mot.length - PREFIXES_AR[i].length > 1) {
+          mot = mot.slice(PREFIXES_AR[i].length); break;
+        }
+      }
+      if (mot.length > 3 && mot[0] === 'و') mot = mot.slice(1);
+      for (i = 0; i < SUFFIXES_AR.length; i++) {
+        var s = SUFFIXES_AR[i];
+        if (mot.length - s.length > 1 && mot.slice(-s.length) === s) { mot = mot.slice(0, -s.length); break; }
+      }
+      return mot;
+    }
+    if (mot.length > 3 && /[sx]$/.test(mot)) mot = mot.slice(0, -1);
+    return mot.slice(0, 6);
+  }
+
+  // Découpe un texte en mots normalisés, sans les mots vides de toutes les langues.
+  function mots(texte) {
+    return normaliser(texte).split(/[^\p{L}\p{N}]+/u).filter(function (m) {
+      return m.length > 1 && !vides.fr.has(m) && !vides.en.has(m) && !vides.ar.has(m);
+    });
+  }
+
+  // Distance d'édition (Levenshtein), arrêtée dès qu'elle dépasse max.
+  function distance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var avant = [], i, j;
+    for (j = 0; j <= b.length; j++) avant[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var ligne = [i], mini = i;
+      for (j = 1; j <= b.length; j++) {
+        ligne[j] = Math.min(avant[j] + 1, ligne[j - 1] + 1, avant[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (ligne[j] < mini) mini = ligne[j];
+      }
+      if (mini > max) return max + 1;
+      avant = ligne;
+    }
+    return avant[b.length];
+  }
+
+  // Index BM25 d'une langue : chaque fiche = son texte dans la langue + ses mots-clés.
+  function creerIndex(fiches, langue) {
+    var df = new Map(), surfaces = new Map(), total = 0;
+    var docs = fiches.map(function (f) {
+      var tf = new Map(), liste = mots((f[langue] || f.fr) + ' ' + (f.mots || []).join(' '));
+      liste.forEach(function (m) {
+        var r = racine(m);
+        surfaces.set(m, r);
+        tf.set(r, (tf.get(r) || 0) + 1);
+      });
+      tf.forEach(function (_, r) { df.set(r, (df.get(r) || 0) + 1); });
+      total += liste.length;
+      return { fiche: f, tf: tf, taille: liste.length };
+    });
+    return { docs: docs, df: df, surfaces: surfaces, moyenne: total / Math.max(docs.length, 1) };
+  }
+
+  // Ramène un mot de la question à une racine connue ; tolère 1 faute (2 si le mot est long).
+  function resoudre(index, mot) {
+    var r = racine(mot);
+    if (index.df.has(r)) return r;
+    if (mot.length < 4) return null;
+    var max = mot.length >= 8 ? 2 : 1, meilleur = null, meilleure = max + 1;
+    index.surfaces.forEach(function (rac, surface) {
+      var d = distance(mot, surface, max);
+      if (d < meilleure) { meilleure = d; meilleur = rac; }
+    });
+    return meilleur;
+  }
+
+  var index = null;
+
+  function charger(fiches) {
+    if (!Array.isArray(fiches)) throw new Error('knowledge.json doit contenir une liste de fiches');
+    var valides = fiches.filter(function (f) { return f && f.id && f.fr && f.source; });
+    if (!valides.length) throw new Error('Aucune fiche valide dans knowledge.json');
+    index = {};
+    LANGUES.forEach(function (l) { index[l] = creerIndex(valides, l); });
+    return valides.length;
+  }
+
+  // Les n meilleures fiches pour la question, avec score BM25 et couverture.
+  function chercher(question, langue, n) {
+    if (!index) throw new Error('Base de connaissances non chargée');
+    var idx = index[langue] || index.fr, N = idx.docs.length;
+    var bruts = Array.from(new Set(mots(question)));
+    var termes = Array.from(new Set(bruts.map(function (m) { return resoudre(idx, m); }).filter(Boolean)));
+    return idx.docs.map(function (d) {
+      var score = 0, trouves = 0;
+      termes.forEach(function (t) {
+        var tf = d.tf.get(t);
+        if (!tf) return;
+        var nt = idx.df.get(t);
+        var idf = Math.log(1 + (N - nt + 0.5) / (nt + 0.5));
+        score += idf * tf * (K1 + 1) / (tf + K1 * (1 - B + B * d.taille / idx.moyenne));
+        trouves++;
+      });
+      return { fiche: d.fiche, score: score, couverture: bruts.length ? trouves / bruts.length : 0 };
+    }).filter(function (r) { return r.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; })
+      .slice(0, n || 3);
+  }
+
+  function suffisant(r) { return !!r && r.score >= SEUIL && r.couverture >= COUVERTURE; }
+
+  // Point d'entrée unique de l'assistant (voir PLAN.md, section 2).
+  function repondre(question, langue) {
+    if (LANGUES.indexOf(langue) < 0) langue = 'fr';
+    var meilleur = chercher(question, langue, 1)[0];
+    if (!suffisant(meilleur)) {
+      // La question est peut-être écrite dans une autre langue que celle de l'interface.
+      LANGUES.forEach(function (l) {
+        var r = l === langue ? null : chercher(question, l, 1)[0];
+        if (suffisant(r) && (!suffisant(meilleur) || r.score > meilleur.score)) meilleur = r;
+      });
+    }
+    var score = meilleur ? Math.round(meilleur.score * 100) / 100 : 0;
+    if (!suffisant(meilleur)) return { texte: INCERTAIN[langue], source: null, mode: 'incertain', score: score };
+    var f = meilleur.fiche;
+    return { texte: f[langue] || f.fr, source: f.source, mode: 'hors-ligne', score: score, id: f.id };
+  }
+
+  var api = { charger: charger, chercher: chercher, repondre: repondre, normaliser: normaliser,
+    mots: mots, racine: racine, distance: distance, SEUIL: SEUIL };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else global.FrugalAI = api;
+})(typeof self !== 'undefined' ? self : this);

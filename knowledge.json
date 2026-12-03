@@ -1,0 +1,122 @@
+[
+  {
+    "id": "k01",
+    "source": "Frugal AI Challenge 2026 — FST, Université de Nouakchott (Nuit de l'Info 2026)",
+    "fr": "Cet assistant répond à vos questions directement sur votre téléphone ou votre ordinateur. Il cherche la réponse dans une petite base de fiches vérifiées et affiche toujours la source. Il n'utilise pas de gros modèle d'IA : il reste rapide même sur un appareil ancien.",
+    "en": "This assistant answers your questions directly on your phone or computer. It looks for the answer in a small set of verified cards and always shows the source. It does not use a large AI model, so it stays fast even on an old device.",
+    "ar": "يجيب هذا المساعد عن أسئلتك مباشرة على هاتفك أو حاسوبك. يبحث عن الإجابة في مجموعة صغيرة من البطاقات الموثوقة ويعرض المصدر دائما. لا يستخدم نموذج ذكاء اصطناعي كبيرا، لذلك يبقى سريعا حتى على جهاز قديم.",
+    "mots": ["assistant", "présentation", "qui es-tu", "c'est quoi", "à quoi sert", "about", "who are you", "مساعد", "من أنت", "تعريف"]
+  },
+  {
+    "id": "k02",
+    "source": "MDN — API Service Worker, https://developer.mozilla.org/fr/docs/Web/API/Service_Worker_API",
+    "fr": "Oui, l'assistant fonctionne sans Internet. Au premier chargement, l'application et toutes les fiches sont enregistrées sur votre appareil. Ensuite, vous pouvez poser vos questions même en mode avion ou sans réseau.",
+    "en": "Yes, the assistant works without Internet. On first load, the app and all the cards are saved on your device. After that, you can ask your questions even in airplane mode or with no network.",
+    "ar": "نعم، يعمل المساعد بدون إنترنت. عند التحميل الأول يُحفظ التطبيق وجميع البطاقات على جهازك. بعد ذلك يمكنك طرح أسئلتك حتى في وضع الطيران أو بدون شبكة.",
+    "mots": ["hors ligne", "sans internet", "mode avion", "réseau", "connexion", "marche", "fonctionne", "offline", "airplane", "network", "works", "بدون إنترنت", "وضع الطيران", "شبكة", "اتصال", "يعمل"]
+  },
+  {
+    "id": "k03",
+    "source": "Guide d'utilisation de l'assistant — README de ce projet",
+    "fr": "Écrivez votre question dans le champ en bas du panneau, puis appuyez sur Entrée ou sur le bouton Envoyer. Utilisez des mots simples et précis. Vous pouvez aussi choisir une des questions proposées.",
+    "en": "Type your question in the field at the bottom of the panel, then press Enter or the Send button. Use simple, precise words. You can also pick one of the suggested questions.",
+    "ar": "اكتب سؤالك في الخانة أسفل اللوحة، ثم اضغط على زر الإدخال أو على زر إرسال. استخدم كلمات بسيطة ودقيقة. يمكنك أيضا اختيار أحد الأسئلة المقترحة.",
+    "mots": ["poser", "question", "écrire", "envoyer", "utiliser", "mode d'emploi", "aide", "how to use", "ask", "type", "send", "help", "اطرح", "سؤال", "اكتب", "إرسال", "استخدام", "مساعدة"]
+  },
+  {
+    "id": "k04",
+    "source": "W3C — Structural markup and right-to-left text in HTML, https://www.w3.org/International/questions/qa-html-dir",
+    "fr": "L'assistant parle français, anglais et arabe. Choisissez la langue avec les boutons FR, EN et AR en haut de l'écran. En arabe, la page s'affiche de droite à gauche.",
+    "en": "The assistant speaks French, English and Arabic. Choose the language with the FR, EN and AR buttons at the top of the screen. In Arabic, the page is shown from right to left.",
+    "ar": "يتحدث المساعد الفرنسية والإنجليزية والعربية. اختر اللغة بالأزرار FR وEN وAR في أعلى الشاشة. بالعربية، تُعرض الصفحة من اليمين إلى اليسار.",
+    "mots": ["langue", "choisir la langue", "langue de l interface", "changer", "arabe", "anglais", "français", "traduire", "language", "choose language", "app language", "change", "arabic", "english", "french", "translate", "لغة", "تغيير", "أغير", "أبدل", "اختيار اللغة", "لغة التطبيق", "العربية", "الفرنسية", "الإنجليزية", "ترجمة"]
+  },
+  {
+    "id": "k05",
+    "source": "MDN — Web Speech API, https://developer.mozilla.org/fr/docs/Web/API/Web_Speech_API",
+    "fr": "Appuyez sur le bouton « Écouter » sous une réponse pour l'entendre à voix haute. La voix est produite par votre appareil, sans Internet quand une voix locale est installée. Appuyez à nouveau pour arrêter.",
+    "en": "Press the “Listen” button under an answer to hear it read aloud. The voice is produced by your device, without Internet when a local voice is installed. Press again to stop.",
+    "ar": "اضغط على زر «استمع» تحت الإجابة لسماعها بصوت عال. يُنتج الصوت جهازك، بدون إنترنت عندما يكون صوت محلي مثبتا. اضغط مرة أخرى للإيقاف.",
+    "mots": ["écouter", "voix", "lire", "lecture", "audio", "haute voix", "malvoyant", "listen", "voice", "read aloud", "speak", "استمع", "صوت", "قراءة", "اسمع"]
+  },
+  {
+    "id": "k06",
+    "source": "Frugal AI Challenge 2026 — exigence « gestion responsable des réponses incertaines »",
+    "fr": "Quand l'assistant ne trouve pas de fiche assez proche de votre question, il répond « Je ne suis pas sûr » au lieu d'inventer une réponse. Reformulez avec d'autres mots, ou posez une question plus courte.",
+    "en": "When the assistant finds no card close enough to your question, it answers “I'm not sure” instead of making up an answer. Rephrase with other words, or ask a shorter question.",
+    "ar": "عندما لا يجد المساعد بطاقة قريبة بما يكفي من سؤالك، يجيب «لست متأكدا» بدلا من اختلاق إجابة. أعد الصياغة بكلمات أخرى، أو اطرح سؤالا أقصر.",
+    "mots": ["pas sûr", "incertain", "comprend pas", "mauvaise réponse", "erreur", "invente", "not sure", "wrong answer", "understand", "mistake", "متأكد", "لا يفهم", "خطأ", "إجابة خاطئة"]
+  },
+  {
+    "id": "k07",
+    "source": "Règlement (UE) 2016/679 (RGPD), article 5 — minimisation des données",
+    "fr": "Vos questions ne sont ni enregistrées ni envoyées : la recherche se fait entièrement sur votre appareil. Seul votre choix de langue est gardé dans le navigateur. Ne tapez jamais de mot de passe ou de numéro de carte dans un assistant.",
+    "en": "Your questions are neither stored nor sent: the search happens entirely on your device. Only your language choice is kept in the browser. Never type a password or a card number into an assistant.",
+    "ar": "لا تُحفظ أسئلتك ولا تُرسل: يتم البحث بالكامل على جهازك. يُحفظ اختيارك للغة فقط في المتصفح. لا تكتب أبدا كلمة سر أو رقم بطاقة في أي مساعد.",
+    "mots": ["vie privée", "données", "enregistrées", "confidentialité", "personnelles", "espionne", "privacy", "data", "stored", "saved", "personal", "خصوصية", "بيانات", "تحفظ", "شخصية", "سرية"]
+  },
+  {
+    "id": "k08",
+    "source": "MDN — Applications web progressives (PWA), https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps",
+    "fr": "Vous pouvez installer l'assistant comme une application. Sur Android avec Chrome, ouvrez le menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone avec Safari, touchez Partager puis « Sur l'écran d'accueil ».",
+    "en": "You can install the assistant like an app. On Android with Chrome, open the ⋮ menu then “Install app” or “Add to Home screen”. On iPhone with Safari, tap Share then “Add to Home Screen”.",
+    "ar": "يمكنك تثبيت المساعد مثل تطبيق. على أندرويد مع كروم، افتح القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على آيفون مع سفاري، اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",
+    "mots": ["installer", "installation", "écran d'accueil", "télécharger", "application", "téléphone", "install", "home screen", "download", "app", "phone", "تثبيت", "تطبيق", "تحميل", "الشاشة الرئيسية", "هاتف"]
+  },
+  {
+    "id": "k09",
+    "source": "W3C — WCAG 2.2, critère 2.1.1 Clavier, https://www.w3.org/TR/WCAG22/",
+    "fr": "Tout se fait au clavier : Tab pour passer d'un élément à l'autre, Maj+Tab pour revenir, Entrée pour envoyer ou activer un bouton. L'élément actif est entouré d'un cadre bien visible.",
+    "en": "Everything works with the keyboard: Tab to move to the next element, Shift+Tab to go back, Enter to send or press a button. The active element has a clearly visible outline.",
+    "ar": "يمكن استخدام كل شيء بلوحة المفاتيح: زر Tab للانتقال إلى العنصر التالي، وShift+Tab للرجوع، وزر الإدخال للإرسال أو تفعيل زر. العنصر النشط محاط بإطار واضح.",
+    "mots": ["clavier", "souris", "tab", "touche", "raccourci", "naviguer", "keyboard", "mouse", "shortcut", "key", "navigate", "لوحة المفاتيح", "فأرة", "اختصار", "مفتاح"]
+  },
+  {
+    "id": "k10",
+    "source": "W3C — WCAG 2.2, critère 1.4.3 Contraste (minimum), https://www.w3.org/TR/WCAG22/",
+    "fr": "Pour agrandir le texte, utilisez le zoom du navigateur : Ctrl et + sur ordinateur, ou écartez deux doigts sur téléphone. Les couleurs de l'assistant respectent un contraste d'au moins 4,5 pour 1, recommandé pour les personnes malvoyantes.",
+    "en": "To make the text bigger, use the browser zoom: Ctrl and + on a computer, or spread two fingers on a phone. The assistant's colours have a contrast of at least 4.5 to 1, as recommended for people with low vision.",
+    "ar": "لتكبير النص، استخدم تكبير المتصفح: Ctrl و+ على الحاسوب، أو باعد بين إصبعين على الهاتف. تحترم ألوان المساعد تباينا لا يقل عن 4.5 إلى 1، وهو الموصى به لضعاف البصر.",
+    "mots": ["agrandir", "texte", "taille", "zoom", "petit", "contraste", "malvoyant", "couleurs", "bigger", "text size", "small", "contrast", "low vision", "تكبير", "النص", "حجم الخط", "تباين", "ضعاف البصر"]
+  },
+  {
+    "id": "k11",
+    "source": "UIT — Facts and Figures 2024, https://www.itu.int/itu-d/reports/statistics/facts-figures-2024/",
+    "fr": "L'inclusion numérique, c'est permettre à chacun d'utiliser les outils numériques, quels que soient sa connexion, son équipement, sa langue ou son handicap. Selon l'UIT, environ 2,6 milliards de personnes n'utilisaient pas Internet en 2024.",
+    "en": "Digital inclusion means letting everyone use digital tools, whatever their connection, device, language or disability. According to the ITU, about 2.6 billion people were not using the Internet in 2024.",
+    "ar": "الإدماج الرقمي هو تمكين الجميع من استخدام الأدوات الرقمية مهما كان اتصالهم أو جهازهم أو لغتهم أو إعاقتهم. حسب الاتحاد الدولي للاتصالات، لم يكن نحو 2.6 مليار شخص يستخدمون الإنترنت في عام 2024.",
+    "mots": ["inclusion numérique", "fracture numérique", "accès", "exclusion", "handicap", "digital inclusion", "digital divide", "access", "disability", "الإدماج الرقمي", "الفجوة الرقمية", "إعاقة", "ولوج"]
+  },
+  {
+    "id": "k12",
+    "source": "AFNOR — Spec 2314, Référentiel général pour l'IA frugale (2024)",
+    "fr": "Une IA frugale rend le service attendu en utilisant le moins possible de calcul, de mémoire, d'énergie et de réseau. Ici, pas de gros modèle : une recherche par mots-clés (BM25) dans quelques fiches, qui tient en moins de 100 Ko.",
+    "en": "A frugal AI delivers the expected service while using as little computing, memory, energy and network as possible. Here there is no large model: a keyword search (BM25) over a few cards, which fits in less than 100 KB.",
+    "ar": "الذكاء الاصطناعي المقتصد يقدم الخدمة المطلوبة باستخدام أقل قدر ممكن من الحساب والذاكرة والطاقة والشبكة. هنا لا يوجد نموذج كبير: بحث بالكلمات المفتاحية (BM25) في بطاقات قليلة، حجمه أقل من 100 كيلوبايت.",
+    "mots": ["ia frugale", "frugal", "frugalité", "énergie", "sobriété", "environnement", "écologie", "bm25", "comment ça marche", "frugal ai", "energy", "environment", "مقتصد", "طاقة", "بيئة", "الذكاء الاصطناعي"]
+  },
+  {
+    "id": "k13",
+    "source": "Constitution de la République islamique de Mauritanie (1991, révisée), article 6",
+    "fr": "En Mauritanie, l'arabe est la langue officielle ; l'arabe, le poular, le soninké et le wolof sont les langues nationales. Le hassaniya, l'arabe parlé au quotidien, n'est pas encore pris en charge : c'est une amélioration prévue.",
+    "en": "In Mauritania, Arabic is the official language; Arabic, Pulaar, Soninke and Wolof are the national languages. Hassaniya, the Arabic spoken every day, is not supported yet: it is a planned improvement.",
+    "ar": "في موريتانيا، العربية هي اللغة الرسمية، والعربية والبولارية والسوننكية والولفية هي اللغات الوطنية. الحسانية، وهي العربية المتداولة يوميا، غير مدعومة بعد: إنها تحسين مخطط له.",
+    "mots": ["hassaniya", "mauritanie", "langues nationales", "poular", "pulaar", "soninké", "wolof", "dialecte", "mauritania", "national languages", "الحسانية", "موريتانيا", "اللغات الوطنية", "لهجة"]
+  },
+  {
+    "id": "k14",
+    "source": "MDN — API Cache, https://developer.mozilla.org/fr/docs/Web/API/Cache",
+    "fr": "L'assistant économise vos données mobiles : toute l'application pèse moins de 100 Ko et n'est téléchargée qu'une seule fois. Ensuite, poser une question ne consomme aucune donnée, car la réponse est calculée sur votre appareil.",
+    "en": "The assistant saves your mobile data: the whole app weighs less than 100 KB and is downloaded only once. After that, asking a question uses no data, because the answer is computed on your device.",
+    "ar": "يوفر المساعد بيانات هاتفك: حجم التطبيق كله أقل من 100 كيلوبايت ويُحمَّل مرة واحدة فقط. بعد ذلك لا يستهلك طرح سؤال أي بيانات، لأن الإجابة تُحسب على جهازك.",
+    "mots": ["données mobiles", "forfait", "consommation", "mégaoctets", "crédit", "coût", "gratuit", "poids", "mobile data", "cost", "free", "size", "بيانات الهاتف", "رصيد", "استهلاك", "مجاني", "حجم"]
+  },
+  {
+    "id": "k15",
+    "source": "Cybermalveillance.gouv.fr — fiche réflexe « Hameçonnage (phishing) », https://www.cybermalveillance.gouv.fr",
+    "fr": "Ne communiquez jamais votre mot de passe, votre code PIN ou un code reçu par SMS, même si on vous le demande au nom d'une banque ou d'un service. Un vrai service ne vous le demandera jamais. En cas de doute, contactez-le par son numéro officiel.",
+    "en": "Never share your password, your PIN or a code received by SMS, even if someone asks for it on behalf of a bank or a service. A real service will never ask you for it. If in doubt, contact it through its official number.",
+    "ar": "لا تعط أبدا كلمة السر أو الرمز السري أو رمزا وصلك في رسالة قصيرة، حتى لو طُلب منك باسم بنك أو خدمة. الخدمة الحقيقية لن تطلبه منك أبدا. عند الشك، اتصل بها عبر رقمها الرسمي.",
+    "mots": ["mot de passe", "code", "sms", "arnaque", "phishing", "hameçonnage", "sécurité", "banque", "password", "pin", "scam", "security", "bank", "كلمة السر", "احتيال", "رمز", "أمان", "بنك"]
+  }
+]
