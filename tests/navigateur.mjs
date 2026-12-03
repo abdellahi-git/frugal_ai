@@ -188,6 +188,15 @@ try {
   verifier(await jusqua(`document.getElementById('reseau').textContent.includes('coupé')`), 'statut « Réseau : coupé »');
   r = await demander('asistant hors lign');
   verifier(/^Oui/.test(r.texte), `réponse hors ligne malgré les fautes (${r.duree})`);
+  // Conversation, hors ligne, interface en français : la réponse suit la langue de la phrase.
+  for (const [q, debut, badge] of [['hello', 'Hello!', 'Hors ligne'], ['bonjour', 'Bonjour !', 'Hors ligne'],
+    ['السلام عليكم', 'مرحبا!', 'Hors ligne'], ['merci', 'Avec plaisir', 'Hors ligne'],
+    ['quel temps fait-il ?', 'Je ne peux répondre', 'Hors sujet']]) {
+    r = await demander(q);
+    console.log(`    « ${q} » → [${r.badge}] ${r.texte} (${r.duree})`);
+    verifier(r.texte.startsWith(debut) && r.badge === badge && !r.source, `« ${q} » → « ${debut}… »`);
+  }
+  await capture('4-conversation.png');
   const reseau = requetes.filter(x => !x.sw);
   verifier(reseau.length === 0, `aucune requête hors cache (${requetes.length} fichiers servis par le service worker)`);
   await capture('3-hors-ligne.png');
