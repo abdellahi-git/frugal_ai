@@ -127,6 +127,20 @@ try {
   verifier(await jusqua(`document.querySelectorAll('.message-assistant').length === ${avant + 1}`), 'Entrée sur une suggestion → réponse');
   verifier(await js(`!!document.querySelector('.ecouter[aria-label]')`), 'bouton Écouter présent, avec label ARIA');
 
+  // Lecture vocale : on espionne speechSynthesis.speak (le navigateur headless n'a pas de haut-parleur)
+  const lecture = await js(`(() => {
+    const lu = [];
+    speechSynthesis.speak = u => lu.push({ texte: u.text, langue: u.lang });
+    const b = [...document.querySelectorAll('.ecouter')].pop();
+    b.click(); const pendant = b.getAttribute('aria-pressed') + '/' + b.textContent;
+    b.click(); const apres = b.getAttribute('aria-pressed') + '/' + b.textContent;
+    return { lu, pendant, apres, voix: speechSynthesis.getVoices().filter(v => v.localService).map(v => v.lang) };
+  })()`);
+  verifier(lecture.lu.length === 1 && lecture.lu[0].langue === 'fr-FR' && lecture.lu[0].texte.length > 20,
+    'Écouter lit la réponse en fr-FR');
+  verifier(lecture.pendant === 'true/Arrêter' && lecture.apres === 'false/Écouter', 'deuxième appui : arrêt');
+  console.log('    voix locales (hors ligne) :', lecture.voix.join(', ') || 'aucune');
+
   console.log('2. Serveur arrêté (équivalent du mode avion)');
   serveur.kill(); await attendre(300);
   requetes.length = 0;
