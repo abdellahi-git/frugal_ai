@@ -3,8 +3,9 @@
 (function (global) {
   'use strict';
 
-  var SEUIL = 1.5;         // score BM25 minimal pour répondre (fixé avec tests/search.test.js)
-  var COUVERTURE = 0.5;    // part minimale des mots de la question trouvés dans la fiche
+  // Seuils de réponse, fixés avec tests/eval.mjs (60 questions + 6 hors sujet). En dessous : « pas sûr ».
+  var SEUIL = 1.5, COUVERTURE = 0.5;          // cas normal : la moitié des mots de la question trouvés
+  var SEUIL_FORT = 3.5, COUVERTURE_MIN = 0.3; // peu de mots trouvés, mais très spécifiques à la fiche
   var K1 = 1.2, B = 0.75;  // paramètres classiques de BM25
   var LANGUES = ['fr', 'en', 'ar'];
   var ARABE = /[\u0600-\u06ff]/;
@@ -236,7 +237,10 @@
       .slice(0, n || 3);
   }
 
-  function suffisant(r) { return !!r && r.score >= SEUIL && r.couverture >= COUVERTURE; }
+  function suffisant(r) {
+    return !!r && ((r.score >= SEUIL && r.couverture >= COUVERTURE) ||
+      (r.score >= SEUIL_FORT && r.couverture >= COUVERTURE_MIN));
+  }
 
   // Point d'entrée unique de l'assistant (voir PLAN.md, section 2).
   // langue = langue de l'interface ; la réponse est donnée dans la langue de la question.
