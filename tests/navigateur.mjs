@@ -1,0 +1,151 @@
+// Test de bout en bout dans un vrai navigateur (Edge ou Chrome, sans dépendance).
+// Lancer : node tests/navigateur.mjs        Variable NAVIGATEUR = chemin du navigateur si besoin.
+// 1) en ligne : chargement, question FR, arabe RTL, clavier ; 2) serveur arrêté : la page recharge
+// depuis le cache et l'assistant répond toujours. Captures dans tests/captures/.
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const ICI = import.meta.dirname, RACINE = path.resolve(ICI, '..');
+const PORT = 8765, DEBUG = 9333, URL_APP = `http://localhost:${PORT}/?lang=fr`;
+const CAPTURES = path.join(ICI, 'captures');
+const NAV = process.env.NAVIGATEUR || [
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  '/usr/bin/google-chrome', '/usr/bin/chromium',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+].find(p => fs.existsSync(p));
+if (!NAV) { console.error('Aucun navigateur trouvé : définissez NAVIGATEUR'); process.exit(1); }
+
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+let echecs = 0;
+function verifier(ok, message) { console.log((ok ? '  ✓ ' : '  ✗ ') + message); if (!ok) echecs++; }
+
+fs.mkdirSync(CAPTURES, { recursive: true });
+const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'frugal-'));
+let serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, PORT } });
+const nav = spawn(NAV, ['--headless=new', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${profil}`,
+  '--no-first-run', '--window-size=412,900', 'about:blank'], { stdio: 'ignore' });
+
+// Petit client du protocole DevTools
+let ws, id = 0;
+const enAttente = new Map(), ecouteurs = [];
+async function connecter() {
+  for (let i = 0; i < 50; i++) {
+    try {
+      const pages = await (await fetch(`http://127.0.0.1:${DEBUG}/json/list`)).json();
+      const page = pages.find(p => p.type === 'page');
+      if (page) { ws = new WebSocket(page.webSocketDebuggerUrl); break; }
+    } catch (e) { /* le navigateur démarre */ }
+    await attendre(200);
+  }
+  await new Promise((ok, ko) => { ws.onopen = ok; ws.onerror = ko; });
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.id && enAttente.has(m.id)) { enAttente.get(m.id)(m); enAttente.delete(m.id); }
+    if (m.method) ecouteurs.forEach(f => f(m));
+  };
+}
+function cdp(method, params = {}) {
+  return new Promise((ok, ko) => {
+    const n = ++id;
+    enAttente.set(n, m => (m.error ? ko(new Error(method + ': ' + m.error.message)) : ok(m.result)));
+    ws.send(JSON.stringify({ id: n, method, params }));
+  });
+}
+async function js(expression) {
+  const r = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || expression);
+  return r.result.value;
+}
+async function jusqua(expression, ms = 8000) {
+  for (let t = 0; t < ms; t += 100) { if (await js(expression)) return true; await attendre(100); }
+  return false;
+}
+async function capture(nom) {
+  const { data } = await cdp('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(CAPTURES, nom), Buffer.from(data, 'base64'));
+}
+async function demander(question) {
+  return js(`(() => {
+    const champ = document.getElementById('question');
+    champ.value = ${JSON.stringify(question)};
+    document.getElementById('formulaire').requestSubmit();
+    const m = [...document.querySelectorAll('.message-assistant')].pop();
+    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.badge').textContent,
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.meta span:nth-child(2)').textContent };
+  })()`);
+}
+async function touche(key, shift = false) {
+  const p = { key, code: key, windowsVirtualKeyCode: key === 'Tab' ? 9 : 13, modifiers: shift ? 8 : 0 };
+  if (key === 'Enter') p.text = String.fromCharCode(13);
+  await cdp('Input.dispatchKeyEvent', { type: 'keyDown', ...p });
+  await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...p });
+}
+
+const requetes = [];
+try {
+  await connecter();
+  await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Network.enable');
+  ecouteurs.push(m => {
+    if (m.method === 'Network.responseReceived') requetes.push({ url: m.params.response.url, sw: m.params.response.fromServiceWorker });
+    if (m.method === 'Network.loadingFailed') requetes.push({ url: '(échec)', sw: false });
+  });
+
+  console.log('1. En ligne');
+  await cdp('Page.navigate', { url: URL_APP });
+  verifier(await jusqua(`!document.getElementById('question').disabled`), 'fiches chargées, champ actif');
+  verifier(await jusqua(`document.getElementById('reseau').textContent.includes('Disponible hors ligne')`),
+    'service worker prêt : « Disponible hors ligne »');
+  let r = await demander('Est-ce que ça marche sans Internet ?');
+  verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte) && r.source?.includes('MDN'), `réponse FR sourcée (${r.duree})`);
+  r = await demander('Quelle est la capitale du Japon ?');
+  verifier(r.badge === 'Pas sûr' && r.texte.startsWith('Je ne suis pas sûr') && !r.source, 'hors sujet → « Je ne suis pas sûr », sans source');
+  await capture('1-fr.png');
+
+  await js(`document.querySelector('[data-lang=ar]').click()`);
+  verifier(await js(`document.documentElement.dir === 'rtl' && document.documentElement.lang === 'ar'`), 'arabe : dir="rtl", lang="ar"');
+  r = await demander('هل تُحفظ أسئلتي؟');
+  verifier(/[\u0600-\u06ff]/.test(r.texte) && r.source?.includes('RGPD'), 'réponse en arabe, avec source');
+  await capture('2-ar.png');
+  await js(`document.querySelector('[data-lang=fr]').click()`);
+
+  // Clavier : Tab depuis le haut de page, puis Entrée sur une suggestion
+  await cdp('Page.reload');
+  await jusqua(`!document.getElementById('question').disabled`);
+  const ordre = [];
+  for (let i = 0; i < 9; i++) {
+    await touche('Tab');
+    ordre.push(await js(`(e => e.id || e.dataset.lang || e.className || e.textContent.slice(0, 20))(document.activeElement)`));
+  }
+  verifier(ordre[0] === 'saut' && ordre.slice(1, 4).join() === 'fr,en,ar' && ordre.includes('question'), 'ordre clavier : ' + ordre.join(' → '));
+  verifier(await js(`getComputedStyle(document.activeElement).outlineStyle !== 'none'`), 'focus visible');
+  await js(`document.querySelector('#suggestions button').focus()`);
+  const avant = await js(`document.querySelectorAll('.message-assistant').length`);
+  await touche('Enter');
+  verifier(await jusqua(`document.querySelectorAll('.message-assistant').length === ${avant + 1}`), 'Entrée sur une suggestion → réponse');
+  verifier(await js(`!!document.querySelector('.ecouter[aria-label]')`), 'bouton Écouter présent, avec label ARIA');
+
+  console.log('2. Serveur arrêté (équivalent du mode avion)');
+  serveur.kill(); await attendre(300);
+  requetes.length = 0;
+  await cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  await cdp('Page.reload');
+  verifier(await jusqua(`document.readyState === 'complete' && !document.getElementById('question').disabled`), 'la page recharge depuis le cache');
+  verifier(await jusqua(`document.getElementById('reseau').textContent.includes('coupé')`), 'statut « Réseau : coupé »');
+  r = await demander('asistant hors lign');
+  verifier(/^Oui/.test(r.texte), `réponse hors ligne malgré les fautes (${r.duree})`);
+  const reseau = requetes.filter(x => !x.sw);
+  verifier(reseau.length === 0, `aucune requête hors cache (${requetes.length} fichiers servis par le service worker)`);
+  await capture('3-hors-ligne.png');
+} catch (e) {
+  console.error('Erreur :', e.message); echecs++;
+} finally {
+  try { ws?.close(); } catch (e) { /* déjà fermé */ }
+  nav.kill(); serveur.kill();
+  await attendre(500);
+  try { fs.rmSync(profil, { recursive: true, force: true }); } catch (e) { /* fichiers encore verrouillés */ }
+}
+console.log(echecs ? `\n${echecs} échec(s)` : '\nTout est vert. Captures dans tests/captures/');
+process.exit(echecs ? 1 : 0);

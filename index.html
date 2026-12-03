@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant Frugal AI</title>
+  <meta name="description" content="Assistant léger qui répond en français, anglais et arabe, même sans Internet.">
+  <meta name="theme-color" content="#0B6B3A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="saut" href="#question" data-t="aller">Aller à la question</a>
+
+  <header class="entete">
+    <div class="marque">
+      <img src="icon.svg" alt="" width="36" height="36">
+      <h1 data-t="titre">Assistant Frugal AI</h1>
+    </div>
+    <div class="langues" role="group" data-ta="choixLangue" aria-label="Choisir la langue">
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="ar" lang="ar" aria-label="العربية">AR</button>
+    </div>
+  </header>
+
+  <!-- Module à brancher dans l'application du sujet national : cette section + search.js + app.js + knowledge.json -->
+  <main id="assistant-frugal" class="assistant">
+    <div class="etat">
+      <span class="badge badge-hors-ligne" data-t="badge" data-tt="badgeTitre">Hors ligne</span>
+      <span id="reseau" class="reseau" role="status"></span>
+    </div>
+    <p class="intro" data-t="intro">Posez une question. La réponse est calculée sur votre appareil, même sans Internet.</p>
+
+    <ol id="fil" class="fil" role="log" aria-live="polite" data-ta="conversation" aria-label="Conversation"></ol>
+
+    <div id="suggestions" class="suggestions" role="group" data-ta="suggestionsLabel" aria-label="Questions proposées"></div>
+
+    <form id="formulaire" class="formulaire" autocomplete="off">
+      <label for="question" class="visuel-cache" data-t="label">Votre question</label>
+      <input id="question" name="question" type="text" maxlength="300" required disabled
+             autocomplete="off" spellcheck="false" data-tp="exemple">
+      <button type="submit" id="envoyer" data-t="envoyer" disabled>Envoyer</button>
+    </form>
+  </main>
+
+  <footer class="pied">
+    <p data-t="pied">Réponses calculées sur votre appareil. Aucune question n'est enregistrée.</p>
+  </footer>
+
+  <script src="search.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+/* app.js — Interface de l'assistant : langue FR/EN/AR, fil de conversation, lecture vocale.
+   Aucune question n'est enregistrée : elles ne vivent que dans la page ouverte. */
+(function () {
+  'use strict';
+
+  var TEXTES = {
+    fr: {
+      titre: 'Assistant Frugal AI', aller: 'Aller à la question', choixLangue: 'Choisir la langue',
+      badge: 'Hors ligne', badgeTitre: 'Les réponses sont calculées sur votre appareil, sans Internet.',
+      intro: 'Posez une question. La réponse est calculée sur votre appareil, même sans Internet.',
+      conversation: 'Conversation', suggestionsLabel: 'Questions proposées',
+      label: 'Votre question', exemple: 'Ex. : Ça marche sans Internet ?', envoyer: 'Envoyer',
+      pied: "Réponses calculées sur votre appareil. Aucune question n'est enregistrée.",
+      vous: 'Vous', assistant: 'Assistant', source: 'Source :', duree: 'Réponse en {ms} ms',
+      modes: { 'hors-ligne': 'Hors ligne', 'incertain': 'Pas sûr' },
+      ecouter: 'Écouter', arreter: 'Arrêter', ecouterLabel: 'Écouter la réponse',
+      reseauOui: 'Réseau : connecté', reseauNon: "Réseau : coupé — l'assistant répond quand même",
+      pret: 'Disponible hors ligne', chargement: 'Chargement des fiches…',
+      erreur: 'Impossible de charger les fiches. Rechargez la page une fois connecté.',
+      questions: ['Ça marche sans Internet ?', 'Mes questions sont-elles enregistrées ?', "C'est quoi l'IA frugale ?"]
+    },
+    en: {
+      titre: 'Frugal AI Assistant', aller: 'Skip to the question', choixLangue: 'Choose the language',
+      badge: 'Offline', badgeTitre: 'Answers are computed on your device, without Internet.',
+      intro: 'Ask a question. The answer is computed on your device, even without Internet.',
+      conversation: 'Conversation', suggestionsLabel: 'Suggested questions',
+      label: 'Your question', exemple: 'E.g. Does it work without Internet?', envoyer: 'Send',
+      pied: 'Answers computed on your device. No question is stored.',
+      vous: 'You', assistant: 'Assistant', source: 'Source:', duree: 'Answered in {ms} ms',
+      modes: { 'hors-ligne': 'Offline', 'incertain': 'Not sure' },
+      ecouter: 'Listen', arreter: 'Stop', ecouterLabel: 'Listen to the answer',
+      reseauOui: 'Network: connected', reseauNon: 'Network: off — the assistant still answers',
+      pret: 'Available offline', chargement: 'Loading cards…',
+      erreur: 'Could not load the cards. Reload the page once connected.',
+      questions: ['Does it work without Internet?', 'Is my data stored?', 'How do I install the app?']
+    },
+    ar: {
+      titre: 'مساعد الذكاء الاصطناعي المقتصد', aller: 'انتقل إلى السؤال', choixLangue: 'اختر اللغة',
+      badge: 'بدون إنترنت', badgeTitre: 'تُحسب الإجابات على جهازك، بدون إنترنت.',
+      intro: 'اطرح سؤالا. تُحسب الإجابة على جهازك، حتى بدون إنترنت.',
+      conversation: 'المحادثة', suggestionsLabel: 'أسئلة مقترحة',
+      label: 'سؤالك', exemple: 'مثال: هل يعمل بدون إنترنت؟', envoyer: 'إرسال',
+      pied: 'تُحسب الإجابات على جهازك. لا يُحفظ أي سؤال.',
+      vous: 'أنت', assistant: 'المساعد', source: 'المصدر:', duree: 'الإجابة في {ms} ميلي ثانية',
+      modes: { 'hors-ligne': 'بدون إنترنت', 'incertain': 'غير متأكد' },
+      ecouter: 'استمع', arreter: 'إيقاف', ecouterLabel: 'استمع إلى الإجابة',
+      reseauOui: 'الشبكة: متصلة', reseauNon: 'الشبكة: مقطوعة — المساعد يجيب رغم ذلك',
+      pret: 'متاح بدون إنترنت', chargement: 'جار تحميل البطاقات…',
+      erreur: 'تعذر تحميل البطاقات. أعد تحميل الصفحة عند الاتصال.',
+      questions: ['هل يعمل المساعد بدون إنترنت؟', 'هل تُحفظ أسئلتي؟', 'كيف أغير اللغة؟']
+    }
+  };
+  var VOIX = { fr: 'fr-FR', en: 'en-US', ar: 'ar-SA' };
+  var CLE_LANGUE = 'frugal-ai-langue'; // seule donnée gardée : le choix de langue
+
+  var racine = document.documentElement;
+  var fil = document.getElementById('fil');
+  var champ = document.getElementById('question');
+  var bouton = document.getElementById('envoyer');
+  var reseau = document.getElementById('reseau');
+  var langue = langueDeDepart();
+  var pret = false, horsLignePret = false, etatChargement = 'chargement';
+  var synthese = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  var lectureEnCours = null;
+
+  function T() { return TEXTES[langue]; }
+
+  function langueDeDepart() {
+    var demandee = new URLSearchParams(location.search).get('lang');
+    if (TEXTES[demandee]) return demandee;
+    try { var gardee = localStorage.getItem(CLE_LANGUE); if (TEXTES[gardee]) return gardee; } catch (e) { /* stockage bloqué */ }
+    var nav = (navigator.language || 'fr').slice(0, 2);
+    return TEXTES[nav] ? nav : 'fr';
+  }
+
+  function element(balise, classe, texte) {
+    var el = document.createElement(balise);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte; // textContent : jamais d'HTML injecté
+    return el;
+  }
+
+  function appliquerLangue(l) {
+    langue = l;
+    racine.lang = l;
+    racine.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.title = T().titre;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T()[el.dataset.t]; });
+    document.querySelectorAll('[data-ta]').forEach(function (el) { el.setAttribute('aria-label', T()[el.dataset.ta]); });
+    document.querySelectorAll('[data-tt]').forEach(function (el) { el.title = T()[el.dataset.tt]; });
+    document.querySelectorAll('[data-tp]').forEach(function (el) { el.placeholder = T()[el.dataset.tp]; });
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === l));
+    });
+    afficherSuggestions();
+    afficherReseau();
+    try { localStorage.setItem(CLE_LANGUE, l); } catch (e) { /* stockage bloqué : sans gravité */ }
+  }
+
+  function afficherSuggestions() {
+    var zone = document.getElementById('suggestions');
+    zone.textContent = '';
+    T().questions.forEach(function (q) {
+      var b = element('button', '', q);
+      b.type = 'button';
+      b.disabled = !pret;
+      b.addEventListener('click', function () { envoyer(q); });
+      zone.appendChild(b);
+    });
+  }
+
+  function afficherReseau() {
+    var morceaux = [navigator.onLine ? T().reseauOui : T().reseauNon];
+    if (etatChargement !== 'pret') morceaux.push(T()[etatChargement]);
+    else if (horsLignePret) morceaux.push(T().pret);
+    reseau.textContent = morceaux.join(' · ');
+  }
+
+  // Sépare « Titre — https://… » pour faire de l'URL un lien.
+  function ligneSource(source) {
+    var p = element('p', 'source', T().source + ' ');
+    var url = source.match(/https?:\/\/\S+/);
+    if (!url) { p.appendChild(document.createTextNode(source)); return p; }
+    var titre = source.slice(0, url.index).replace(/[\s,—-]+$/, '');
+    var a = element('a', '', titre || url[0]);
+    a.href = url[0];
+    a.target = '_blank';
+    a.rel = 'noopener';
+    p.appendChild(a);
+    return p;
+  }
+
+  function messageVous(question) {
+    var li = element('li', 'message message-vous');
+    li.appendChild(element('span', 'visuel-cache', T().vous + ' : '));
+    li.appendChild(element('p', '', question)).dir = 'auto'; // sens selon l'écriture tapée
+    fil.appendChild(li);
+  }
+
+  function messageAssistant(r, duree) {
+    var li = element('li', 'message message-assistant' + (r.mode === 'incertain' ? ' message-incertain' : ''));
+    li.lang = langue;
+    li.dir = langue === 'ar' ? 'rtl' : 'ltr'; // garde son sens si l'on change de langue ensuite
+    li.appendChild(element('span', 'visuel-cache', T().assistant + ' : '));
+    li.appendChild(element('p', 'texte', r.texte));
+    var meta = element('div', 'meta');
+    meta.appendChild(element('span', 'badge badge-' + r.mode, T().modes[r.mode]));
+    meta.appendChild(element('span', '', T().duree.replace('{ms}', duree.toFixed(1))));
+    if (synthese) meta.appendChild(boutonEcouter(r.texte, langue));
+    if (r.source) meta.appendChild(ligneSource(r.source));
+    li.appendChild(meta);
+    fil.appendChild(li);
+    li.scrollIntoView({ block: 'nearest' });
+  }
+
+  function envoyer(question) {
+    question = String(question || '').trim();
+    if (!question || !pret) return;
+    messageVous(question);
+    var debut = performance.now(), r;
+    try {
+      r = window.FrugalAI.repondre(question, langue);
+    } catch (e) {
+      r = { texte: T().erreur, source: null, mode: 'incertain', score: 0 };
+    }
+    messageAssistant(r, performance.now() - debut);
+    champ.value = '';
+    champ.focus();
+  }
+
+  /* Lecture vocale : voix de l'appareil, de préférence locale (fonctionne hors ligne). */
+  function choisirVoix(l) {
+    var voix = synthese.getVoices().filter(function (v) { return v.lang.toLowerCase().indexOf(l) === 0; });
+    return voix.filter(function (v) { return v.localService; })[0] || voix[0] || null;
+  }
+
+  function finLecture() {
+    if (!lectureEnCours) return;
+    lectureEnCours.setAttribute('aria-pressed', 'false');
+    lectureEnCours.textContent = TEXTES[lectureEnCours.dataset.langue].ecouter;
+    lectureEnCours = null;
+  }
+
+  function boutonEcouter(texte, l) {
+    var b = element('button', 'ecouter', T().ecouter);
+    b.type = 'button';
+    b.dataset.langue = l;
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', T().ecouterLabel);
+    b.addEventListener('click', function () {
+      var memeBouton = lectureEnCours === b;
+      synthese.cancel();
+      finLecture();
+      if (memeBouton) return; // deuxième appui : arrêter
+      var u = new SpeechSynthesisUtterance(texte);
+      u.lang = VOIX[l];
+      var v = choisirVoix(l);
+      if (v) u.voice = v;
+      u.onend = u.onerror = function () { if (lectureEnCours === b) finLecture(); };
+      lectureEnCours = b;
+      b.setAttribute('aria-pressed', 'true');
+      b.textContent = TEXTES[l].arreter;
+      synthese.speak(u);
+    });
+    return b;
+  }
+
+  /* Démarrage */
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { appliquerLangue(b.dataset.lang); });
+  });
+  document.getElementById('formulaire').addEventListener('submit', function (e) {
+    e.preventDefault();
+    envoyer(champ.value);
+  });
+  window.addEventListener('online', afficherReseau);
+  window.addEventListener('offline', afficherReseau);
+  if (synthese) synthese.getVoices(); // déclenche le chargement des voix
+
+  appliquerLangue(langue);
+
+  fetch('knowledge.json')
+    .then(function (rep) {
+      if (!rep.ok) throw new Error('HTTP ' + rep.status);
+      return rep.json();
+    })
+    .then(function (fiches) {
+      window.FrugalAI.charger(fiches);
+      pret = true;
+      etatChargement = 'pret';
+      champ.disabled = bouton.disabled = false;
+      afficherSuggestions();
+      afficherReseau();
+    })
+    .catch(function () {
+      etatChargement = 'erreur';
+      afficherReseau();
+    });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function () {
+      return navigator.serviceWorker.ready;
+    }).then(function () {
+      horsLignePret = true;
+      afficherReseau();
+    }).catch(function () { /* sans service worker, l'assistant marche tant que la page est ouverte */ });
+  }
+})();
