@@ -34,7 +34,7 @@ C = float(os.environ.get('C', 20))                        # régularisation (plu
 # Poids et idf codés sur un caractère ASCII imprimable (91 niveaux), sans " ni \ : JSON compact.
 ALPHABET = ''.join(chr(i) for i in range(35, 127) if i != 92)
 PAS_IDF = 1 / 12                                          # idf de 1 à 8,5 environ
-VARIANTES_SERVIES = 3                                     # questions gardées par langue dans knowledge.json
+VARIANTES_SERVIES = int(os.environ.get('VARIANTES_SERVIES', 1))  # questions gardées par langue dans knowledge.json (BM25, suggestions)
 
 # Thèmes des fiches, pour la précision par catégorie.
 THEMES = {
