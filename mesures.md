@@ -21,7 +21,8 @@ Mesurée avec `tests/eval.json`. Ce fichier contient 150 questions (50 par langu
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | BM25 seul (avant) | 72 % | 74 % | 70 % | 72 % | 0/20 | 13/20 | 31 |
 | Classifieur seul, sans seuil | 76 % | 74 % | 78 % | 76 % | 19/20 | 18/20 | — |
-| **Classifieur + BM25 (fusion)** | **92 %** | **90 %** | **84 %** | **89 %** | **19/20** | **20/20** | **8** |
+| Classifieur + BM25 (fusion), avant les nouvelles intentions | 92 % | 90 % | 84 % | 89 % | 19/20 | 20/20 | 8 |
+| **Fusion + insulte, vie privée, comment vas-tu, inconnu (publiée)** | **88 %** | **92 %** | **84 %** | **88 %** | voir plus bas | **20/20** | **9** |
 
 Avec la fusion :
 
@@ -39,7 +40,11 @@ Avec la fusion :
 | Tour 1 : 114 formulations ajoutées | 85 % | 18/20 | 18/20 | 11 |
 | Tour 2 : 36 formulations ajoutées | 86 % | 19/20 | 20/20 | 12 |
 | Tour 3 : seuil propre à « hors sujet » (0,4) | 88 % | 19/20 | 20/20 | 9 |
-| Une seule question variante servie par langue | **89 %** | **19/20** | **20/20** | **8** |
+| Une seule question variante servie par langue | 89 % | 19/20 | 20/20 | 8 |
+| 4 nouvelles classes (insulte, vie_privee, comment_vas_tu, inconnu), 25 000 poids | 83 % | — | 20/20 | 14 |
+| + seuil inconnu 0,6, insultes « assistant / robot » et rires ajoutés | 86 % | — | 20/20 | 12 |
+| + 30 000 poids au lieu de 25 000 (+10 Ko) | 88 % | — | 20/20 | 9 |
+| + liste de mots d'insulte (règle) | **88 %** | — | **20/20** | **9** |
 
 L'objectif était 90 %. La boucle s'est arrêtée à 89 %, au bout des 3 tours prévus.
 
@@ -65,28 +70,48 @@ L'objectif était 90 %. La boucle s'est arrêtée à 89 %, au bout des 3 tours p
   - « hors ligne » confondu avec « wifi public » ;
   - « vie privée » confondue avec « stockage local ».
 
+### Intentions ajoutées (insultes, vie privée, comment vas-tu, phrases sans rapport)
+
+Évaluation sur des phrases absentes de l'entraînement : 30 insultes (10 par langue), 8 questions de vie privée, 9 « comment vas-tu », 12 phrases sans rapport. Les 6 phrases du test demandé (« تبا لك », « t'es nul », « you are stupid », « انت تعرفني », « how are you »…) en font partie : le script d'entraînement refuse de les apprendre.
+
+| Mesure | Résultat |
+| --- | --- |
+| **Insulte → salutation** (règle absolue) | **0/30** |
+| Insulte → réponse calme | 28/30 ; les 2 autres (« t'es une buse », « t'es mauvais ») reçoivent la fiche k01 « qui suis-je » |
+| Phrases sans rapport → « Je ne suis pas sûr » | 12/12 |
+| Conversation (toutes intentions, 67 phrases) | 59/67 |
+| Hors sujet → aucune fiche | 20/20 |
+
+Méthode :
+
+- **Classifieur** : 4 nouvelles classes, entraînées avec 30 à 40 formulations par langue, fautes comprises. Il y a aussi quelques phrases en hassaniya, à faire relire par un locuteur.
+- **Règle pour les insultes** : si la phrase contient l'un des quelque 80 mots de la liste (search.js, `MOTS_INSULTES`), la réponse ne peut être ni une salutation, ni « comment vas-tu », ni la fiche k01. Pour une expression comme « va te faire » ou « shut up », l'insulte l'emporte toujours. Pour un simple mot, une vraie fiche est gardée : « l'appli est nulle sans internet ? » reçoit k02.
+- **Seuil des insultes** : sans mot de la liste, le classifieur doit être sûr à 0,5 (et non 0,3). Sinon, « salut l'assistant, ça roule ? » était pris pour une insulte.
+- **vie_privee** dit la même chose que la fiche k07 et donne sa source. L'évaluation compte l'une pour l'autre.
+- **Biais** : comme pour les tours précédents, les ajouts d'insultes avec « assistant / robot » et de rires (« hihi », « haha ») ont été choisis après avoir vu les erreurs de l'évaluation.
+
 ## Taille
 
 Tailles des fichiers de `dist/`, c'est-à-dire ce qui est publié et mis en cache.
 
 | Fichier | Brut | gzip |
 | --- | --- | --- |
-| model.json (classifieur : 4 000 n-grammes, 25 000 poids) | 78,8 Ko | 43,9 Ko |
-| knowledge.json (60 fiches FR/EN/AR + réponses des intentions) | 71,3 Ko | 24,7 Ko |
-| search.js | 17,2 Ko | 6,4 Ko |
-| app.js | 13,5 Ko | 4,6 Ko |
-| icônes PNG 192 et 512 px | 15,1 Ko | 14,1 Ko |
-| style.css, index.html, synonymes.json, classifier.js, sw.js, manifest.json, icon.svg | 18,3 Ko | 7,6 Ko |
-| **Total** (1 Ko = 1 024 octets) | **214 Ko** | **101 Ko** |
+| model.json (classifieur : 4 000 n-grammes, 30 000 poids, 69 classes) | 88,3 Ko | 50,2 Ko |
+| knowledge.json (60 fiches FR/EN/AR + réponses des intentions) | 72,4 Ko | 25,3 Ko |
+| search.js | 24,9 Ko | 9,1 Ko |
+| app.js | 17,7 Ko | 6,0 Ko |
+| icônes PNG 192 et 512 px | 15,1 Ko | 14,0 Ko |
+| style.css, index.html, synonymes.json, classifier.js, sw.js, manifest.json, icon.svg | 19,0 Ko | 7,3 Ko |
+| **Total** (1 Ko = 1 024 octets) | **237,5 Ko** | **114 Ko** |
 
-**Ce total dépasse de 7 % la limite de 200 Ko de PLAN.md.** Les solutions possibles coûtent toutes en précision :
+**Ce total dépasse de 19 % la limite de 200 Ko de PLAN.md** (214 Ko avant les nouvelles intentions et le mode IA locale). Les solutions possibles coûtent toutes en précision :
 
 | Option | Gain de taille | Top-1 |
 | --- | --- | --- |
-| 3 500 n-grammes et 20 000 poids | − 14 Ko | 87 % |
-| 3 000 n-grammes et 20 000 poids | − 18 Ko | 84 % |
+| 4 000 n-grammes et 25 000 poids (réglage précédent) | − 10 Ko | 86 % |
+| 3 500 n-grammes et 20 000 poids (avant les nouvelles intentions) | − 24 Ko | 87 % alors |
 
-Le volume réellement téléchargé, une seule fois, est d'environ 101 Ko, car le serveur compresse les fichiers. Ensuite, une question ne fait aucune requête réseau.
+Le volume réellement téléchargé, une seule fois, est d'environ 114 Ko, car le serveur compresse les fichiers. Ensuite, une question ne fait aucune requête réseau.
 
 ## Temps et mémoire
 

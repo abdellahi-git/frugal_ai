@@ -128,11 +128,11 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 - **Données d'entraînement** (`data/`, non servies) :
   - `fiches.json` : 60 fiches sourcées en fr, en et ar, avec au moins 10 formulations de questions par langue. Les sources ont été vérifiées sur les pages elles-mêmes. Thèmes : utilisation de l'assistant, IA, environnement, accessibilité, inclusion, données et sécurité, Mauritanie et défi, éthique et loi.
-  - `intentions.json` : salutation, remerciement, aide, au_revoir, identite (qui répond avec la fiche k01) et hors_sujet. Environ 30 exemples par langue, plus quelques phrases en hassaniya, **à faire relire par un locuteur**.
+  - `intentions.json` : salutation, remerciement, aide, au_revoir, identite (qui répond avec la fiche k01), hors_sujet, **insulte, vie_privee (source de k07), comment_vas_tu et inconnu** (pas de réponse : « Je ne suis pas sûr »). Environ 30 à 40 exemples par langue, plus des phrases en hassaniya, **à faire relire par un locuteur**.
 - **Entraînement** : `python training/entrainer.py`, environ 11 s (voir training/README.md).
   - Méthode : TF-IDF sur n-grammes de caractères (2 à 5), puis régression logistique (scikit-learn, C=20).
   - Le script garde les 4 000 n-grammes les plus utiles et réentraîne. Il exporte les 25 000 plus grands poids, codés sur un caractère.
-  - Il produit `model.json` (79 Ko) et `knowledge.json` (71 Ko : une seule question variante par langue).
+  - Il produit `model.json` (88 Ko, 69 classes, 30 000 poids) et `knowledge.json` (72 Ko : une seule question variante par langue).
   - Il vérifie qu'aucune question d'évaluation n'est dans `data/`, puis il lance `tests/eval.mjs`.
 - **classifier.js** : lit model.json et prédit la classe et sa probabilité, plus `.couverture` (la part des n-grammes connus). Le calcul est identique à Python, vérifié sur `tests/parite.json`. Une prédiction prend 0,05 ms.
 - **search.js, `repondre()`** :
@@ -154,7 +154,13 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - les 3 suggestions apparaissent en boutons sous « Vous vouliez peut-être demander : » ;
   - FR/EN/AR, RTL, clavier, ARIA ;
   - voix locale uniquement.
-- **Évaluation** (`node tests/eval.mjs --details`), sur 150 questions (50 par langue) + 20 phrases de conversation + 20 hors sujet, toutes absentes de l'entraînement :
+- **Intentions de conversation** (sans Ollama) :
+  - **insulte** : réponse calme, sans répéter l'insulte. Seuil de 0,5. La liste `MOTS_INSULTES` / `EXPRESSIONS_INSULTES` (search.js) interdit salutation, conversation et k01. **Une insulte ne reçoit jamais une salutation** : 0/30 dans l'évaluation, vérifié par `node --test`.
+  - **vie_privee** : « Je ne connais pas votre identité et je n'enregistre rien. Tout reste sur votre appareil. », avec la source de k07 (`source_de`).
+  - **comment_vas_tu** : la réponse finit par « Avez-vous une question ? ».
+  - **inconnu** (`SEUIL_INCONNU` = 0,6) : « Je ne suis pas sûr » + 3 suggestions.
+  - **oui / non** : mémoire courte, seulement si la réponse précédente finit par « ? » ou « ؟ ». `repondre(question, langue, precedente)` ; app.js garde `derniere` dans la page, jamais enregistrée. « oui » → « Je vous écoute » + 3 exemples ; « non » → au revoir.
+- **Évaluation** (`node tests/eval.mjs --details`), sur 150 questions (50 par langue) + 67 phrases de conversation + 20 hors sujet + 12 phrases sans rapport, toutes absentes de l'entraînement. Tableau avant les nouvelles intentions :
 
   | Méthode | fr | en | ar | Total | Conversation | Hors sujet | Fiches fausses |
   | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -167,6 +173,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - `repondre()` : médiane 0,13 ms, maximum 0,65 ms.
   - Index et modèle : 2,6 Mo de mémoire, chargés en 33 ms.
   - L'objectif de 90 % n'est pas atteint après les 3 tours de la boucle. Détails dans mesures.md.
+  - **Après les nouvelles intentions** : top-1 88 % (fr 88, en 92, ar 84), 9 mauvaises fiches, conversation 59/67, hors sujet 20/20, phrases sans rapport 12/12, insultes 28/30 calmes, 0 salutation.
 - **PWA, serveur, Netlify** :
   - classifier.js et model.json sont dans FICHIERS (sw.js) et dans PUBLICS (server.js) ;
   - VERSION est automatique ;
@@ -182,8 +189,8 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - Mesures (mesures.md) : 3,7 s par réponse contre 3 ms ; 1,2 Go de mémoire ; 5 réponses rédigées sur 10, dont 4 avec la bonne fiche, contre 8/10 pour classifieur + BM25. **Le mode par défaut reste classifieur + BM25.**
   - README.md créé, avec la section « Mode IA générative locale (optionnel) ».
 - **Tests** :
-  - `node --test` : 20 tests (32 sous-tests), dont intentions, salutations avec fautes, suggestions, parité Python/JS, `/api/ask` et `/api/etat` avec un faux Ollama (refus, délai, Ollama arrêté, adresse distante refusée), `passages()` ;
-  - `node tests/navigateur.mjs` : environ 45 vérifications, avec un faux Ollama (port 11499). Partie 1 : Ollama arrêté. Partie 1 b : badge IA locale, indicateur, salutation et hors sujet sans appel au modèle, JE_NE_SAIS_PAS, délai de 15 s, Ollama arrêté en cours de route. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? » ;
+  - `node --test` : 23 tests (35 sous-tests), dont insultes jamais saluées, vie privée, comment vas-tu, inconnu, oui/non, dont intentions, salutations avec fautes, suggestions, parité Python/JS, `/api/ask` et `/api/etat` avec un faux Ollama (refus, délai, Ollama arrêté, adresse distante refusée), `passages()` ;
+  - `node tests/navigateur.mjs` : environ 45 vérifications, avec un faux Ollama (port 11499). Partie 1 : Ollama arrêté. Hors ligne, les 6 phrases « تبا لك », « t'es nul », « you are stupid », « oui » après « هل لديك سؤال آخر؟ », « انت تعرفني », « how are you » sont tapées dans le vrai champ. Partie 1 b : badge IA locale, indicateur, salutation et hors sujet sans appel au modèle, JE_NE_SAIS_PAS, délai de 15 s, Ollama arrêté en cours de route. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? » ;
   - `node tests/comparer-ollama.mjs --froid` : 10 questions de tests/eval.json, avec le vrai Ollama.
 
 ## Règles techniques à retenir
@@ -213,16 +220,18 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 ## Bugs et limites connus
 
-- **Taille : 214 Ko bruts, au-dessus de la limite de 200 Ko de PLAN.md** (101 Ko en gzip). Le modèle pèse 79 Ko et knowledge.json 71 Ko. Un modèle plus petit fait perdre de 2 à 5 points (voir mesures.md).
+- **Taille : 237,5 Ko bruts, au-dessus de la limite de 200 Ko de PLAN.md** (114 Ko en gzip). Le modèle pèse 88 Ko et knowledge.json 72 Ko. Revenir à 25 000 poids (`MAX_POIDS=25000`) gagne 10 Ko mais fait perdre 2 points (voir mesures.md).
 - **Score optimiste.** La même personne (Claude) a écrit les données et l'évaluation. Les ajouts des tours 1 et 2, et les seuils, ont été choisis en regardant les erreurs de l'évaluation. Faire un test à l'aveugle avec des questions d'autres personnes.
-- **8 mauvaises fiches données avec assurance** sur 150. Elles viennent surtout de fiches voisines :
+- **9 mauvaises fiches données avec assurance** sur 150. Elles viennent surtout de fiches voisines :
   - « IA frugale » (k12) confondue avec « centres de données » (k30) ou « consommation de données » (k14) ;
   - « hors ligne » (k02) confondu avec « wifi public » (k50) ;
   - « vie privée » (k07) confondue avec « stockage local » (k19) ;
-  - « كيف أسألك؟ » pris pour une salutation.
+  - « كيف أسألك؟ » pris pour « comment vas-tu » (avant : pour une salutation).
+- **Insultes sans mot de la liste** : « t'es une buse » et « t'es mauvais » reçoivent la fiche k01 ; « boucle-la », « you are the worst » et « get lost » reçoivent « pas sûr ». Jamais une salutation.
+- **Liste d'insultes** : un mot comme « nul » ou « con » peut apparaître dans une vraie question. Une vraie fiche est alors gardée, mais une phrase de conversation devient « insulte ».
 - **L'arabe est le plus faible** : 84 % en top-1.
 - **« bonne nuit et merci »** est compris comme un remerciement, et non comme un au revoir.
-- **Fichiers au-dessus des cibles de PLAN.md** : search.js fait 19 Ko (cible 5 Ko), app.js 18 Ko (cible 10 Ko) et server.js 9 Ko (cible 4 Ko).
+- **Fichiers au-dessus des cibles de PLAN.md** : search.js fait 25 Ko (cible 5 Ko), app.js 18 Ko (cible 10 Ko) et server.js 9 Ko (cible 4 Ko).
 - **IA locale peu fiable avec qwen2.5:1.5b** : elle a cité une mauvaise fiche parmi les 3 passages (k28 au lieu de k10), avec une phrase inventée. Les contrôles ne détectent pas ce cas. Elle refuse aussi souvent : 5 refus sur 10.
 - **IA locale lente quand la RAM manque** : une question a pris 286 s avec 0,5 Go libre. Dans l'application, elle est coupée à 15 s.
 - **Test Wi-Fi coupé avec Ollama pas fait en vrai.** Seule l'absence de connexion d'Ollama hors de 127.0.0.1 a été vérifiée. À faire à la main (README).
