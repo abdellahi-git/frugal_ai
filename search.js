@@ -89,45 +89,93 @@
     return avant[b.length];
   }
 
+  // Synonymes (synonymes.json) : chaque expression d'un groupe devient le même terme « ≈… »,
+  // dans les fiches comme dans la question. Un mot présent dans deux groupes garde le premier.
+  var synonymes = { phrases: new Map(), mots: new Map(), longueur: 1 };
+
+  function chargerSynonymes(donnees) {
+    synonymes = { phrases: new Map(), mots: new Map(), longueur: 1 };
+    if (donnees === undefined || donnees === null) return;
+    if (typeof donnees !== 'object') throw new Error('synonymes.json doit contenir un objet { fr, en, ar }');
+    Object.keys(donnees).forEach(function (l) {
+      (Array.isArray(donnees[l]) ? donnees[l] : []).forEach(function (groupe) {
+        if (!Array.isArray(groupe)) return;
+        var commun = null;
+        groupe.forEach(function (expression) {
+          var liste = mots(expression);
+          if (!liste.length) return;
+          var cle = liste.map(racine).join(' ');
+          if (commun === null) commun = '≈' + cle; // « ≈ » ne peut pas venir d'un texte découpé
+          if (!synonymes.phrases.has(cle)) synonymes.phrases.set(cle, commun);
+          if (liste.length === 1 && !synonymes.mots.has(liste[0])) synonymes.mots.set(liste[0], synonymes.phrases.get(cle));
+          synonymes.longueur = Math.max(synonymes.longueur, liste.length);
+        });
+      });
+    });
+  }
+
+  // Mots normalisés → termes { mot, terme, syn } : racines, expressions synonymes remplacées (la plus longue d'abord).
+  function termes(liste) {
+    var racines = liste.map(racine), sortie = [], i = 0;
+    while (i < liste.length) {
+      var L = Math.min(synonymes.longueur, liste.length - i), commun = null;
+      for (; L >= 1; L--) {
+        commun = synonymes.phrases.get(racines.slice(i, i + L).join(' '));
+        if (commun) break;
+      }
+      if (commun) { sortie.push({ mot: liste.slice(i, i + L).join(' '), terme: commun, syn: true }); i += L; }
+      else { sortie.push({ mot: liste[i], terme: racines[i], syn: false }); i++; }
+    }
+    return sortie;
+  }
+
+  function versSynonyme(r) { return synonymes.phrases.get(r) || r; }
+
   // Index BM25 d'une langue : chaque fiche = son texte + ses questions variantes dans la langue + ses mots-clés.
   function creerIndex(fiches, langue) {
     var df = new Map(), surfaces = new Map(), total = 0;
     var docs = fiches.map(function (f) {
       var variantes = (f.questions && f.questions[langue]) || [];
-      var tf = new Map(), liste = mots([f[langue] || f.fr].concat(variantes, f.mots || []).join(' '));
-      liste.forEach(function (m) {
-        var r = racine(m);
-        surfaces.set(m, r);
-        tf.set(r, (tf.get(r) || 0) + 1);
+      var tf = new Map(), liste = termes(mots([f[langue] || f.fr].concat(variantes, f.mots || []).join(' ')));
+      liste.forEach(function (t) {
+        if (!t.syn) surfaces.set(t.mot, t.terme);
+        tf.set(t.terme, (tf.get(t.terme) || 0) + 1);
       });
-      tf.forEach(function (_, r) { df.set(r, (df.get(r) || 0) + 1); });
+      tf.forEach(function (_, t) { df.set(t, (df.get(t) || 0) + 1); });
       total += liste.length;
       return { fiche: f, tf: tf, taille: liste.length };
     });
+    // Les synonymes d'un seul mot servent aussi à corriger les fautes (« wiffi » → « wifi »).
+    synonymes.mots.forEach(function (commun, mot) { if (df.has(commun)) surfaces.set(mot, commun); });
     return { docs: docs, df: df, surfaces: surfaces, moyenne: total / Math.max(docs.length, 1) };
   }
 
-  // Ramène un mot de la question à une racine connue de l'index : racine directe, puis sans préfixe
+  // Ramène un terme de la question à un terme connu de l'index : tel quel, puis sans préfixe
   // arabe d'une lettre, puis le mot le plus proche (1 faute, 2 si le mot est long).
-  function resoudre(index, mot) {
-    var candidats = [racine(mot)];
-    if (ARABE.test(mot) && mot.length > 3 && LETTRES_AR.indexOf(mot[0]) >= 0) candidats.push(racine(mot.slice(1)));
-    for (var i = 0; i < candidats.length; i++) if (index.df.has(candidats[i])) return candidats[i];
+  function resoudre(index, t) {
+    if (index.df.has(t.terme)) return t.terme;
+    if (t.syn) return null;
+    var mot = t.mot;
+    if (ARABE.test(mot) && mot.length > 3 && LETTRES_AR.indexOf(mot[0]) >= 0) {
+      var sansPrefixe = versSynonyme(racine(mot.slice(1)));
+      if (index.df.has(sansPrefixe)) return sansPrefixe;
+    }
     if (mot.length < 4) return null;
     var max = mot.length >= 8 ? 2 : 1, meilleur = null, meilleure = max + 1;
-    index.surfaces.forEach(function (rac, surface) {
+    index.surfaces.forEach(function (terme, surface) {
       var d = distance(mot, surface, max);
-      if (d < meilleure) { meilleure = d; meilleur = rac; }
+      if (d < meilleure) { meilleure = d; meilleur = terme; }
     });
     return meilleur;
   }
 
   var index = null;
 
-  function charger(fiches) {
+  function charger(fiches, dicoSynonymes) {
     if (!Array.isArray(fiches)) throw new Error('knowledge.json doit contenir une liste de fiches');
     var valides = fiches.filter(function (f) { return f && f.id && f.fr && f.source; });
     if (!valides.length) throw new Error('Aucune fiche valide dans knowledge.json');
+    chargerSynonymes(dicoSynonymes);
     index = {};
     LANGUES.forEach(function (l) { index[l] = creerIndex(valides, l); });
     return valides.length;
@@ -153,11 +201,13 @@
   // Scores BM25 de toutes les fiches dans l'index d'une langue.
   function scorer(question, langue) {
     var idx = index[langue], N = idx.docs.length;
-    var bruts = Array.from(new Set(mots(question)));
-    var termes = Array.from(new Set(bruts.map(function (m) { return resoudre(idx, m); }).filter(Boolean)));
+    var vus = new Set(), bruts = termes(mots(question)).filter(function (t) {
+      return !vus.has(t.terme) && vus.add(t.terme);
+    });
+    var cherches = Array.from(new Set(bruts.map(function (t) { return resoudre(idx, t); }).filter(Boolean)));
     return idx.docs.map(function (d) {
       var score = 0, trouves = 0;
-      termes.forEach(function (t) {
+      cherches.forEach(function (t) {
         var tf = d.tf.get(t);
         if (!tf) return;
         var nt = idx.df.get(t);

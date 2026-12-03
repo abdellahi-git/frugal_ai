@@ -238,13 +238,17 @@
 
   appliquerLangue(langue);
 
-  fetch('knowledge.json')
-    .then(function (rep) {
-      if (!rep.ok) throw new Error('HTTP ' + rep.status);
+  function lireJSON(fichier) {
+    return fetch(fichier).then(function (rep) {
+      if (!rep.ok) throw new Error(fichier + ' : HTTP ' + rep.status);
       return rep.json();
-    })
-    .then(function (fiches) {
-      window.FrugalAI.charger(fiches);
+    });
+  }
+
+  // Les fiches sont indispensables ; sans synonymes, l'assistant marche quand même (un peu moins bien).
+  Promise.all([lireJSON('knowledge.json'), lireJSON('synonymes.json').catch(function () { return undefined; })])
+    .then(function (donnees) {
+      window.FrugalAI.charger(donnees[0], donnees[1]);
       pret = true;
       etatChargement = 'pret';
       champ.disabled = bouton.disabled = false;

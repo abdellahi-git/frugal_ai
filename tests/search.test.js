@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const IA = require('../search.js');
-IA.charger(require('../knowledge.json'));
+IA.charger(require('../knowledge.json'), require('../synonymes.json'));
 
 // [question, langue, fiche attendue] ; null = l'assistant doit répondre « pas sûr ».
 const CAS = [
@@ -102,6 +102,20 @@ test('racines arabes : tatweel, ال et préfixes, suffixes', () => {
   assert.strictEqual(IA.repondre('بلغة', 'ar').id, 'k04');
 });
 
+test('synonymes : mots et expressions, dans les 3 langues', () => {
+  assert.strictEqual(IA.repondre('ça tourne en wifi ?', 'fr').id, IA.repondre('ça marche sans internet ?', 'fr').id);
+  assert.strictEqual(IA.repondre('airplane mode', 'en').id, 'k02');
+  assert.strictEqual(IA.repondre('واي فاي', 'ar').id, 'k02');
+  assert.strictEqual(IA.repondre('wiffi', 'fr').id, 'k02');       // faute sur un synonyme
+});
+
+test('sans synonymes, l’assistant fonctionne encore', () => {
+  IA.charger(require('../knowledge.json'));
+  assert.strictEqual(IA.repondre('sans internet', 'fr').id, 'k02');
+  assert.throws(() => IA.charger(require('../knowledge.json'), 'pas un objet'), /synonymes.json/);
+  IA.charger(require('../knowledge.json'), require('../synonymes.json'));
+});
+
 test('découpage FR/EN : accents, apostrophes, mots vides', () => {
   assert.deepStrictEqual(IA.mots("L'école est fermée"), ['ecole', 'fermee']);
   assert.deepStrictEqual(IA.mots('What is the price?'), ['price']);
@@ -115,5 +129,5 @@ test('distance de Levenshtein bornée', () => {
 test('erreurs claires', () => {
   assert.throws(() => IA.charger({}), /liste de fiches/);
   assert.throws(() => IA.charger([{ id: 'x' }]), /Aucune fiche valide/);
-  IA.charger(require('../knowledge.json'));
+  IA.charger(require('../knowledge.json'), require('../synonymes.json'));
 });
