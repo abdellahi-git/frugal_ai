@@ -168,10 +168,21 @@
     champ.focus();
   }
 
-  /* Lecture vocale : voix de l'appareil, de préférence locale (fonctionne hors ligne). */
-  function choisirVoix(l) {
-    var voix = synthese.getVoices().filter(function (v) { return v.lang.toLowerCase().indexOf(l) === 0; });
-    return voix.filter(function (v) { return v.localService; })[0] || voix[0] || null;
+  /* Lecture vocale : seulement avec une voix locale de l'appareil (fonctionne hors ligne).
+     Sans voix locale pour la langue, le bouton Écouter est caché. */
+  function voixLocale(l) {
+    return synthese.getVoices().filter(function (v) {
+      var code = String(v.lang).toLowerCase().replace('_', '-'); // Android écrit parfois fr_FR
+      return v.localService && (code === l || code.indexOf(l + '-') === 0);
+    })[0] || null;
+  }
+
+  // Les voix arrivent parfois après la page : on revoit tous les boutons quand la liste change.
+  function majBoutonsEcouter() {
+    document.querySelectorAll('.ecouter').forEach(function (b) {
+      b.hidden = !voixLocale(b.dataset.langue);
+      if (b.hidden && lectureEnCours === b) { synthese.cancel(); finLecture(); }
+    });
   }
 
   function finLecture() {
@@ -187,15 +198,16 @@
     b.dataset.langue = l;
     b.setAttribute('aria-pressed', 'false');
     b.setAttribute('aria-label', T().ecouterLabel);
+    b.hidden = !voixLocale(l);
     b.addEventListener('click', function () {
       var memeBouton = lectureEnCours === b;
       synthese.cancel();
       finLecture();
-      if (memeBouton) return; // deuxième appui : arrêter
+      var v = voixLocale(l);
+      if (memeBouton || !v) return; // deuxième appui : arrêter ; voix disparue : ne rien lire
       var u = new SpeechSynthesisUtterance(texte);
       u.lang = VOIX[l];
-      var v = choisirVoix(l);
-      if (v) u.voice = v;
+      u.voice = v;
       u.onend = u.onerror = function () { if (lectureEnCours === b) finLecture(); };
       lectureEnCours = b;
       b.setAttribute('aria-pressed', 'true');
@@ -215,7 +227,10 @@
   });
   window.addEventListener('online', afficherReseau);
   window.addEventListener('offline', afficherReseau);
-  if (synthese) synthese.getVoices(); // déclenche le chargement des voix
+  if (synthese) {
+    synthese.addEventListener('voiceschanged', majBoutonsEcouter);
+    synthese.getVoices(); // déclenche le chargement des voix
+  }
 
   appliquerLangue(langue);
 

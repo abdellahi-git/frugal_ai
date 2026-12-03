@@ -141,6 +141,29 @@ try {
   verifier(lecture.pendant === 'true/Arrêter' && lecture.apres === 'false/Écouter', 'deuxième appui : arrêt');
   console.log('    voix locales (hors ligne) :', lecture.voix.join(', ') || 'aucune');
 
+  // Voix simulées : FR locale (écrite fr_FR comme sur Android) + FR distante, EN distante seulement, aucune AR.
+  const { identifier } = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
+    const fausses = [{ name: 'FR distante', lang: 'fr-FR', localService: false },
+      { name: 'FR locale', lang: 'fr_FR', localService: true }, { name: 'EN distante', lang: 'en-US', localService: false }];
+    speechSynthesis.getVoices = () => fausses;
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+    speechSynthesis.speak = u => { window.__lu = { voix: u.voice && u.voice.name, langue: u.lang }; };` });
+  await cdp('Page.reload');
+  await jusqua(`!document.getElementById('question').disabled`);
+  const visible = async (question, l) => {
+    await js(`document.querySelector('[data-lang=${l}]').click()`);
+    await demander(question);
+    return js(`!document.querySelectorAll('.ecouter')[document.querySelectorAll('.ecouter').length - 1].hidden`);
+  };
+  verifier(await visible('sans internet', 'fr'), 'voix locale FR → bouton Écouter visible');
+  await js(`[...document.querySelectorAll('.ecouter')].pop().click()`);
+  verifier((await js(`JSON.stringify(window.__lu)`)) === JSON.stringify({ voix: 'FR locale', langue: 'fr-FR' }),
+    'la voix locale est choisie avant la voix distante');
+  verifier(!(await visible('without internet', 'en')), 'EN sans voix locale → bouton caché');
+  verifier(!(await visible('بدون إنترنت', 'ar')), 'AR sans aucune voix → bouton caché');
+  await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+  await js(`document.querySelector('[data-lang=fr]').click()`);
+
   console.log('2. Serveur arrêté (équivalent du mode avion)');
   serveur.kill(); await attendre(300);
   requetes.length = 0;
