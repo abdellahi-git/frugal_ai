@@ -81,18 +81,18 @@
   },
   {
     "id": "k11",
-    "source": "UIT — Facts and Figures 2024, https://www.itu.int/itu-d/reports/statistics/facts-figures-2024/",
-    "fr": "L'inclusion numérique, c'est permettre à chacun d'utiliser les outils numériques, quels que soient sa connexion, son équipement, sa langue ou son handicap. Selon l'UIT, environ 2,6 milliards de personnes n'utilisaient pas Internet en 2024.",
-    "en": "Digital inclusion means letting everyone use digital tools, whatever their connection, device, language or disability. According to the ITU, about 2.6 billion people were not using the Internet in 2024.",
-    "ar": "الإدماج الرقمي هو تمكين الجميع من استخدام الأدوات الرقمية مهما كان اتصالهم أو جهازهم أو لغتهم أو إعاقتهم. حسب الاتحاد الدولي للاتصالات، لم يكن نحو 2.6 مليار شخص يستخدمون الإنترنت في عام 2024.",
+    "source": "UIT — Facts and Figures 2024 : Internet use, https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/",
+    "fr": "L'inclusion numérique, c'est permettre à chacun d'utiliser les outils numériques, quels que soient sa connexion, son équipement, sa langue ou son handicap. Selon l'UIT, 2,6 milliards de personnes, un tiers de la population mondiale, étaient encore hors ligne en 2024.",
+    "en": "Digital inclusion means letting everyone use digital tools, whatever their connection, device, language or disability. According to the ITU, 2.6 billion people, one third of the world's population, were still offline in 2024.",
+    "ar": "الإدماج الرقمي هو تمكين الجميع من استخدام الأدوات الرقمية مهما كان اتصالهم أو جهازهم أو لغتهم أو إعاقتهم. حسب الاتحاد الدولي للاتصالات، كان 2.6 مليار شخص، أي ثلث سكان العالم، لا يزالون غير متصلين بالإنترنت في عام 2024.",
     "mots": ["inclusion numérique", "fracture numérique", "accès", "exclusion", "handicap", "digital inclusion", "digital divide", "access", "disability", "الإدماج الرقمي", "الفجوة الرقمية", "إعاقة", "ولوج"]
   },
   {
     "id": "k12",
-    "source": "AFNOR — Spec 2314, Référentiel général pour l'IA frugale (2024)",
-    "fr": "Une IA frugale rend le service attendu en utilisant le moins possible de calcul, de mémoire, d'énergie et de réseau. Ici, pas de gros modèle : une recherche par mots-clés (BM25) dans quelques fiches, qui tient en moins de 100 Ko.",
-    "en": "A frugal AI delivers the expected service while using as little computing, memory, energy and network as possible. Here there is no large model: a keyword search (BM25) over a few cards, which fits in less than 100 KB.",
-    "ar": "الذكاء الاصطناعي المقتصد يقدم الخدمة المطلوبة باستخدام أقل قدر ممكن من الحساب والذاكرة والطاقة والشبكة. هنا لا يوجد نموذج كبير: بحث بالكلمات المفتاحية (BM25) في بطاقات قليلة، حجمه أقل من 100 كيلوبايت.",
+    "source": "AFNOR SPEC 2314 — Référentiel général pour l'IA frugale : mesurer et réduire l'impact environnemental de l'IA (juin 2024), https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environnementa/fa208976/421140",
+    "fr": "L'AFNOR a publié en juin 2024 un référentiel pour mesurer et réduire l'impact environnemental de l'IA (AFNOR SPEC 2314). Selon lui, la frugalité passe d'abord par la redéfinition des besoins. Ici, pas de gros modèle : une recherche par mots-clés (BM25) dans quelques fiches, qui tient en moins de 100 Ko.",
+    "en": "In June 2024, AFNOR published a framework to measure and reduce the environmental impact of AI (AFNOR SPEC 2314). According to it, frugality starts by redefining the needs. Here there is no large model: a keyword search (BM25) over a few cards, which fits in less than 100 KB.",
+    "ar": "نشرت الهيئة الفرنسية للتقييس (AFNOR) في يونيو 2024 مرجعا لقياس الأثر البيئي للذكاء الاصطناعي والحد منه (AFNOR SPEC 2314). حسب هذا المرجع، يبدأ الاقتصاد بإعادة تحديد الحاجات. هنا لا يوجد نموذج كبير: بحث بالكلمات المفتاحية (BM25) في بطاقات قليلة، حجمه أقل من 100 كيلوبايت.",
     "mots": ["ia frugale", "frugal", "frugalité", "énergie", "sobriété", "environnement", "écologie", "bm25", "comment ça marche", "frugal ai", "energy", "environment", "مقتصد", "طاقة", "بيئة", "الذكاء الاصطناعي"]
   },
   {
@@ -113,10 +113,10 @@
   },
   {
     "id": "k15",
-    "source": "Cybermalveillance.gouv.fr — fiche réflexe « Hameçonnage (phishing) », https://www.cybermalveillance.gouv.fr",
-    "fr": "Ne communiquez jamais votre mot de passe, votre code PIN ou un code reçu par SMS, même si on vous le demande au nom d'une banque ou d'un service. Un vrai service ne vous le demandera jamais. En cas de doute, contactez-le par son numéro officiel.",
-    "en": "Never share your password, your PIN or a code received by SMS, even if someone asks for it on behalf of a bank or a service. A real service will never ask you for it. If in doubt, contact it through its official number.",
-    "ar": "لا تعط أبدا كلمة السر أو الرمز السري أو رمزا وصلك في رسالة قصيرة، حتى لو طُلب منك باسم بنك أو خدمة. الخدمة الحقيقية لن تطلبه منك أبدا. عند الشك، اتصل بها عبر رقمها الرسمي.",
+    "source": "Cybermalveillance.gouv.fr — Que faire en cas de phishing ou hameçonnage ?, https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing",
+    "fr": "Ne communiquez jamais d'informations sensibles, comme un mot de passe ou des données bancaires, par message ou par téléphone : aucune administration ni entreprise sérieuse ne vous les demandera. En cas de doute, contactez directement l'organisme concerné, en allant vous-même sur son site officiel.",
+    "en": "Never share sensitive information, such as a password or bank details, by message or by phone: no serious administration or company will ask you for it. If in doubt, contact the organisation directly, by going to its official website yourself.",
+    "ar": "لا تشارك أبدا معلومات حساسة، مثل كلمة السر أو البيانات البنكية، عبر الرسائل أو الهاتف: لن تطلبها منك أي إدارة أو شركة جادة. عند الشك، اتصل مباشرة بالجهة المعنية بالدخول بنفسك إلى موقعها الرسمي.",
     "mots": ["mot de passe", "code", "sms", "arnaque", "phishing", "hameçonnage", "sécurité", "banque", "password", "pin", "scam", "security", "bank", "كلمة السر", "احتيال", "رمز", "أمان", "بنك"]
   }
 ]
