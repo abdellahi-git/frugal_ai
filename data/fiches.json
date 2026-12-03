@@ -42,7 +42,8 @@
      "ما هذه الأداة؟",
      "ما هذه الدااه؟",
      "الهدف هذا المساعد؟",
-     "لاي شيء يصلح هذا التبيق؟"
+     "لاي شيء يصلح هذا التبيق؟",
+     "من أنت يا مساعد؟"
     ]
    },
    "mots": [
@@ -172,7 +173,9 @@
      "اين اكتب سولاي؟",
      "اتكلم معك؟",
      "كيف أطرح عليك سؤالا؟",
-     "طريقة سؤالك"
+     "طريقة سؤالك",
+     "كيف أسأل المساعد؟",
+     "كيف أوجه لك سؤالا؟"
     ]
    },
    "mots": [
@@ -312,7 +315,10 @@
      "هل يمكنك الكام؟",
      "اقرأها لي بصوتك",
      "حوّل الإجابة إلى صوت",
-     "أسمعني الرد"
+     "أسمعني الرد",
+     "اقرأ النص بصوت عال",
+     "اقرأ الرد علي",
+     "اقرأ الإجابة من فضلك"
     ]
    },
    "mots": [
@@ -435,7 +441,9 @@
      "who can see what i tpye?",
      "Do you spy on me?",
      "Is anyone watching what I write?",
-     "Do you save conversations?"
+     "Do you save conversations?",
+     "are you monitoring me?",
+     "are my chat logs saved?"
     ],
     "ar": [
      "هل بياناتي محمية؟",
@@ -450,7 +458,8 @@
      "من يتطيع رويه ما اكتب؟",
      "هل تراقبني؟",
      "هل يتم التجسس على ما أكتب؟",
-     "هل تحتفظون بالمحادثات؟"
+     "هل تحتفظون بالمحادثات؟",
+     "هل تراقبون ما أكتب؟"
     ]
    },
    "mots": [
@@ -751,7 +760,9 @@
      "Est-ce que cet assistant est écologique ?",
      "Ton fonctionnement pollue ?",
      "Ce programme use beaucoup d'énergie ?",
-     "L'assistant est-il sobre en énergie ?"
+     "L'assistant est-il sobre en énergie ?",
+     "combien d'énergie pour une réponse ?",
+     "ta consommation électrique est faible ?"
     ],
     "en": [
      "What is frugal AI?",
@@ -767,7 +778,9 @@
      "Is this assistant green?",
      "Does this app use much power?",
      "How energy efficient are you?",
-     "Is your AI good for the planet?"
+     "Is your AI good for the planet?",
+     "does the assistant need a lot of electricity?",
+     "is your AI sustainable?"
     ],
     "ar": [
      "ما هو الذكاء الاصطناعي المقتصد؟",
@@ -783,7 +796,9 @@
      "هل هذا المساعد صديق للبيئة؟",
      "هل يستهلك هذا التطبيق طاقة كثيرة؟",
      "هل أنت مقتصد في الطاقة؟",
-     "هل يلوث هذا المساعد البيئة؟"
+     "هل يلوث هذا المساعد البيئة؟",
+     "كم طاقة تحتاج للإجابة؟",
+     "هل استهلاكك للطاقة قليل؟"
     ]
    },
    "mots": [
@@ -882,7 +897,8 @@
      "ca prend beaucup de mega ?",
      "combien pese application",
      "ca coute du creit ?",
-     "ça vide mon forfait internet ?"
+     "ça vide mon forfait internet ?",
+     "ça mange mes données ?"
     ],
     "en": [
      "Does it use a lot of mobile data?",
@@ -895,7 +911,8 @@
      "do i hvae to pay?",
      "use many megabytes",
      "does it use many megabtyes?",
-     "does it drain my mobile plan?"
+     "does it drain my mobile plan?",
+     "does it use up my data?"
     ],
     "ar": [
      "هل يستهلك الكثير من البيانات؟",
@@ -909,7 +926,9 @@
      "ياخذ ميغابايت كثيره؟",
      "هل هو مدوفع؟",
      "هل ينقص من باقة الإنترنت؟",
-     "هل يستهلك الميغا؟"
+     "هل يستهلك الميغا؟",
+     "هل يأخذ من رصيدي؟",
+     "هل يستهلك رصيد الهاتف؟"
     ]
    },
    "mots": [
@@ -1053,7 +1072,8 @@
      "الاجابات موكده؟",
      "كيف اتحقق من اابتك؟",
      "ما هذا الرابط أسفل الرد؟",
-     "لماذا تذكر المصدر؟"
+     "لماذا تذكر المصدر؟",
+     "ما فائدة الرابط في الأسفل؟"
     ]
    }
   },
@@ -1141,7 +1161,8 @@
      "supprimer app et",
      "je veux enlever l'asistant de mon ordi",
      "enlever l'application de l'ordinateur",
-     "supprimer l'app du PC"
+     "supprimer l'app du PC",
+     "dégager l'appli de l'ordi"
     ],
     "en": [
      "How do I uninstall the app?",
@@ -1366,7 +1387,8 @@
      "intelligence artificielle",
      "c'est quoi l'itnelligence artificielle ?",
      "explique l'IA simplement",
-     "c'est quoi l'IA en résumé"
+     "c'est quoi l'IA en résumé",
+     "l'IA c'est quoi, vite fait"
     ],
     "en": [
      "What is artificial intelligence?",
@@ -1538,7 +1560,8 @@
      "hallucination ia",
      "c'est quoi une halulcination d'ia ?",
      "pourquoi l'IA invente des réponses fausses ?",
-     "une IA sûre d'elle mais fausse"
+     "une IA sûre d'elle mais fausse",
+     "l'IA affirme des choses fausses"
     ],
     "en": [
      "What is an AI hallucination?",
@@ -1654,7 +1677,8 @@
      "trouves reponse",
      "tu chercehs comment dans tes fiches ?",
      "quel algorithme tu utilises pour chercher ?",
-     "tu cherches comment la bonne fiche ?"
+     "tu cherches comment la bonne fiche ?",
+     "tu utilises quel algo ?"
     ],
     "en": [
      "How do you find the answer?",
@@ -2573,7 +2597,8 @@
      "mobile network covergae",
      "share world has",
      "what shrae of the world has 4g?",
-     "how many people can get a 3G signal?"
+     "how many people can get a 3G signal?",
+     "share of the population with a 3G network"
     ],
     "ar": [
      "ما نسبة العالم التي لديها الجيل الرابع؟",
@@ -2744,7 +2769,8 @@
      "is my name perosnal data?",
      "name personal data",
      "personal data deifnition",
-     "legal definition of personal data"
+     "legal definition of personal data",
+     "what does the law call personal data?"
     ],
     "ar": [
      "ما هي المعطيات الشخصية؟",
@@ -2804,7 +2830,8 @@
      "gdpr right of accss",
      "erase info from",
      "gdpr right of accses",
-     "ask a company to delete what it knows about me"
+     "ask a company to delete what it knows about me",
+     "can a company be forced to delete my data?"
     ],
     "ar": [
      "كيف أحذف بياناتي؟",
@@ -2817,7 +2844,8 @@
      "حق الاطاع في rgpd",
      "الحق النسيان",
      "كيف اعرف ما تعفه شركه عني؟",
-     "أطلب من شركة حذف معلوماتي"
+     "أطلب من شركة حذف معلوماتي",
+     "هل يحق لي أن أطلب محو بياناتي؟"
     ]
    }
   },
@@ -3141,7 +3169,8 @@
      "my bank account was hacked",
      "phishnig victim",
      "replied fake sms",
-     "i rplied to a fake sms"
+     "i rplied to a fake sms",
+     "I entered my bank card on a scam website"
     ],
     "ar": [
      "أعطيت رمزي البنكي، ماذا أفعل؟",
@@ -3550,7 +3579,8 @@
      "تحتاج حاسوبا قويا؟",
      "كم من الوارد تستخدم",
      "هل يحتاج حاسوبا متطورا؟",
-     "هل يعمل على هاتف ضعيف؟"
+     "هل يعمل على هاتف ضعيف؟",
+     "هل يلزم جهاز قوي؟"
     ]
    }
   }

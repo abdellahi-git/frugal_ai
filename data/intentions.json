@@ -327,7 +327,8 @@
         "هل تساعدني",
         "اقترح علي أسئلة",
         "ماذا تعرف أن تفعل",
-        "ما هي الأمور التي تجيب عنها"
+        "ما هي الأمور التي تجيب عنها",
+        "ما الذي تعرفه؟"
       ]
     }
   },
@@ -583,7 +584,10 @@
         "il va faire beau ce week-end ?",
         "est-ce qu'il pleut ?",
         "quel temps fera-t-il à Rosso",
-        "qui a inventé le téléphone"
+        "qui a inventé le téléphone",
+        "pluie demain ?",
+        "il pleuvra cette semaine ?",
+        "demain il fera chaud ?"
       ],
       "en": [
         "tell me a joke",
@@ -619,7 +623,9 @@
         "who wrote Hamlet",
         "who invented the telephone",
         "price of bread",
-        "is it sunny today"
+        "is it sunny today",
+        "translate hello into German",
+        "how do you say dog in Italian"
       ],
       "ar": [
         "ما حالة الطقس اليوم",
