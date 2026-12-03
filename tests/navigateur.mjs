@@ -98,6 +98,11 @@ try {
   verifier(await jusqua(`!document.getElementById('question').disabled`), 'fiches chargées, champ actif');
   verifier(await jusqua(`document.getElementById('reseau').textContent.includes('Disponible hors ligne')`),
     'service worker prêt : « Disponible hors ligne »');
+  const { installabilityErrors: erreursPWA } = await cdp('Page.getInstallabilityErrors');
+  verifier(erreursPWA.length === 0, 'installable selon le navigateur' + (erreursPWA.length ? ' : ' + JSON.stringify(erreursPWA) : ''));
+  const icones = await js(`Promise.all(['icon-192.png', 'icon-512.png'].map(f => new Promise(ok => {
+    const i = new Image(); i.onload = () => ok(i.naturalWidth); i.onerror = () => ok(0); i.src = f; })))`);
+  verifier(icones.join() === '192,512', 'icônes PNG 192 et 512 px chargées');
   let r = await demander('Est-ce que ça marche sans Internet ?');
   verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte) && r.source?.includes('MDN'), `réponse FR sourcée (${r.duree})`);
   r = await demander('Quelle est la capitale du Japon ?');

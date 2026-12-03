@@ -1,7 +1,7 @@
 /* sw.js — Toute l'application en cache au premier chargement, puis plus aucun appel réseau.
    VERSION est calculée par scripts/version.js (avant chaque commit et à chaque déploiement) : ne pas l'écrire à la main. */
-var VERSION = 'frugal-ai-590f7d1ff8';
-var FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'search.js', 'knowledge.json', 'manifest.json', 'icon.svg'];
+var VERSION = 'frugal-ai-85f7b68978';
+var FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'search.js', 'knowledge.json', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FICHIERS); }).then(function () {
