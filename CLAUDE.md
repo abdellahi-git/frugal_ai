@@ -120,75 +120,98 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 # État du projet
 
-> Mis à jour le 3 décembre 2026, vers 22 h. Lire aussi PLAN.md avant toute tâche.
+> Mis à jour le 3 décembre 2026, dans la nuit. Lire aussi PLAN.md avant toute tâche.
 
-**Sujet national : pas encore connu.** L'assistant est un module à brancher dans l'application du sujet national. Pour l'adapter, seul `knowledge.json` change (30 fiches sourcées). Le module est composé de la section `#assistant-frugal` de index.html, de search.js, app.js et knowledge.json.
+**Sujet national : pas encore connu.** L'assistant est un module à brancher dans l'application du sujet national. Il est composé de la section `#assistant-frugal` de index.html et des fichiers classifier.js, search.js, app.js, knowledge.json, model.json et synonymes.json. Pour l'adapter au sujet national, modifier `data/` puis relancer `python training/entrainer.py`.
 
 ## Fait
 
-- **search.js** : BM25 sur 3 index (fr, en, ar). Pour chaque fiche, le meilleur des 3 scores.
-  - Texte indexé : texte de la fiche + champ `questions` (variantes) + `mots`.
-  - Normalisation : minuscules, sans accents, mots vides retirés. FR/EN : un suffixe retiré (-ation, -ment, -er, -ing, -s…). AR : diacritiques et tatweel retirés, آ إ أ ٱ → ا, ى → ي, ة → ه, ال et groupes (وال، بال…) retirés. Les préfixes d'une lettre و ف ب ل ك ne sont retirés que si le mot raccourci existe dans l'index.
-  - Synonymes (`synonymes.json`, 4,5 Ko, 24 groupes par langue) : expressions ramenées à un même terme, dans les fiches comme dans la question.
-  - Fautes : distance d'édition ≤ 1 (≤ 2 pour 8 lettres et plus), inversion de lettres comprise, **seulement dans la langue de la question**.
-- **Langue** : `detecterLangue()`. Écriture arabe → ar ; sinon on compte les mots courants EN/FR ; à égalité, langue de l'interface (en) ou fr. La réponse est donnée dans la langue de la question (`r.langue`), et l'interface l'affiche et la lit dans cette langue.
-- **repondre(question, langue)** renvoie `{ texte, source, mode, score, id, langue }`.
-- **Seuil à deux paliers** : on répond si couverture ≥ 0,5 et score ≥ 1,5, ou si couverture ≥ 0,3 et score ≥ 3,5. Sinon : « Je ne suis pas sûr », mode `incertain`, sans source.
-- **Évaluation** (`node tests/eval.mjs --details`) : 60 questions reformulées (20 par langue) + 6 hors sujet, dans `tests/eval.json`. **Ne jamais recopier ces questions dans les fiches ou les synonymes.**
+- **Données d'entraînement** (`data/`, non servies) :
+  - `fiches.json` : 60 fiches sourcées en fr, en et ar, avec au moins 10 formulations de questions par langue. Les sources ont été vérifiées sur les pages elles-mêmes. Thèmes : utilisation de l'assistant, IA, environnement, accessibilité, inclusion, données et sécurité, Mauritanie et défi, éthique et loi.
+  - `intentions.json` : salutation, remerciement, aide, au_revoir, identite (qui répond avec la fiche k01) et hors_sujet. Environ 30 exemples par langue, plus quelques phrases en hassaniya, **à faire relire par un locuteur**.
+- **Entraînement** : `python training/entrainer.py`, environ 11 s (voir training/README.md).
+  - Méthode : TF-IDF sur n-grammes de caractères (2 à 5), puis régression logistique (scikit-learn, C=20).
+  - Le script garde les 4 000 n-grammes les plus utiles et réentraîne. Il exporte les 25 000 plus grands poids, codés sur un caractère.
+  - Il produit `model.json` (79 Ko) et `knowledge.json` (71 Ko : une seule question variante par langue).
+  - Il vérifie qu'aucune question d'évaluation n'est dans `data/`, puis il lance `tests/eval.mjs`.
+- **classifier.js** : lit model.json et prédit la classe et sa probabilité, plus `.couverture` (la part des n-grammes connus). Le calcul est identique à Python, vérifié sur `tests/parite.json`. Une prédiction prend 0,05 ms.
+- **search.js, `repondre()`** :
+  1. Si moins de 35 % des n-grammes sont connus (« xyz »), BM25 seul.
+  2. Une intention est retenue si sa probabilité est ≥ 0,3 (≥ 0,4 pour hors_sujet).
+  3. Sinon, fusion : `log p + 0,5 × BM25`, normalisée. Réponse si elle est ≥ 0,4, ou si BM25 dépasse son propre seuil et désigne la même fiche.
+  4. Sinon « Je ne suis pas sûr », plus 3 questions suggérées.
+  - Modes renvoyés : `hors-ligne` (fiche avec source), `conversation`, `hors-sujet` (réponse polie, sans source), `incertain` (avec `suggestions`).
+- **BM25**, toujours utilisé dans la fusion :
+  - 3 index (fr, en, ar) ;
+  - normalisation et racines FR/EN/AR ;
+  - synonymes (synonymes.json) ;
+  - fautes corrigées par distance d'édition, seulement dans la langue de la question.
+- **Langue** : `detecterLangue()` reconnaît aussi les salutations (hello, hi, thanks, bye → en ; bonjour, salut, merci → fr). La réponse est dans la langue de la question.
+- **Interface** :
+  - badges « Hors ligne », « Hors sujet » et « Pas sûr » ;
+  - les 3 suggestions apparaissent en boutons sous « Vous vouliez peut-être demander : » ;
+  - FR/EN/AR, RTL, clavier, ARIA ;
+  - voix locale uniquement.
+- **Évaluation** (`node tests/eval.mjs --details`), sur 150 questions (50 par langue) + 20 phrases de conversation + 20 hors sujet, toutes absentes de l'entraînement :
 
-  | Étape | Top-1 | Top-3 | Interface croisée | Hors sujet |
-  | --- | --- | --- | --- | --- |
-  | Départ | 42 % | 63 % | 0 % | 5/6 |
-  | + questions variantes | 52 % | 72 % | 0 % | 5/6 |
-  | + détection de langue | 52 % | 72 % | 50 % | 5/6 |
-  | + normalisation | 52 % | 72 % | 50 % | 5/6 |
-  | + synonymes | 77 % | 88 % | 75 % | 5/6 |
-  | + fautes (dans la langue) | 78 % | 88 % | 77 % | 6/6 |
-  | + seuil à deux paliers | **85 %** | **88 %** | **83 %** | **6/6** |
+  | Méthode | fr | en | ar | Total | Conversation | Hors sujet | Fiches fausses |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | BM25 seul | 72 % | 74 % | 70 % | 72 % | 0/20 | 13/20 | 31 |
+  | Classifieur seul | 76 % | 74 % | 78 % | 76 % | 19/20 | 18/20 | — |
+  | **Fusion (publiée)** | **92 %** | **90 %** | **84 %** | **89 %** | **19/20** | **20/20** | **8** |
 
-  Par langue à la fin : fr 90 %, en 85 %, ar 80 % (top-1). Temps de `repondre()` : médiane 0,05 ms, max 0,33 ms.
-- **knowledge.json** : 15 fiches provisoires en fr, en et ar, chacune avec 4 à 5 questions variantes par langue. Les sources de k11 (UIT), k12 (AFNOR SPEC 2314) et k15 (cybermalveillance.gouv.fr) ont été vérifiées sur les pages elles-mêmes, et leur texte a été aligné sur ce que disent ces pages.
-- **Interface (index.html, style.css, app.js)** : FR/EN/AR (choix gardé dans localStorage), `dir="rtl"` en arabe, badge « Hors ligne », source sous chaque réponse, temps de réponse, clavier complet, labels ARIA.
-- **Lecture vocale** : uniquement avec une voix `localService` de la langue (accepte `fr_FR`). Sans voix locale, le bouton Écouter est caché, puis réévalué à `voiceschanged`.
-- **PWA (sw.js, manifest.json, icon.svg, icon-192.png, icon-512.png)** : installable, selon la vérification faite par le navigateur lui-même. Icône 512 px aussi en « maskable ». Tout est en cache au premier chargement ; `/api/` passe toujours par le réseau.
-- **Version du cache automatique** : `VERSION` dans sw.js est une empreinte SHA-256 des fichiers servis, calculée par `scripts/version.js`. Elle est recalculée par le hook `.githooks/pre-commit` et par le build Netlify.
-- **server.js** : Node sans dépendance, fichiers en liste blanche, aucun journal. Il envoie la même CSP qu'en ligne, lue dans netlify.toml.
-- **Netlify** : `netlify.toml` lance `scripts/construire.js`, qui publie uniquement `dist/` (les 10 fichiers servis). CSP stricte et `sw.js` en no-cache. **Pas encore mis en ligne.**
-- **Taille du frontend** : 79,8 Ko (dist/), dont 15 Ko d'icônes PNG (limite 100 Ko). Il reste environ 20 Ko pour les 30 vraies fiches : prévoir 3 questions variantes par langue au lieu de 4 à 5 si la place manque.
+  - Top-3 : 99 %.
+  - 9 questions sur 150 reçoivent « pas sûr ».
+  - `repondre()` : médiane 0,13 ms, maximum 0,65 ms.
+  - Index et modèle : 2,6 Mo de mémoire, chargés en 33 ms.
+  - L'objectif de 90 % n'est pas atteint après les 3 tours de la boucle. Détails dans mesures.md.
+- **PWA, serveur, Netlify** :
+  - classifier.js et model.json sont dans FICHIERS (sw.js) et dans PUBLICS (server.js) ;
+  - VERSION est automatique ;
+  - CSP stricte ;
+  - **pas encore mis en ligne**.
 - **Tests** :
-  - `node --test` : 13 tests (recherche, langue, racines, synonymes, fautes, script de version).
-  - `node tests/navigateur.mjs` : 24 vérifications dans Edge ou Chrome headless : installabilité, CSP sans violation, arabe RTL, clavier, voix (réelles et simulées), puis rechargement avec serveur et réseau coupés.
+  - `node --test` : 16 tests, dont intentions, suggestions et parité Python/JS ;
+  - `node tests/navigateur.mjs` : environ 30 vérifications, dont « hello », « bonjour », « السلام عليكم », « merci » et « quel temps fait-il ? » hors ligne.
 
 ## Règles techniques à retenir
 
 - **Une fois par clone** : `git config core.hooksPath .githooks`, pour que VERSION se recalcule à chaque commit.
-- **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js). La version et `dist/` suivent toutes seules.
-- **Si icon.svg change** : `node scripts/icones.mjs` régénère les PNG.
-- **La CSP** se modifie uniquement dans netlify.toml (server.js la lit).
-- **Après une modification** de search.js, knowledge.json ou synonymes.json : lancer `node --test` et `node tests/eval.mjs`. Ne pas faire baisser le top-1, et garder tous les hors sujet en « incertain ».
-- **Pour les vraies fiches du sujet national** : réécrire `tests/eval.json` avec des questions reformulées **avant** d'écrire les variantes, puis refixer les seuils (`SEUIL`, `SEUIL_FORT`, `COUVERTURE`, `COUVERTURE_MIN`).
-- **Un groupe de synonymes n'aide que** s'il contient au moins un mot présent dans une fiche.
+- **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js).
+- **Si icon.svg change** : `node scripts/icones.mjs`.
+- **La CSP** se modifie uniquement dans netlify.toml.
+- **knowledge.json et model.json sont générés** : ne jamais les modifier à la main. Modifier `data/`, puis lancer `python training/entrainer.py`, puis `node --test`.
+- **Ne jamais recopier** une question de `tests/eval.json` dans `data/`. Le script s'arrête s'il en trouve une, à la normalisation près.
+- **Seuils** : ils sont dans search.js (`SEUIL_INTENTION`, `SEUIL_HORS_SUJET`, `BETA`, `SEUIL_FUSION`, `COUVERTURE_CLASSIFIEUR`). Après un changement, le top-1 ne doit pas baisser, et hors sujet doit rester à 20/20.
+- **Pour le sujet national** :
+  1. Écrire de nouvelles questions d'évaluation **avant** les formulations.
+  2. Remplacer les fiches dans `data/fiches.json` et mettre à jour `THEMES` dans entrainer.py.
+  3. Adapter les réponses « aide » et « hors_sujet » de `data/intentions.json`, qui citent les thèmes actuels.
 - **Aucune question ne doit être enregistrée** : pas de localStorage, pas de journal serveur.
 
 ## À faire
 
-- Coller le sujet national, choisir le cas d'usage, écrire 30 fiches sourcées (phases 1 et 2 de PLAN.md).
+- Coller le sujet national, choisir le cas d'usage, adapter les fiches (voir les règles ci-dessus).
 - Pages principales de l'application du sujet national (4 au plus), puis y brancher le module.
-- Créer le dépôt GitHub, pousser, connecter Netlify. Puis test réel en mode avion sur un téléphone et installation sur Android (phase 3).
-- Phase 4 : mode en ligne. Netlify ne fait pas tourner server.js : `/api/ask` devra être une Netlify Function (dossier `netlify/functions/`), avec la clé API dans les variables d'environnement Netlify. Penser à autoriser l'URL de l'API dans `connect-src` si l'appel se fait depuis le navigateur ; sinon passer par la fonction, ce qui garde `'self'`.
-- Phase 6 : mesures.md, README.md, FICHE-TECHNIQUE.md, vidéo de 3 minutes.
-- Bonus : quelques phrases en hassaniya.
+- Créer le dépôt GitHub, pousser, connecter Netlify. Puis tester en vrai en mode avion sur un téléphone, et installer l'application sur Android.
+- Phase 4, mode en ligne : `/api/ask` en Netlify Function (`netlify/functions/`), avec la clé API dans les variables d'environnement Netlify.
+- Phase 6 : README.md, FICHE-TECHNIQUE.md, vidéo de 3 minutes. mesures.md existe déjà, et sera à compléter avec le téléphone et Lighthouse.
+- Faire relire les phrases en hassaniya et les textes arabes par un locuteur.
 
 ## Bugs et limites connus
 
-- **Fichiers au-dessus des cibles de PLAN.md (section 3)** : app.js fait 12,7 Ko (cible 10 Ko) et search.js 13,5 Ko (cible 5 Ko). Le total reste sous la limite.
-- **Score optimiste** : l'évaluation, les variantes et les synonymes ont été écrits par la même personne (Claude). Le vrai score sur des questions inconnues sera plus bas : faire un test à l'aveugle avec des questions d'autres personnes.
-- **5 réponses fausses sur 60 données avec assurance** : « demander un truc » → k14, « tu sais pas » → k02, « من تكون » → k05, « فائدة هذا البرنامج » → k08, « كهرباء » → k14. C'est plus grave qu'un « pas sûr ».
-- **Questions faites uniquement de mots vides** (« what are you ») : score 0, donc « pas sûr ».
-- **Synonymes ambigus écartés** : « s'enregistrer » (confondu avec « enregistrer mes questions ») et « sms » (fiche k15 contre k07).
-- **Pas encore vérifié sur un vrai téléphone** : le mode avion et l'installation sur Android (vérifiés seulement dans Edge sur PC).
-- **Icône iOS** : `apple-touch-icon` a des coins transparents ; iOS peut les remplir en noir. C'est mineur.
-- **Vérification du service worker** : en ligne, le navigateur revérifie sw.js (1,4 Ko) à chaque ouverture. C'est le comportement normal. Hors ligne : 0 requête.
-- **Salutations** : « bonjour » ou « merci » donnent « Je ne suis pas sûr ».
+- **Taille : 214 Ko bruts, au-dessus de la limite de 200 Ko de PLAN.md** (101 Ko en gzip). Le modèle pèse 79 Ko et knowledge.json 71 Ko. Un modèle plus petit fait perdre de 2 à 5 points (voir mesures.md).
+- **Score optimiste.** La même personne (Claude) a écrit les données et l'évaluation. Les ajouts des tours 1 et 2, et les seuils, ont été choisis en regardant les erreurs de l'évaluation. Faire un test à l'aveugle avec des questions d'autres personnes.
+- **8 mauvaises fiches données avec assurance** sur 150. Elles viennent surtout de fiches voisines :
+  - « IA frugale » (k12) confondue avec « centres de données » (k30) ou « consommation de données » (k14) ;
+  - « hors ligne » (k02) confondu avec « wifi public » (k50) ;
+  - « vie privée » (k07) confondue avec « stockage local » (k19) ;
+  - « كيف أسألك؟ » pris pour une salutation.
+- **L'arabe est le plus faible** : 84 % en top-1.
+- **« bonne nuit et merci »** est compris comme un remerciement, et non comme un au revoir.
+- **Fichiers au-dessus des cibles de PLAN.md** : search.js fait 17 Ko (cible 5 Ko) et app.js 14 Ko (cible 10 Ko).
+- **Pas encore vérifié sur un vrai téléphone** : le mode avion et l'installation sur Android.
 - **Voix arabe** : beaucoup de téléphones n'ont pas de voix arabe locale ; le bouton Écouter y est alors caché.
+- **Icône iOS** : `apple-touch-icon` a des coins transparents.
 - **Page AFNOR (k12)** : la page boutique ne propose qu'une « consultation libre ». Le téléchargement gratuit est annoncé sur https://www.afnor.org/actualites/referentiel-pour-mesurer-et-reduire-impact-environnemental-de-ia/
+- **Fiche k56 (Mauritanie)** : seules la capitale et la langue officielle ont été vérifiées. Aucun chiffre de population n'est donné.
