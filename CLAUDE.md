@@ -172,9 +172,19 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - VERSION est automatique ;
   - CSP stricte ;
   - **pas encore mis en ligne**.
+- **Mode IA générative locale (Ollama, facultatif)** :
+  - server.js : `POST /api/ask` et `GET /api/etat`. Variables `OLLAMA_MODEL` (par défaut qwen2.5:1.5b), `OLLAMA_URL` (locale seulement) et `OLLAMA_DELAI` (15 s). Préchauffage du modèle au démarrage.
+  - Le navigateur n'envoie que la question et les **ids** de 3 fiches (search.js, `passages()`). Le serveur relit le texte des fiches et vérifie que la fiche citée en fait partie.
+  - Le prompt système est celui demandé. Un rappel du format suit la question, car sans lui le modèle oubliait `[id]`.
+  - `JE_NE_SAIS_PAS`, les refus libres (« Je ne sais pas »), une réponse sans fiche citée, une erreur ou un délai dépassé → réponse classifieur + BM25, sans message d'erreur.
+  - app.js : `/api/etat` revérifié toutes les 30 s au plus ; `navigator.onLine` n'est pas consulté (Wi-Fi coupé, localhost répond). Intentions et hors sujet ne vont jamais au modèle.
+  - Interface : indicateur « L'IA réfléchit… », badge violet « IA locale » (`--ia-locale: #6D28D9`, ajouté dans PLAN.md), statut « IA locale prête ».
+  - Mesures (mesures.md) : 3,7 s par réponse contre 3 ms ; 1,2 Go de mémoire ; 5 réponses rédigées sur 10, dont 4 avec la bonne fiche, contre 8/10 pour classifieur + BM25. **Le mode par défaut reste classifieur + BM25.**
+  - README.md créé, avec la section « Mode IA générative locale (optionnel) ».
 - **Tests** :
-  - `node --test` : 17 tests, dont intentions, salutations avec fautes, suggestions et parité Python/JS ;
-  - `node tests/navigateur.mjs` : environ 35 vérifications. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? ».
+  - `node --test` : 20 tests (32 sous-tests), dont intentions, salutations avec fautes, suggestions, parité Python/JS, `/api/ask` et `/api/etat` avec un faux Ollama (refus, délai, Ollama arrêté, adresse distante refusée), `passages()` ;
+  - `node tests/navigateur.mjs` : environ 45 vérifications, avec un faux Ollama (port 11499). Partie 1 : Ollama arrêté. Partie 1 b : badge IA locale, indicateur, salutation et hors sujet sans appel au modèle, JE_NE_SAIS_PAS, délai de 15 s, Ollama arrêté en cours de route. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? » ;
+  - `node tests/comparer-ollama.mjs --froid` : 10 questions de tests/eval.json, avec le vrai Ollama.
 
 ## Règles techniques à retenir
 
@@ -190,6 +200,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   2. Remplacer les fiches dans `data/fiches.json` et mettre à jour `THEMES` dans entrainer.py.
   3. Adapter les réponses « aide » et « hors_sujet » de `data/intentions.json`, qui citent les thèmes actuels.
 - **Aucune question ne doit être enregistrée** : pas de localStorage, pas de journal serveur.
+- **Mode IA locale** : il doit rester facultatif. Toute réponse du modèle passe par les contrôles de `demander()` dans server.js. Sans Ollama, rien ne doit changer pour l'utilisateur (vérifié par tests/navigateur.mjs).
 
 ## À faire
 
@@ -211,7 +222,10 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - « كيف أسألك؟ » pris pour une salutation.
 - **L'arabe est le plus faible** : 84 % en top-1.
 - **« bonne nuit et merci »** est compris comme un remerciement, et non comme un au revoir.
-- **Fichiers au-dessus des cibles de PLAN.md** : search.js fait 17 Ko (cible 5 Ko) et app.js 14 Ko (cible 10 Ko).
+- **Fichiers au-dessus des cibles de PLAN.md** : search.js fait 19 Ko (cible 5 Ko), app.js 18 Ko (cible 10 Ko) et server.js 9 Ko (cible 4 Ko).
+- **IA locale peu fiable avec qwen2.5:1.5b** : elle a cité une mauvaise fiche parmi les 3 passages (k28 au lieu de k10), avec une phrase inventée. Les contrôles ne détectent pas ce cas. Elle refuse aussi souvent : 5 refus sur 10.
+- **IA locale lente quand la RAM manque** : une question a pris 286 s avec 0,5 Go libre. Dans l'application, elle est coupée à 15 s.
+- **Test Wi-Fi coupé avec Ollama pas fait en vrai.** Seule l'absence de connexion d'Ollama hors de 127.0.0.1 a été vérifiée. À faire à la main (README).
 - **Pas encore vérifié sur un vrai téléphone** : le mode avion et l'installation sur Android.
 - **Voix arabe** : beaucoup de téléphones n'ont pas de voix arabe locale ; le bouton Écouter y est alors caché.
 - **Icône iOS** : `apple-touch-icon` a des coins transparents.
