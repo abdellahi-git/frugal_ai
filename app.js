@@ -14,7 +14,7 @@
       vous: 'Vous', assistant: 'Assistant', source: 'Source :', duree: 'Réponse en {ms} ms',
       modes: { 'hors-ligne': 'Hors ligne', 'conversation': 'Hors ligne', 'hors-sujet': 'Hors sujet', 'incertain': 'Pas sûr', 'ia-locale': 'IA locale' },
       reflechit: "L'IA réfléchit…", iaPrete: 'IA locale prête',
-      proposer: 'Vous vouliez peut-être demander :',
+      proposer: 'Vous vouliez peut-être demander :', exemples: 'Par exemple :',
       ecouter: 'Écouter', arreter: 'Arrêter', ecouterLabel: 'Écouter la réponse',
       reseauOui: 'Réseau : connecté', reseauNon: "Réseau : coupé — l'assistant répond quand même",
       pret: 'Disponible hors ligne', chargement: 'Chargement des fiches…',
@@ -31,7 +31,7 @@
       vous: 'You', assistant: 'Assistant', source: 'Source:', duree: 'Answered in {ms} ms',
       modes: { 'hors-ligne': 'Offline', 'conversation': 'Offline', 'hors-sujet': 'Off topic', 'incertain': 'Not sure', 'ia-locale': 'Local AI' },
       reflechit: 'The AI is thinking…', iaPrete: 'Local AI ready',
-      proposer: 'Did you mean:',
+      proposer: 'Did you mean:', exemples: 'For example:',
       ecouter: 'Listen', arreter: 'Stop', ecouterLabel: 'Listen to the answer',
       reseauOui: 'Network: connected', reseauNon: 'Network: off — the assistant still answers',
       pret: 'Available offline', chargement: 'Loading cards…',
@@ -48,7 +48,7 @@
       vous: 'أنت', assistant: 'المساعد', source: 'المصدر:', duree: 'الإجابة في {ms} ميلي ثانية',
       modes: { 'hors-ligne': 'بدون إنترنت', 'conversation': 'بدون إنترنت', 'hors-sujet': 'خارج الموضوع', 'incertain': 'غير متأكد', 'ia-locale': 'ذكاء اصطناعي محلي' },
       reflechit: 'الذكاء الاصطناعي يفكر…', iaPrete: 'الذكاء الاصطناعي المحلي جاهز',
-      proposer: 'ربما تقصد:',
+      proposer: 'ربما تقصد:', exemples: 'مثلا:',
       ecouter: 'استمع', arreter: 'إيقاف', ecouterLabel: 'استمع إلى الإجابة',
       reseauOui: 'الشبكة: متصلة', reseauNon: 'الشبكة: مقطوعة — المساعد يجيب رغم ذلك',
       pret: 'متاح بدون إنترنت', chargement: 'جار تحميل البطاقات…',
@@ -163,7 +163,7 @@
     li.appendChild(meta);
     // Pas sûr : 3 questions proches à essayer, dans la langue de la question.
     if (r.suggestions && r.suggestions.length) {
-      var titre = element('p', 'proposer', TEXTES[lr].proposer);
+      var titre = element('p', 'proposer', TEXTES[lr][r.exemples ? 'exemples' : 'proposer']);
       titre.id = 'proposer-' + (++compteur);
       li.appendChild(titre);
       var zone = element('div', 'suggestions');
@@ -181,7 +181,9 @@
     }
     fil.appendChild(li);
     li.scrollIntoView({ block: 'nearest' });
+    derniere = r; // mémoire courte pour « oui » / « non », seulement tant que la page est ouverte
   }
+  var derniere = null;
 
   /* Mode IA générative locale (facultatif) : seulement si server.js trouve Ollama sur cette machine.
      Sur Netlify ou sur un téléphone, /api/etat n'existe pas : tout marche comme avant, sans message d'erreur.
@@ -235,7 +237,7 @@
     messageVous(question);
     var debut = performance.now(), r;
     try {
-      r = window.FrugalAI.repondre(question, langue);
+      r = window.FrugalAI.repondre(question, langue, derniere);
     } catch (e) {
       r = { texte: T().erreur, source: null, mode: 'incertain', score: 0 };
     }

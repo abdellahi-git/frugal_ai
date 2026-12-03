@@ -29,7 +29,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGUES = ('fr', 'en', 'ar')
 N_MIN, N_MAX = 2, 5
 MAX_NGRAMMES = int(os.environ.get('MAX_NGRAMMES', 4000))  # n-grammes gardés
-MAX_POIDS = int(os.environ.get('MAX_POIDS', 25000))       # poids non nuls gardés (les plus grands)
+MAX_POIDS = int(os.environ.get('MAX_POIDS', 30000))       # poids non nuls gardés (les plus grands)
 C = float(os.environ.get('C', 20))                        # régularisation (plus grand = moins régularisé)
 # Poids et idf codés sur un caractère ASCII imprimable (91 niveaux), sans " ni \ : JSON compact.
 ALPHABET = ''.join(chr(i) for i in range(35, 127) if i != 92)
@@ -48,6 +48,8 @@ THEMES = {
     'ethique_loi': 'k58 k59',
 }
 THEME = {k: t for t, ks in THEMES.items() for k in ks.split()}
+# Une intention qui dit la même chose qu'une fiche (et en donne la source) compte comme cette fiche.
+EQUIVALENTS = {'k07': ['vie_privee']}
 
 
 def lire(chemin):
@@ -110,7 +112,7 @@ def charger_donnees():
 def verifier_separation(X):
     ev = lire('tests/eval.json')
     vus = set(X)
-    fuites = [c['q'] for c in ev['questions'] + ev['conversation'] + ev['hors_sujet'] if texte(c['q']) in vus]
+    fuites = [c['q'] for c in ev['questions'] + ev['conversation'] + ev['hors_sujet'] + ev.get('inconnu', []) if texte(c['q']) in vus]
     if fuites:
         sys.exit('Questions d\'évaluation présentes dans l\'entraînement : ' + ' | '.join(fuites))
 
@@ -209,11 +211,14 @@ def evaluer(modele):
         predictions.append({'q': q, 'classe': c, 'confiance': round(p, 4)})
 
     for c in ev['questions']:
-        note(c['langue'], THEME[c['id']], c['q'], {c['id']})
+        note(c['langue'], THEME[c['id']], c['q'], {c['id']} | set(EQUIVALENTS.get(c['id'], [])))
     for c in ev['conversation']:
-        note('conversation', 'conversation', c['q'], {'k01' if c['intention'] == 'identite' else c['intention']})
+        attendu = {'k01' if i == 'identite' else i for i in [c['intention']] + c.get('aussi', [])}
+        note('conversation', 'conversation', c['q'], attendu)
     for c in ev['hors_sujet']:
         note('hors_sujet', 'hors_sujet', c['q'], {'hors_sujet'})
+    for c in ev.get('inconnu', []):
+        note('inconnu', 'inconnu', c['q'], {'inconnu', 'hors_sujet'})
     return stats, par_theme, sorted(erreurs, reverse=True), predictions
 
 
@@ -230,7 +235,7 @@ def main():
 
     print('\nClassifieur seul (top-1, sans seuil) sur tests/eval.json :')
     print('| Catégorie | Précision |\n| --- | --- |')
-    for k in ('fr', 'en', 'ar', 'conversation', 'hors_sujet'):
+    for k in ('fr', 'en', 'ar', 'conversation', 'hors_sujet', 'inconnu'):
         print(f'| {k} ({stats[k][1]}) | {pc(*stats[k])} |')
     q = [stats[l] for l in LANGUES]
     print(f'| questions ({sum(b for _, b in q)}) | {pc(sum(a for a, _ in q), sum(b for _, b in q))} |')
@@ -247,7 +252,8 @@ def main():
         'id': f['id'], 'source': f['source'], 'fr': f['fr'], 'en': f['en'], 'ar': f['ar'],
         'questions': {l: f['questions'][l][:VARIANTES_SERVIES] for l in LANGUES}, 'mots': f.get('mots', []),
     } for f in fiches]
-    servies += [{'id': nom, 'intention': True, **v['reponse']} for nom, v in intentions.items() if 'reponse' in v]
+    servies += [{'id': nom, 'intention': True, **v['reponse'], **({'source_de': v['source_de']} if 'source_de' in v else {})}
+                for nom, v in intentions.items() if 'reponse' in v]
     ecrire('knowledge.json', servies)
     ecrire('tests/parite.json', predictions[::3], indent=0)
     n_poids = sum(len(p) // 2 for p in modele_json['poids'].split(' '))

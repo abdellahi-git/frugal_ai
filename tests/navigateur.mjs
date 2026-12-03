@@ -275,6 +275,25 @@ try {
     r = await taper(q);
     verifier(r.texte.startsWith(debut) && r.badge === badge && !r.source, `« ${q} » → « ${debut}… »`);
   }
+  // Intentions ajoutées : insultes, vie privée, comment vas-tu, et « oui » juste après « هل لديك سؤال آخر؟ ».
+  console.log('    — 6 phrases demandées, tapées dans le vrai champ, hors ligne :');
+  const montrer = (q, r) => console.log(`    « ${q} » → [${r.badge}] ${r.texte}${r.source ? ' — ' + r.source : ''}`);
+  for (const q of ['تبا لك', "t'es nul", 'you are stupid']) {
+    r = await taper(q); montrer(q, r);
+    verifier(/agacé|frustrated|منزعجا/.test(r.texte) && !/Bonjour|Hello|مرحبا/.test(r.texte), `« ${q} » → réponse calme, pas une salutation`);
+  }
+  r = await taper('شكرا'); montrer('شكرا', r);
+  verifier(r.texte.endsWith('هل لديك سؤال آخر؟'), 'merci en arabe → « هل لديك سؤال آخر؟ »');
+  r = await taper('oui'); montrer('oui', r);
+  const exemples = await js(`[...[...document.querySelectorAll('.message-assistant')].pop().querySelectorAll('.suggestions button')].map(b => b.textContent)`);
+  const titreEx = await js(`[...document.querySelectorAll('.message-assistant')].pop().querySelector('.proposer')?.textContent`);
+  console.log(`      ${titreEx} ${exemples.join(' · ')}`);
+  verifier(r.texte === 'Je vous écoute. Posez votre question.' && exemples.length === 3 && titreEx === 'Par exemple :', '« oui » → « Je vous écoute » + 3 suggestions');
+  r = await taper('انت تعرفني'); montrer('انت تعرفني', r);
+  verifier(r.texte.startsWith('لا أعرف هويتك') && r.source?.includes('RGPD'), '« انت تعرفني » → vie privée, avec source');
+  r = await taper('how are you'); montrer('how are you', r);
+  verifier(r.texte.startsWith("I'm doing well"), '« how are you » → comment vas-tu');
+  await capture('6-intentions.png');
   await capture('4-conversation.png');
   // Seule exception : /api/etat (jamais en cache) échoue en silence, et l'assistant reste en classifieur + BM25.
   const reseau = requetes.filter(x => !x.sw && !x.url.endsWith('/api/etat'));

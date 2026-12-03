@@ -1,5 +1,5 @@
 {
- "_note": "Questions formulées autrement que les fiches (synonymes, fautes, familier, très court). Ne jamais les recopier dans knowledge.json ou synonymes.json : l'évaluation perdrait son sens.",
+ "_note": "Questions formulées autrement que les fiches (synonymes, fautes, familier, très court). Ne jamais les recopier dans knowledge.json ou synonymes.json : l'évaluation perdrait son sens. « aussi » : autre intention acceptée. « inconnu » : phrases sans rapport, aucune fiche attendue. Les 6 phrases du test demandé (تبا لك, t'es nul, you are stupid, انت تعرفني, how are you…) sont ici, donc refusées à l'entraînement.",
  "questions": [
   {
    "langue": "fr",
@@ -838,7 +838,10 @@
   {
    "langue": "fr",
    "intention": "salutation",
-   "q": "salut l'assistant, ça roule ?"
+   "q": "salut l'assistant, ça roule ?",
+   "aussi": [
+    "comment_vas_tu"
+   ]
   },
   {
    "langue": "fr",
@@ -898,7 +901,10 @@
   {
    "langue": "en",
    "intention": "salutation",
-   "q": "hi, how are things?"
+   "q": "hi, how are things?",
+   "aussi": [
+    "comment_vas_tu"
+   ]
   },
   {
    "langue": "ar",
@@ -934,6 +940,291 @@
    "langue": "ar",
    "intention": "remerciement",
    "q": "جزاك الله خير"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "t'es nul"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "tu es vraiment trop con"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "espèce de nullard"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "t'es un assistant pourri"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "va te faire voir"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "t'es une buse"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "tu es complètement idiot"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "quelle machine débile"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "boucle-la"
+  },
+  {
+   "langue": "fr",
+   "intention": "insulte",
+   "q": "t'es mauvais"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "you are stupid"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "you're a dumb robot"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "this assistant is crap"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "shut your mouth"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "you're totally useless"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "what an idiot"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "dumbass"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "you are the worst"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "stupid stupid bot"
+  },
+  {
+   "langue": "en",
+   "intention": "insulte",
+   "q": "get lost"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "تبا لك"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "أنت غبي جدا"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "مساعد غبي"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "أنت لا تفهم أي شيء"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "يا لك من أحمق"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "أنت بلا فائدة"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "اخرس يا غبي"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "يا تافه"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "أنت أسوأ مساعد"
+  },
+  {
+   "langue": "ar",
+   "intention": "insulte",
+   "q": "سكر فمك"
+  },
+  {
+   "langue": "fr",
+   "intention": "vie_privee",
+   "q": "est-ce que tu sais qui je suis"
+  },
+  {
+   "langue": "fr",
+   "intention": "vie_privee",
+   "q": "tu enregistres nos conversations ?"
+  },
+  {
+   "langue": "fr",
+   "intention": "vie_privee",
+   "q": "tu stockes mes infos quelque part ?"
+  },
+  {
+   "langue": "en",
+   "intention": "vie_privee",
+   "q": "do you know who's typing?"
+  },
+  {
+   "langue": "en",
+   "intention": "vie_privee",
+   "q": "are you saving what I type?"
+  },
+  {
+   "langue": "ar",
+   "intention": "vie_privee",
+   "q": "انت تعرفني"
+  },
+  {
+   "langue": "ar",
+   "intention": "vie_privee",
+   "q": "هل تحتفظ بمعلوماتي؟"
+  },
+  {
+   "langue": "ar",
+   "intention": "vie_privee",
+   "q": "هل تعرف شيئا عني؟"
+  },
+  {
+   "langue": "fr",
+   "intention": "comment_vas_tu",
+   "q": "comment ça se passe pour toi ?"
+  },
+  {
+   "langue": "fr",
+   "intention": "comment_vas_tu",
+   "q": "tu vas bien l'assistant ?"
+  },
+  {
+   "langue": "fr",
+   "intention": "comment_vas_tu",
+   "q": "ça va de ton côté ?"
+  },
+  {
+   "langue": "en",
+   "intention": "comment_vas_tu",
+   "q": "how are you"
+  },
+  {
+   "langue": "en",
+   "intention": "comment_vas_tu",
+   "q": "how's your day going?"
+  },
+  {
+   "langue": "en",
+   "intention": "comment_vas_tu",
+   "q": "are you doing okay?"
+  },
+  {
+   "langue": "ar",
+   "intention": "comment_vas_tu",
+   "q": "كيف حالك يا مساعد"
+  },
+  {
+   "langue": "ar",
+   "intention": "comment_vas_tu",
+   "q": "هل أنت بخير اليوم؟"
+  },
+  {
+   "langue": "ar",
+   "intention": "comment_vas_tu",
+   "q": "اشحالك انت"
+  }
+ ],
+ "inconnu": [
+  {
+   "langue": "fr",
+   "q": "mon cousin joue au foot"
+  },
+  {
+   "langue": "fr",
+   "q": "hihihi"
+  },
+  {
+   "langue": "fr",
+   "q": "le lait est blanc"
+  },
+  {
+   "langue": "fr",
+   "q": "ghjkl"
+  },
+  {
+   "langue": "en",
+   "q": "my shoes are wet"
+  },
+  {
+   "langue": "en",
+   "q": "hahaha"
+  },
+  {
+   "langue": "en",
+   "q": "the sky is grey"
+  },
+  {
+   "langue": "en",
+   "q": "zxcvb"
+  },
+  {
+   "langue": "ar",
+   "q": "الحليب أبيض"
+  },
+  {
+   "langue": "ar",
+   "q": "هاهاها"
+  },
+  {
+   "langue": "ar",
+   "q": "حذائي مبلل"
+  },
+  {
+   "langue": "ar",
+   "q": "جججج"
   }
  ]
 }

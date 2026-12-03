@@ -17,8 +17,27 @@
   // Si le modèle connaît moins de 35 % des n-grammes de la question (« xyz »), on n'écoute que BM25.
   // … sauf si le classifieur est déjà très sûr (« مرحبا », « bjr » : mots courts, peu de n-grammes gardés).
   var COUVERTURE_CLASSIFIEUR = 0.35, CONFIANCE_SANS_COUVERTURE = 0.75;
+  // « inconnu » : classe des phrases sans rapport (« le chat dort », « asdf »). Si elle l'emporte → « Je ne suis pas sûr ».
+  var SEUIL_INCONNU = 0.6;
+  // Insultes : une réponse calme, jamais une salutation. Le classifieur doit être sûr à SEUIL_INSULTE
+  // (« salut l'assistant, ça roule ? » ne doit pas être pris pour une insulte)…
+  var SEUIL_INSULTE = 0.5;
+  // … sauf si la phrase contient un mot de cette liste : alors l'insulte l'emporte sur une salutation,
+  // une phrase de conversation ou la fiche « qui es-tu » (k01). Jamais l'inverse.
+  var MOTS_INSULTES = 'nul nulle naze pourri pourrie merde merdique con conne connard connasse idiot idiote imbecile debile ' +
+    'cretin abruti abrutie stupide bouffon enfoire stupid dumb dumbass moron crap crappy shit fuck useless suck sucks ' +
+    'garbage trash loser pathetic damn غبي احمق حمار تافه سخيف فاشل تبا تبالك اللعنه اخرس اخرص اسكت كلب بهيم مهبول قبحك';
+  var EXPRESSIONS_INSULTES = ['ta gueule', 'ferme la', 'va te faire', 'tu sers a rien', 'shut up', 'f u', 'get lost', 'screw you'];
   var K1 = 1.2, B = 0.75;  // paramètres classiques de BM25
   var LANGUES = ['fr', 'en', 'ar'];
+  var motsInsultes = null;
+  // 2 = expression d'EXPRESSIONS_INSULTES (l'emporte toujours) ; 1 = mot de MOTS_INSULTES, aussi collé à « يا » (« ياغبي ») ; 0 = rien.
+  function contientInsulte(question) {
+    motsInsultes = motsInsultes || new Set(normaliser(MOTS_INSULTES).split(' '));
+    var liste = normaliser(question).split(/[^\p{L}\p{N}]+/u).filter(Boolean), texte = ' ' + liste.join(' ') + ' ';
+    if (EXPRESSIONS_INSULTES.some(function (e) { return texte.indexOf(' ' + normaliser(e) + ' ') >= 0; })) return 2;
+    return liste.some(function (m) { return motsInsultes.has(m) || (m.length > 3 && m.indexOf('يا') === 0 && motsInsultes.has(m.slice(2))); }) ? 1 : 0;
+  }
   var ARABE = /[\u0600-\u06ff]/;
 
   var VIDES = {
@@ -26,6 +45,16 @@
     en: 'the a an of to in on for with is are am be can could i you it its this that what how why do does did my your me we they and or not at by from as which who will would',
     ar: 'في من على إلى عن ما ماذا هل كيف لماذا متى أين هذا هذه ذلك تلك أن إن هو هي أنا أنت نحن هم لا أو ثم مع كل أي التي الذي يمكن'
   };
+  // Mémoire courte : « oui » / « non » juste après une réponse de l'assistant qui finit par une question.
+  // Gardée seulement dans la page (app.js passe la réponse précédente), jamais enregistrée.
+  var OUI_NON = {
+    oui: { fr: 'oui|ouais|ouai|ouii|wi|ui|oui merci|oui stp|oui svp|oui bien sur|bien sur|d accord|dacord|volontiers|carrement',
+      en: 'yes|yeah|yep|yup|sure|yes please|of course|yes i do|definitely', ar: 'نعم|ايه|ايوه|اي|اجل|بلي|نعم من فضلك|اكيد|واه|ايه نعم', '': 'ok|okay|oki' },
+    non: { fr: 'non|nan|non merci|pas maintenant|c est tout|non c est bon', en: 'no|nope|nah|no thanks|no thank you|not now|that s all',
+      ar: 'لا|لا شكرا|لا شكرا لك|كلا|لا لا', '': '' }
+  };
+  var ECOUTE = { fr: 'Je vous écoute. Posez votre question.', en: "I'm listening. Ask your question.", ar: 'أنا أسمعك. اطرح سؤالك.' };
+  var FICHES_EXEMPLES = ['k02', 'k12', 'k04'];
   var INCERTAIN = {
     fr: "Je ne suis pas sûr. Reformulez votre question avec d'autres mots.",
     en: "I'm not sure. Try asking your question with other words.",
@@ -269,7 +298,8 @@
     var f = parId.get(id);
     if (!f) return null;
     if (f.intention) {
-      return { texte: f[l] || f.fr, source: null, mode: id === 'hors_sujet' ? 'hors-sujet' : 'conversation',
+      var proche = f.source_de && parId.get(f.source_de); // vie_privee : même contenu que la fiche k07, même source
+      return { texte: f[l] || f.fr, source: proche ? proche.source : null, mode: id === 'hors_sujet' ? 'hors-sujet' : 'conversation',
         score: score, id: id, langue: l };
     }
     return { texte: f[l] || f.fr, source: f.source, mode: 'hors-ligne', score: score, id: f.id, langue: l };
@@ -284,9 +314,14 @@
 
   // Classifieur + BM25 : probabilités du classifieur, renforcées par les scores BM25 des fiches.
   function parFusion(question, l, classes) {
-    var top = classes[0];
+    var top = classes[0], fTop = parId.get(top.classe);
     var arrondi = function (x) { return Math.round(x * 100) / 100; };
-    if (!parId.get(top.classe).source && top.p >= (top.classe === 'hors_sujet' ? SEUIL_HORS_SUJET : SEUIL_INTENTION)) return { r: depuisClasse(top.classe, l, arrondi(top.p)) };
+    var autres = function (liste) { return liste.filter(function (c) { return c !== 'inconnu'; }); };
+    if (top.classe === 'inconnu' && top.p >= SEUIL_INCONNU) {
+      return { r: null, proches: autres(classes.map(function (c) { return c.classe; })), score: arrondi(top.p) };
+    }
+    var seuil = { hors_sujet: SEUIL_HORS_SUJET, insulte: SEUIL_INSULTE }[top.classe] || SEUIL_INTENTION;
+    if (fTop && !fTop.source && top.p >= seuil) return { r: depuisClasse(top.classe, l, arrondi(top.p)) };
     var bm = {}, liste = chercher(question, l, Infinity);
     liste.forEach(function (x) { bm[x.fiche.id] = x.score; });
     var s = classes.map(function (c) { return { classe: c.classe, v: Math.log(c.p) + BETA * (bm[c.classe] || 0) }; });
@@ -295,26 +330,58 @@
     s.sort(function (a, b) { return b.v - a.v; });
     var conf = s[0].v / total;
     // Réponse si la fusion est assez sûre, ou si BM25 est sûr de lui et désigne la même fiche.
-    if (conf >= SEUIL_FUSION || (suffisant(liste[0]) && liste[0].fiche.id === s[0].classe)) {
+    var douteuse = s[0].classe === 'inconnu' || (s[0].classe === 'insulte' && conf < SEUIL_INSULTE);
+    if (!douteuse && (conf >= SEUIL_FUSION || (suffisant(liste[0]) && liste[0].fiche.id === s[0].classe))) {
       return { r: depuisClasse(s[0].classe, l, arrondi(conf)) };
     }
-    return { r: null, proches: s.map(function (x) { return x.classe; }), score: arrondi(conf) };
+    return { r: null, proches: autres(s.map(function (x) { return x.classe; })), score: arrondi(conf) };
+  }
+
+  // « oui » / « non » reconnu ? → { sens: 'oui' | 'non', langue } ; la langue d'un « ok » est celle de la réponse précédente.
+  function ouiNon(question, defaut) {
+    var t = normaliser(question).split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ');
+    var trouve = null;
+    ['oui', 'non'].forEach(function (sens) {
+      Object.keys(OUI_NON[sens]).forEach(function (l) {
+        if (!trouve && OUI_NON[sens][l] && normaliser(OUI_NON[sens][l]).split('|').indexOf(t) >= 0) trouve = { sens: sens, langue: l || defaut };
+      });
+    });
+    return trouve;
   }
 
   // Point d'entrée unique de l'assistant (voir PLAN.md, section 2).
   // langue = langue de l'interface ; la réponse est donnée dans la langue de la question.
+  // precedente = réponse précédente de l'assistant (mémoire courte pour « oui » / « non »), facultative.
   // Sans réponse assez sûre : « Je ne suis pas sûr » + 3 questions suggérées (les fiches les plus proches).
-  function repondre(question, langue) {
+  function repondre(question, langue, precedente) {
+    // Mémoire courte : l'assistant vient de poser une question (« Avez-vous une autre question ? »).
+    var on = precedente && /[?؟]\s*$/.test(String(precedente.texte || '')) ? ouiNon(question, precedente.langue || langue) : null;
+    if (on) {
+      var dgOn = { chemin: 'mémoire courte (' + on.sens + ')', classe: null, confiance: null, couverture: null, bm25: null };
+      if (on.sens === 'non') { var auRevoir = depuisClasse('au_revoir', on.langue, 1); if (auRevoir) { auRevoir.diagnostic = dgOn; return auRevoir; } }
+      else {
+        return { texte: ECOUTE[on.langue], source: null, mode: 'conversation', score: 1, id: 'oui', langue: on.langue, exemples: true,
+          diagnostic: dgOn, suggestions: FICHES_EXEMPLES.map(function (id) { return parId.get(id); }).filter(Boolean).map(function (f) {
+            return { id: f.id, texte: (f.questions && f.questions[on.langue] && f.questions[on.langue][0]) || f[on.langue] };
+          }) };
+      }
+    }
     var l = detecterLangue(question, langue);
     var vide = !mots(question).length && !String(question).trim();
     // 1. Classifieur d'abord ; 2. BM25 (seul, ou fusionné avec le classifieur).
     var classes = !vide && avecClassifieur ? Classifieur.predire(question, Infinity) : null;
     var fusion = classes && (classes.couverture >= COUVERTURE_CLASSIFIEUR || classes[0].p >= CONFIANCE_SANS_COUVERTURE);
     var d = vide ? { r: null, proches: [], score: 0 } : fusion ? parFusion(question, l, classes) : parBM25(question, l);
+    // Insulte de la liste : jamais de salutation, de conversation ni de « qui es-tu » (k01). Pour un simple mot,
+    // une autre fiche est gardée (« l'appli est nulle sans internet ? » → k02) ; une expression l'emporte toujours.
+    var niveau = !vide && parId.has('insulte') ? contientInsulte(question) : 0;
+    var parListe = niveau > 0 && !(d.r && d.r.id === 'insulte') &&
+      (niveau === 2 || !d.r || d.r.mode !== 'hors-ligne' || d.r.id === 'k01');
+    if (parListe) d = { r: depuisClasse('insulte', l, 1) };
     var bm = vide ? null : chercher(question, l, 1)[0];
     // Diagnostic (affiché dans la console par app.js ; la question elle-même n'y figure pas).
     var diagnostic = {
-      chemin: vide ? 'vide' : fusion ? 'classifieur + BM25' : 'BM25 seul',
+      chemin: (vide ? 'vide' : fusion ? 'classifieur + BM25' : 'BM25 seul') + (parListe ? ' + liste d’insultes' : ''),
       classe: classes ? classes[0].classe : null,
       confiance: classes ? Math.round(classes[0].p * 1000) / 1000 : null,
       couverture: classes ? Math.round(classes.couverture * 100) / 100 : null,

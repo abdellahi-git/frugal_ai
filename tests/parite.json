@@ -2,321 +2,416 @@
 {
 "q":"ça tourne sans wifi ?",
 "classe":"k50",
-"confiance":0.5383
+"confiance":0.548
 },
 {
 "q":"t'es qui toi ?",
 "classe":"k01",
-"confiance":0.9985
+"confiance":0.9979
 },
 {
 "q":"je veux l'anglais",
 "classe":"au_revoir",
-"confiance":0.2569
+"confiance":0.1964
 },
 {
 "q":"vous gardez mes messages ?",
 "classe":"k07",
-"confiance":0.7061
+"confiance":0.7213
 },
 {
 "q":"instaler l'aplication",
 "classe":"k08",
-"confiance":0.3965
+"confiance":0.4478
 },
 {
 "q":"c'est quoi la fracture numérique",
-"classe":"k31",
-"confiance":0.1161
+"classe":"k11",
+"confiance":0.1324
 },
 {
 "q":"ça bouffe mon forfait ?",
 "classe":"k14",
-"confiance":0.5114
+"confiance":0.4522
 },
 {
 "q":"j'ai toujours la vieille version de l'appli",
 "classe":"k17",
-"confiance":0.8184
+"confiance":0.7395
 },
 {
 "q":"c'est marqué connecté mais rien ne charge",
 "classe":"k20",
-"confiance":0.6177
+"confiance":0.4917
 },
 {
 "q":"les ia qui fabriquent des images, comment ça s'appelle ?",
 "classe":"k39",
-"confiance":0.119
+"confiance":0.141
 },
 {
 "q":"les algorithmes peuvent discriminer les gens ?",
 "classe":"k26",
-"confiance":0.6736
+"confiance":0.6581
 },
 {
 "q":"si je fais des fautes de frappe tu captes ?",
 "classe":"k29",
-"confiance":0.313
+"confiance":0.3892
 },
 {
 "q":"c'est mon smartphone qui pollue le plus ?",
 "classe":"k32",
-"confiance":0.6552
+"confiance":0.6656
 },
 {
 "q":"l'accessibilité ça aide aussi les vieux ?",
 "classe":"k35",
-"confiance":0.4339
+"confiance":0.464
 },
 {
 "q":"taille mini des zones cliquables",
 "classe":"k38",
-"confiance":0.2211
+"confiance":0.2349
 },
 {
 "q":"y a-t-il plus d'hommes que de femmes sur internet",
 "classe":"k41",
-"confiance":0.4817
+"confiance":0.5386
 },
 {
 "q":"à partir de quel prix internet est abordable",
 "classe":"k44",
-"confiance":0.6454
+"confiance":0.6273
 },
 {
 "q":"will it work when there's no signal?",
 "classe":"k02",
-"confiance":0.2958
+"confiance":0.2924
 },
 {
 "q":"how do I talk to you",
-"classe":"k03",
-"confiance":0.245
+"classe":"comment_vas_tu",
+"confiance":0.5038
 },
 {
 "q":"why did you say you don't know",
 "classe":"k06",
-"confiance":0.9232
+"confiance":0.8706
 },
 {
 "q":"are you tracking me",
-"classe":"k01",
-"confiance":0.4754
+"classe":"vie_privee",
+"confiance":0.6243
 },
 {
 "q":"can I use it without a mouse",
 "classe":"k09",
-"confiance":0.6888
+"confiance":0.6915
 },
 {
 "q":"what's the digital divide",
 "classe":"k11",
-"confiance":0.1542
+"confiance":0.1637
 },
 {
 "q":"someone asked for my bank pin on the phone",
 "classe":"k15",
-"confiance":0.2602
+"confiance":0.2507
 },
 {
 "q":"french eco design standard for digital services",
 "classe":"k33",
-"confiance":0.8094
+"confiance":0.8139
 },
 {
 "q":"is there a free program that reads the screen out loud",
 "classe":"k36",
-"confiance":0.4635
+"confiance":0.4473
 },
 {
 "q":"do pictures need a text description",
 "classe":"k60",
-"confiance":0.1862
+"confiance":0.1678
 },
 {
 "q":"do rural people use the internet less",
 "classe":"k42",
-"confiance":0.8169
+"confiance":0.7911
 },
 {
 "q":"how many people in the world are online",
 "classe":"k45",
-"confiance":0.1875
+"confiance":0.1999
 },
 {
 "q":"tips for a strong password",
 "classe":"k48",
-"confiance":0.9204
+"confiance":0.902
 },
 {
 "q":"how do I keep a copy of my files in case my phone breaks",
 "classe":"k19",
-"confiance":0.1468
+"confiance":0.1235
 },
 {
 "q":"what is the nuit de l'info competition",
 "classe":"k54",
-"confiance":0.9838
+"confiance":0.9851
 },
 {
 "q":"who is behind the frugal ai challenge",
 "classe":"k57",
-"confiance":0.7558
+"confiance":0.73
 },
 {
 "q":"do I need a strong computer to run you",
 "classe":"k60",
-"confiance":0.4454
+"confiance":0.4652
 },
 {
 "q":"بدون انترنيت",
 "classe":"k02",
-"confiance":0.2741
+"confiance":0.3105
 },
 {
 "q":"كيف أسألك؟",
-"classe":"salutation",
-"confiance":0.352
+"classe":"comment_vas_tu",
+"confiance":0.8074
 },
 {
 "q":"لماذا قلت إنك لا تعرف",
 "classe":"k06",
-"confiance":0.8861
+"confiance":0.8661
 },
 {
 "q":"كيف أضعه على هاتفي",
 "classe":"k08",
-"confiance":0.3971
+"confiance":0.4222
 },
 {
 "q":"الكتابة صغيرة جدا",
-"classe":"k10",
-"confiance":0.1294
+"classe":"inconnu",
+"confiance":0.1906
 },
 {
 "q":"ما هي لغات موريتانيا",
 "classe":"k56",
-"confiance":0.7186
+"confiance":0.7747
 },
 {
 "q":"لماذا تضع رابطا تحت كل جواب",
 "classe":"k16",
-"confiance":0.2004
+"confiance":0.1996
 },
 {
 "q":"ماذا يبقى محفوظا في المتصفح",
 "classe":"k19",
-"confiance":0.5227
+"confiance":0.5033
 },
 {
 "q":"اشرح لي الذكاء الاصطناعي ببساطة",
 "classe":"k22",
-"confiance":0.5789
+"confiance":0.5457
 },
 {
 "q":"لماذا يعطي الذكاء الاصطناعي معلومات خاطئة بثقة",
 "classe":"k25",
-"confiance":0.4851
+"confiance":0.4131
 },
 {
 "q":"كيف تعلمت فهم الأسئلة",
 "classe":"aide",
-"confiance":0.2723
+"confiance":0.2777
 },
 {
 "q":"ما المقصود بالبيانات الشخصية",
 "classe":"k46",
-"confiance":0.6096
+"confiance":0.5981
 },
 {
 "q":"هل التحديثات الأمنية ضرورية للهاتف",
 "classe":"k49",
-"confiance":0.8368
+"confiance":0.8436
 },
 {
 "q":"ما معنى رسالة تصيد",
 "classe":"k52",
-"confiance":0.4051
+"confiance":0.4321
 },
 {
 "q":"أين يتكلم الناس الحسانية",
 "classe":"k55",
-"confiance":0.9069
+"confiance":0.8689
 },
 {
 "q":"كيف يصنف الاتحاد الأوروبي مخاطر الذكاء الاصطناعي",
 "classe":"k58",
-"confiance":0.4614
+"confiance":0.4264
 },
 {
 "q":"salut l'assistant, ça roule ?",
-"classe":"salutation",
-"confiance":0.4251
+"classe":"insulte",
+"confiance":0.3232
 },
 {
 "q":"bon, je file, à plus",
 "classe":"au_revoir",
-"confiance":0.9092
+"confiance":0.8963
 },
 {
 "q":"bonne nuit et merci",
 "classe":"remerciement",
-"confiance":0.6036
+"confiance":0.6076
 },
 {
 "q":"thanks, that was helpful",
 "classe":"remerciement",
-"confiance":0.845
+"confiance":0.8494
 },
 {
 "q":"hi, how are things?",
-"classe":"salutation",
-"confiance":0.8928
+"classe":"comment_vas_tu",
+"confiance":0.4766
 },
 {
 "q":"شكرا لك على المساعدة يا صديقي",
 "classe":"remerciement",
-"confiance":0.5076
+"confiance":0.5599
 },
 {
 "q":"مساء الخير عليك",
 "classe":"salutation",
-"confiance":0.7968
+"confiance":0.5936
 },
 {
-"q":"donne-moi la recette du thiéboudienne",
+"q":"tu es vraiment trop con",
+"classe":"insulte",
+"confiance":0.3643
+},
+{
+"q":"va te faire voir",
+"classe":"au_revoir",
+"confiance":0.1541
+},
+{
+"q":"quelle machine débile",
+"classe":"insulte",
+"confiance":0.5438
+},
+{
+"q":"you are stupid",
+"classe":"insulte",
+"confiance":0.8976
+},
+{
+"q":"shut your mouth",
+"classe":"insulte",
+"confiance":0.3091
+},
+{
+"q":"dumbass",
+"classe":"insulte",
+"confiance":0.967
+},
+{
+"q":"get lost",
+"classe":"aide",
+"confiance":0.2643
+},
+{
+"q":"مساعد غبي",
+"classe":"insulte",
+"confiance":0.8778
+},
+{
+"q":"أنت بلا فائدة",
+"classe":"insulte",
+"confiance":0.9208
+},
+{
+"q":"أنت أسوأ مساعد",
+"classe":"insulte",
+"confiance":0.5898
+},
+{
+"q":"tu enregistres nos conversations ?",
+"classe":"k07",
+"confiance":0.3282
+},
+{
+"q":"are you saving what I type?",
+"classe":"vie_privee",
+"confiance":0.1984
+},
+{
+"q":"هل تعرف شيئا عني؟",
+"classe":"vie_privee",
+"confiance":0.9561
+},
+{
+"q":"ça va de ton côté ?",
+"classe":"comment_vas_tu",
+"confiance":0.7784
+},
+{
+"q":"are you doing okay?",
+"classe":"comment_vas_tu",
+"confiance":0.6959
+},
+{
+"q":"اشحالك انت",
+"classe":"comment_vas_tu",
+"confiance":0.7538
+},
+{
+"q":"quel temps fera-t-il demain à Nouakchott ?",
 "classe":"hors_sujet",
-"confiance":0.7123
+"confiance":0.677
 },
 {
-"q":"best football team in the world",
+"q":"كم سعر الخبز اليوم؟",
 "classe":"hors_sujet",
-"confiance":0.4647
+"confiance":0.9526
 },
 {
-"q":"raconte-moi une histoire drôle",
+"q":"combien coûte un kilo de viande",
 "classe":"hors_sujet",
-"confiance":0.6671
+"confiance":0.4521
 },
 {
-"q":"il va pleuvoir demain ?",
+"q":"what's the time in new york",
 "classe":"hors_sujet",
-"confiance":0.6043
+"confiance":0.3229
 },
 {
-"q":"who painted the mona lisa",
+"q":"translate cat into spanish",
 "classe":"hors_sujet",
-"confiance":0.3857
+"confiance":0.5718
 },
 {
-"q":"من هو أفضل لاعب كرة قدم",
+"q":"كم درجة الحرارة غدا",
 "classe":"hors_sujet",
-"confiance":0.1438
+"confiance":0.7449
 },
 {
-"q":"كيف أصلح سيارتي",
-"classe":"salutation",
-"confiance":0.2021
+"q":"mon cousin joue au foot",
+"classe":"hors_sujet",
+"confiance":0.6187
+},
+{
+"q":"ghjkl",
+"classe":"insulte",
+"confiance":0.2862
+},
+{
+"q":"the sky is grey",
+"classe":"inconnu",
+"confiance":0.2573
+},
+{
+"q":"هاهاها",
+"classe":"inconnu",
+"confiance":0.7042
 }
 ]

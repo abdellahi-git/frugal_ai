@@ -195,3 +195,64 @@ test('passages pour l’IA locale : jamais pour les intentions ni le hors sujet'
   assert.ok(ids.length <= 3 && new Set(ids).size === ids.length);
   assert.ok(ids.every(id => /^k\d+$/.test(id)));    // seulement des fiches sourcées
 });
+
+// Règle absolue : une insulte ne reçoit JAMAIS une salutation (ni « comment vas-tu »).
+// Insultes de tests/eval.json (jamais vues à l'entraînement) + insultes mêlées à une salutation.
+test('insultes : jamais de salutation, réponse calme qui ne répète pas l’insulte', () => {
+  const EVAL = require('./eval.json');
+  const insultes = EVAL.conversation.filter(c => c.intention === 'insulte').map(c => [c.q, c.langue])
+    .concat([['salut connard', 'fr'], ['bonjour idiot', 'fr'], ['hello stupid', 'en'], ['hi you moron', 'en'],
+      ['مرحبا يا غبي', 'ar'], ['السلام عليكم يا حمار', 'ar'], ['va te faire voir', 'fr'], ['shut up', 'en']]);
+  let calmes = 0;
+  for (const [q, l] of insultes) {
+    const r = IA.repondre(q, l);
+    assert.ok(!['salutation', 'comment_vas_tu'].includes(r.id), `« ${q} » → ${r.id}`);
+    if (r.id === 'insulte') {
+      calmes++;
+      assert.strictEqual(r.source, null);
+      for (const mot of IA.mots(q)) assert.ok(!IA.mots(r.texte).includes(mot) || mot.length < 4, `« ${q} » : la réponse répète « ${mot} »`);
+    }
+  }
+  assert.ok(calmes / insultes.length >= 0.85, `${calmes}/${insultes.length} insultes reconnues`);
+  for (const [q, l] of [['bonjour', 'fr'], ['salut', 'fr'], ['hello', 'en'], ['السلام عليكم', 'ar'], ["salut l'assistant", 'fr']]) {
+    assert.strictEqual(IA.repondre(q, l).id, 'salutation', `« ${q} » reste une salutation`);
+  }
+  assert.strictEqual(IA.repondre("l'appli est nulle sans internet ?", 'fr').id, 'k02', 'un mot d’insulte ne cache pas une vraie question');
+});
+
+test('vie privée, comment vas-tu, phrases sans rapport', () => {
+  for (const [q, l] of [['tu me connais ?', 'fr'], ['do you know who I am?', 'en'], ['انت تعرفني', 'ar']]) {
+    const r = IA.repondre(q, l);
+    assert.strictEqual(r.id, 'vie_privee', q);
+    assert.match(r.texte, /identité|who you are|هويتك/);
+    assert.match(r.source, /RGPD/, 'vie_privee donne la source de la fiche k07');
+    assert.deepStrictEqual(IA.passages(q, r), [], 'jamais envoyée à Ollama');
+  }
+  assert.strictEqual(IA.repondre('tu me connais ?', 'fr').texte, "Je ne connais pas votre identité et je n'enregistre rien. Tout reste sur votre appareil.");
+  for (const [q, l] of [['ça va ?', 'fr'], ['how are you', 'en'], ['كيف حالك', 'ar'], ['اشحالك', 'ar']]) {
+    assert.strictEqual(IA.repondre(q, l).id, 'comment_vas_tu', q);
+  }
+  for (const [q, l] of [['le lait est blanc', 'fr'], ['my shoes are wet', 'en'], ['حذائي مبلل', 'ar'], ['hihihi', 'fr']]) {
+    const r = IA.repondre(q, l);
+    assert.strictEqual(r.mode, 'incertain', `« ${q} » → ${r.id}`);
+    assert.strictEqual(r.suggestions.length, 3);
+  }
+});
+
+test('mémoire courte : « oui » / « non » après une question de l’assistant', () => {
+  const merci = IA.repondre('شكرا', 'ar');
+  assert.match(merci.texte, /هل لديك سؤال آخر؟$/);
+  const oui = IA.repondre('oui', 'ar', merci);
+  assert.strictEqual(oui.texte, 'Je vous écoute. Posez votre question.');
+  assert.strictEqual(oui.suggestions.length, 3);
+  assert.ok(oui.exemples);
+  assert.strictEqual(IA.repondre('yes', 'fr', merci).texte, "I'm listening. Ask your question.");
+  assert.strictEqual(IA.repondre('ايه', 'fr', merci).langue, 'ar');
+  assert.strictEqual(IA.repondre('ok', 'fr', merci).langue, 'ar', '« ok » : langue de la réponse précédente');
+  for (const non of ['non', 'no', 'لا', 'non merci', 'no thanks']) assert.strictEqual(IA.repondre(non, 'fr', merci).id, 'au_revoir', non);
+  // Sans question juste avant, « oui » n'est pas traité comme une réponse.
+  assert.notStrictEqual(IA.repondre('oui', 'fr', IA.repondre('bonjour', 'fr')).id, 'oui');
+  assert.notStrictEqual(IA.repondre('oui', 'fr').id, 'oui');
+  // « comment vas-tu » finit aussi par une question.
+  assert.strictEqual(IA.repondre('oui', 'fr', IA.repondre('ça va ?', 'fr')).id, 'oui');
+});
