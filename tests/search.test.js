@@ -82,6 +82,26 @@ test('arabe : diacritiques retirés, آ إ أ ramenés à ا', () => {
   assert.strictEqual(IA.normaliser('مدرسة'), 'مدرسه');
 });
 
+test('racines FR/EN : suffixes courants', () => {
+  const r = IA.racine;
+  assert.strictEqual(r('installer'), r('installation'));
+  assert.strictEqual(r('fonctionne'), r('fonctionnement'));
+  assert.strictEqual(r('working'), r('works'));
+  assert.strictEqual(r('languages'), r('language'));
+  assert.strictEqual(r('copies'), 'copy');
+  assert.strictEqual(r('wifi'), 'wifi');                      // mot court : intact
+});
+
+test('racines arabes : tatweel, ال et préfixes, suffixes', () => {
+  const r = w => IA.racine(IA.normaliser(w));
+  assert.strictEqual(IA.normaliser('الـــلغة'), 'اللغه');      // tatweel retiré
+  assert.strictEqual(r('بالفرنسية'), r('الفرنسية'));
+  assert.strictEqual(r('والتطبيق'), r('التطبيق'));
+  assert.strictEqual(r('بيانات'), 'بيان');                     // le ب initial reste (pas un préfixe ici)
+  // Préfixe d'une lettre retiré seulement si le mot raccourci est connu : « بلغة » → « لغة »
+  assert.strictEqual(IA.repondre('بلغة', 'ar').id, 'k04');
+});
+
 test('découpage FR/EN : accents, apostrophes, mots vides', () => {
   assert.deepStrictEqual(IA.mots("L'école est fermée"), ['ecole', 'fermee']);
   assert.deepStrictEqual(IA.mots('What is the price?'), ['price']);
