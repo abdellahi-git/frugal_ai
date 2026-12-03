@@ -1,0 +1,5 @@
+#!/bin/sh
+# Avant chaque commit : recalcule VERSION dans sw.js et l'ajoute au commit si elle a changé.
+# Activé une fois pour toutes avec : git config core.hooksPath .githooks
+node scripts/version.js || exit 1
+git add sw.js

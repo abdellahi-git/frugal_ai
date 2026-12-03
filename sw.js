@@ -1,6 +1,6 @@
 /* sw.js — Toute l'application en cache au premier chargement, puis plus aucun appel réseau.
-   Changer VERSION à chaque modification d'un fichier pour que les appareils reçoivent la mise à jour. */
-var VERSION = 'frugal-ai-v1';
+   VERSION est calculée par scripts/version.js (avant chaque commit et à chaque déploiement) : ne pas l'écrire à la main. */
+var VERSION = 'frugal-ai-590f7d1ff8';
 var FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'search.js', 'knowledge.json', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', function (e) {
