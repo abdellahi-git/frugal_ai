@@ -77,11 +77,12 @@
     return avant[b.length];
   }
 
-  // Index BM25 d'une langue : chaque fiche = son texte dans la langue + ses mots-clés.
+  // Index BM25 d'une langue : chaque fiche = son texte + ses questions variantes dans la langue + ses mots-clés.
   function creerIndex(fiches, langue) {
     var df = new Map(), surfaces = new Map(), total = 0;
     var docs = fiches.map(function (f) {
-      var tf = new Map(), liste = mots((f[langue] || f.fr) + ' ' + (f.mots || []).join(' '));
+      var variantes = (f.questions && f.questions[langue]) || [];
+      var tf = new Map(), liste = mots([f[langue] || f.fr].concat(variantes, f.mots || []).join(' '));
       liste.forEach(function (m) {
         var r = racine(m);
         surfaces.set(m, r);

@@ -5,6 +5,11 @@
     "fr": "Cet assistant répond à vos questions directement sur votre téléphone ou votre ordinateur. Il cherche la réponse dans une petite base de fiches vérifiées et affiche toujours la source. Il n'utilise pas de gros modèle d'IA : il reste rapide même sur un appareil ancien.",
     "en": "This assistant answers your questions directly on your phone or computer. It looks for the answer in a small set of verified cards and always shows the source. It does not use a large AI model, so it stays fast even on an old device.",
     "ar": "يجيب هذا المساعد عن أسئلتك مباشرة على هاتفك أو حاسوبك. يبحث عن الإجابة في مجموعة صغيرة من البطاقات الموثوقة ويعرض المصدر دائما. لا يستخدم نموذج ذكاء اصطناعي كبيرا، لذلك يبقى سريعا حتى على جهاز قديم.",
+    "questions": {
+      "fr": ["Qui es-tu ?", "Que peux-tu faire pour moi ?", "Présente-toi", "C'est quoi cette application ?"],
+      "en": ["Who are you?", "What can you do?", "Introduce yourself", "What is this app?"],
+      "ar": ["من أنت؟", "ماذا يمكنك أن تفعل؟", "عرّف بنفسك", "ما هذا التطبيق؟"]
+    },
     "mots": ["assistant", "présentation", "qui es-tu", "c'est quoi", "à quoi sert", "about", "who are you", "مساعد", "من أنت", "تعريف"]
   },
   {
@@ -13,6 +18,11 @@
     "fr": "Oui, l'assistant fonctionne sans Internet. Au premier chargement, l'application et toutes les fiches sont enregistrées sur votre appareil. Ensuite, vous pouvez poser vos questions même en mode avion ou sans réseau.",
     "en": "Yes, the assistant works without Internet. On first load, the app and all the cards are saved on your device. After that, you can ask your questions even in airplane mode or with no network.",
     "ar": "نعم، يعمل المساعد بدون إنترنت. عند التحميل الأول يُحفظ التطبيق وجميع البطاقات على جهازك. بعد ذلك يمكنك طرح أسئلتك حتى في وضع الطيران أو بدون شبكة.",
+    "questions": {
+      "fr": ["Est-ce que ça marche sans connexion ?", "Je n'ai pas Internet, je peux l'utiliser ?", "Ça fonctionne en mode avion ?", "Faut-il être connecté ?", "Et si le réseau coupe ?"],
+      "en": ["Does it work offline?", "Do I need an Internet connection?", "Can I use it in airplane mode?", "What if the network is down?"],
+      "ar": ["هل يعمل بدون اتصال؟", "هل أحتاج إلى الإنترنت؟", "هل يعمل في وضع الطيران؟", "ماذا لو انقطعت الشبكة؟"]
+    },
     "mots": ["hors ligne", "sans internet", "mode avion", "réseau", "connexion", "marche", "fonctionne", "offline", "airplane", "network", "works", "بدون إنترنت", "وضع الطيران", "شبكة", "اتصال", "يعمل"]
   },
   {
@@ -21,6 +31,11 @@
     "fr": "Écrivez votre question dans le champ en bas du panneau, puis appuyez sur Entrée ou sur le bouton Envoyer. Utilisez des mots simples et précis. Vous pouvez aussi choisir une des questions proposées.",
     "en": "Type your question in the field at the bottom of the panel, then press Enter or the Send button. Use simple, precise words. You can also pick one of the suggested questions.",
     "ar": "اكتب سؤالك في الخانة أسفل اللوحة، ثم اضغط على زر الإدخال أو على زر إرسال. استخدم كلمات بسيطة ودقيقة. يمكنك أيضا اختيار أحد الأسئلة المقترحة.",
+    "questions": {
+      "fr": ["Comment poser une question ?", "Comment ça marche ?", "Où est-ce que j'écris ?", "Comment utiliser l'assistant ?"],
+      "en": ["How do I ask a question?", "How does it work?", "Where do I type?", "How do I use the assistant?"],
+      "ar": ["كيف أطرح سؤالا؟", "كيف يعمل؟", "أين أكتب سؤالي؟", "كيف أستخدم المساعد؟"]
+    },
     "mots": ["poser", "question", "écrire", "envoyer", "utiliser", "mode d'emploi", "aide", "how to use", "ask", "type", "send", "help", "اطرح", "سؤال", "اكتب", "إرسال", "استخدام", "مساعدة"]
   },
   {
@@ -29,6 +44,11 @@
     "fr": "L'assistant parle français, anglais et arabe. Choisissez la langue avec les boutons FR, EN et AR en haut de l'écran. En arabe, la page s'affiche de droite à gauche.",
     "en": "The assistant speaks French, English and Arabic. Choose the language with the FR, EN and AR buttons at the top of the screen. In Arabic, the page is shown from right to left.",
     "ar": "يتحدث المساعد الفرنسية والإنجليزية والعربية. اختر اللغة بالأزرار FR وEN وAR في أعلى الشاشة. بالعربية، تُعرض الصفحة من اليمين إلى اليسار.",
+    "questions": {
+      "fr": ["Comment changer de langue ?", "Tu parles arabe ?", "Mettre l'interface en anglais", "Quelles langues parles-tu ?"],
+      "en": ["How do I change the language?", "Do you speak French?", "Can I use it in Arabic?", "Which languages do you speak?"],
+      "ar": ["كيف أغير اللغة؟", "هل تتكلم الفرنسية؟", "أريد التطبيق بالإنجليزية", "ما اللغات التي تتكلمها؟"]
+    },
     "mots": ["langue", "choisir la langue", "langue de l interface", "changer", "arabe", "anglais", "français", "traduire", "language", "choose language", "app language", "change", "arabic", "english", "french", "translate", "لغة", "تغيير", "أغير", "أبدل", "اختيار اللغة", "لغة التطبيق", "العربية", "الفرنسية", "الإنجليزية", "ترجمة"]
   },
   {
@@ -37,6 +57,11 @@
     "fr": "Appuyez sur le bouton « Écouter » sous une réponse pour l'entendre à voix haute. La voix est produite par votre appareil, sans Internet quand une voix locale est installée. Appuyez à nouveau pour arrêter.",
     "en": "Press the “Listen” button under an answer to hear it read aloud. The voice is produced by your device, without Internet when a local voice is installed. Press again to stop.",
     "ar": "اضغط على زر «استمع» تحت الإجابة لسماعها بصوت عال. يُنتج الصوت جهازك، بدون إنترنت عندما يكون صوت محلي مثبتا. اضغط مرة أخرى للإيقاف.",
+    "questions": {
+      "fr": ["Peux-tu lire la réponse à voix haute ?", "Je n'arrive pas à lire, tu peux parler ?", "Comment écouter une réponse ?", "Il y a une lecture audio ?"],
+      "en": ["Can you read the answer aloud?", "I can't read well, can you speak?", "How do I listen to an answer?", "Is there audio?"],
+      "ar": ["هل يمكنك قراءة الإجابة بصوت عال؟", "لا أستطيع القراءة جيدا، هل تتكلم؟", "كيف أستمع إلى الإجابة؟", "هل توجد قراءة صوتية؟"]
+    },
     "mots": ["écouter", "voix", "lire", "lecture", "audio", "haute voix", "malvoyant", "listen", "voice", "read aloud", "speak", "استمع", "صوت", "قراءة", "اسمع"]
   },
   {
@@ -45,6 +70,11 @@
     "fr": "Quand l'assistant ne trouve pas de fiche assez proche de votre question, il répond « Je ne suis pas sûr » au lieu d'inventer une réponse. Reformulez avec d'autres mots, ou posez une question plus courte.",
     "en": "When the assistant finds no card close enough to your question, it answers “I'm not sure” instead of making up an answer. Rephrase with other words, or ask a shorter question.",
     "ar": "عندما لا يجد المساعد بطاقة قريبة بما يكفي من سؤالك، يجيب «لست متأكدا» بدلا من اختلاق إجابة. أعد الصياغة بكلمات أخرى، أو اطرح سؤالا أقصر.",
+    "questions": {
+      "fr": ["Pourquoi tu réponds « je ne suis pas sûr » ?", "Tu ne comprends pas ma question", "Ta réponse est fausse", "Tu ne connais pas la réponse ?"],
+      "en": ["Why do you say you're not sure?", "You didn't understand my question", "Your answer is wrong", "Don't you know the answer?"],
+      "ar": ["لماذا تقول إنك غير متأكد؟", "لم تفهم سؤالي", "إجابتك خاطئة", "ألا تعرف الإجابة؟"]
+    },
     "mots": ["pas sûr", "incertain", "comprend pas", "mauvaise réponse", "erreur", "invente", "not sure", "wrong answer", "understand", "mistake", "متأكد", "لا يفهم", "خطأ", "إجابة خاطئة"]
   },
   {
@@ -53,6 +83,11 @@
     "fr": "Vos questions ne sont ni enregistrées ni envoyées : la recherche se fait entièrement sur votre appareil. Seul votre choix de langue est gardé dans le navigateur. Ne tapez jamais de mot de passe ou de numéro de carte dans un assistant.",
     "en": "Your questions are neither stored nor sent: the search happens entirely on your device. Only your language choice is kept in the browser. Never type a password or a card number into an assistant.",
     "ar": "لا تُحفظ أسئلتك ولا تُرسل: يتم البحث بالكامل على جهازك. يُحفظ اختيارك للغة فقط في المتصفح. لا تكتب أبدا كلمة سر أو رقم بطاقة في أي مساعد.",
+    "questions": {
+      "fr": ["Mes données sont-elles protégées ?", "Vous enregistrez mes questions ?", "Qui peut lire ce que j'écris ?", "Mes conversations sont-elles envoyées quelque part ?"],
+      "en": ["Is my data safe?", "Do you save my questions?", "Who can see what I type?", "Are my conversations sent anywhere?"],
+      "ar": ["هل بياناتي محمية؟", "هل تحفظون أسئلتي؟", "من يستطيع رؤية ما أكتب؟", "هل ترسل محادثاتي إلى مكان ما؟"]
+    },
     "mots": ["vie privée", "données", "enregistrées", "confidentialité", "personnelles", "espionne", "privacy", "data", "stored", "saved", "personal", "خصوصية", "بيانات", "تحفظ", "شخصية", "سرية"]
   },
   {
@@ -61,6 +96,11 @@
     "fr": "Vous pouvez installer l'assistant comme une application. Sur Android avec Chrome, ouvrez le menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone avec Safari, touchez Partager puis « Sur l'écran d'accueil ».",
     "en": "You can install the assistant like an app. On Android with Chrome, open the ⋮ menu then “Install app” or “Add to Home screen”. On iPhone with Safari, tap Share then “Add to Home Screen”.",
     "ar": "يمكنك تثبيت المساعد مثل تطبيق. على أندرويد مع كروم، افتح القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على آيفون مع سفاري، اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",
+    "questions": {
+      "fr": ["Comment installer l'application ?", "Ajouter l'assistant à l'écran d'accueil", "Peut-on le télécharger sur Android ?", "Ça s'installe sur iPhone ?"],
+      "en": ["How do I install the app?", "Add the assistant to the home screen", "Can I download it on my phone?", "Does it install on iPhone?"],
+      "ar": ["كيف أثبت التطبيق؟", "إضافته إلى الشاشة الرئيسية", "هل يمكن تحميله على أندرويد؟", "هل يعمل على آيفون؟"]
+    },
     "mots": ["installer", "installation", "écran d'accueil", "télécharger", "application", "téléphone", "install", "home screen", "download", "app", "phone", "تثبيت", "تطبيق", "تحميل", "الشاشة الرئيسية", "هاتف"]
   },
   {
@@ -69,6 +109,11 @@
     "fr": "Tout se fait au clavier : Tab pour passer d'un élément à l'autre, Maj+Tab pour revenir, Entrée pour envoyer ou activer un bouton. L'élément actif est entouré d'un cadre bien visible.",
     "en": "Everything works with the keyboard: Tab to move to the next element, Shift+Tab to go back, Enter to send or press a button. The active element has a clearly visible outline.",
     "ar": "يمكن استخدام كل شيء بلوحة المفاتيح: زر Tab للانتقال إلى العنصر التالي، وShift+Tab للرجوع، وزر الإدخال للإرسال أو تفعيل زر. العنصر النشط محاط بإطار واضح.",
+    "questions": {
+      "fr": ["Peut-on tout faire au clavier ?", "Je ne peux pas utiliser la souris", "Quels sont les raccourcis clavier ?", "Comment naviguer avec la touche Tab ?"],
+      "en": ["Can I do everything with the keyboard?", "Navigation for people who can't use a mouse", "What are the keyboard shortcuts?", "How do I move around with Tab?"],
+      "ar": ["هل يمكن استخدام كل شيء بلوحة المفاتيح؟", "لا أستطيع استخدام الفأرة", "ما هي اختصارات لوحة المفاتيح؟", "كيف أنتقل بين الأزرار؟"]
+    },
     "mots": ["clavier", "souris", "tab", "touche", "raccourci", "naviguer", "keyboard", "mouse", "shortcut", "key", "navigate", "لوحة المفاتيح", "فأرة", "اختصار", "مفتاح"]
   },
   {
@@ -77,6 +122,11 @@
     "fr": "Pour agrandir le texte, utilisez le zoom du navigateur : Ctrl et + sur ordinateur, ou écartez deux doigts sur téléphone. Les couleurs de l'assistant respectent un contraste d'au moins 4,5 pour 1, recommandé pour les personnes malvoyantes.",
     "en": "To make the text bigger, use the browser zoom: Ctrl and + on a computer, or spread two fingers on a phone. The assistant's colours have a contrast of at least 4.5 to 1, as recommended for people with low vision.",
     "ar": "لتكبير النص، استخدم تكبير المتصفح: Ctrl و+ على الحاسوب، أو باعد بين إصبعين على الهاتف. تحترم ألوان المساعد تباينا لا يقل عن 4.5 إلى 1، وهو الموصى به لضعاف البصر.",
+    "questions": {
+      "fr": ["Comment agrandir le texte ?", "Je vois mal, que faire ?", "Augmenter la taille des caractères", "Les couleurs sont-elles lisibles ?"],
+      "en": ["How do I make the text bigger?", "I can't see well", "Increase the text size", "Is the contrast good enough?"],
+      "ar": ["كيف أكبر النص؟", "لا أرى جيدا، ماذا أفعل؟", "زيادة حجم الحروف", "هل الألوان واضحة؟"]
+    },
     "mots": ["agrandir", "texte", "taille", "zoom", "petit", "contraste", "malvoyant", "couleurs", "bigger", "text size", "small", "contrast", "low vision", "تكبير", "النص", "حجم الخط", "تباين", "ضعاف البصر"]
   },
   {
@@ -85,6 +135,11 @@
     "fr": "L'inclusion numérique, c'est permettre à chacun d'utiliser les outils numériques, quels que soient sa connexion, son équipement, sa langue ou son handicap. Selon l'UIT, 2,6 milliards de personnes, un tiers de la population mondiale, étaient encore hors ligne en 2024.",
     "en": "Digital inclusion means letting everyone use digital tools, whatever their connection, device, language or disability. According to the ITU, 2.6 billion people, one third of the world's population, were still offline in 2024.",
     "ar": "الإدماج الرقمي هو تمكين الجميع من استخدام الأدوات الرقمية مهما كان اتصالهم أو جهازهم أو لغتهم أو إعاقتهم. حسب الاتحاد الدولي للاتصالات، كان 2.6 مليار شخص، أي ثلث سكان العالم، لا يزالون غير متصلين بالإنترنت في عام 2024.",
+    "questions": {
+      "fr": ["Qu'est-ce que l'inclusion numérique ?", "Combien de personnes n'ont pas Internet ?", "Pourquoi l'accès au numérique est important ?", "Que veut dire exclusion numérique ?"],
+      "en": ["What is digital inclusion?", "How many people are not online?", "Why does digital access matter?", "What does digital exclusion mean?"],
+      "ar": ["ما هو الإدماج الرقمي؟", "كم عدد الأشخاص بدون إنترنت؟", "لماذا الوصول إلى الرقمي مهم؟", "ماذا يعني الإقصاء الرقمي؟"]
+    },
     "mots": ["inclusion numérique", "fracture numérique", "accès", "exclusion", "handicap", "digital inclusion", "digital divide", "access", "disability", "الإدماج الرقمي", "الفجوة الرقمية", "إعاقة", "ولوج"]
   },
   {
@@ -93,6 +148,11 @@
     "fr": "L'AFNOR a publié en juin 2024 un référentiel pour mesurer et réduire l'impact environnemental de l'IA (AFNOR SPEC 2314). Selon lui, la frugalité passe d'abord par la redéfinition des besoins. Ici, pas de gros modèle : une recherche par mots-clés (BM25) dans quelques fiches, qui tient en moins de 100 Ko.",
     "en": "In June 2024, AFNOR published a framework to measure and reduce the environmental impact of AI (AFNOR SPEC 2314). According to it, frugality starts by redefining the needs. Here there is no large model: a keyword search (BM25) over a few cards, which fits in less than 100 KB.",
     "ar": "نشرت الهيئة الفرنسية للتقييس (AFNOR) في يونيو 2024 مرجعا لقياس الأثر البيئي للذكاء الاصطناعي والحد منه (AFNOR SPEC 2314). حسب هذا المرجع، يبدأ الاقتصاد بإعادة تحديد الحاجات. هنا لا يوجد نموذج كبير: بحث بالكلمات المفتاحية (BM25) في بطاقات قليلة، حجمه أقل من 100 كيلوبايت.",
+    "questions": {
+      "fr": ["Qu'est-ce qu'une IA frugale ?", "Pourquoi ne pas utiliser un gros modèle comme ChatGPT ?", "Quel est l'impact environnemental de l'IA ?", "Comment fonctionne la recherche ?"],
+      "en": ["What is frugal AI?", "Why not use a big model like ChatGPT?", "What is the environmental impact of AI?", "How does the search work?"],
+      "ar": ["ما هو الذكاء الاصطناعي المقتصد؟", "لماذا لا تستخدم نموذجا كبيرا مثل ChatGPT؟", "ما الأثر البيئي للذكاء الاصطناعي؟", "كيف يعمل البحث؟"]
+    },
     "mots": ["ia frugale", "frugal", "frugalité", "énergie", "sobriété", "environnement", "écologie", "bm25", "comment ça marche", "frugal ai", "energy", "environment", "مقتصد", "طاقة", "بيئة", "الذكاء الاصطناعي"]
   },
   {
@@ -101,6 +161,11 @@
     "fr": "En Mauritanie, l'arabe est la langue officielle ; l'arabe, le poular, le soninké et le wolof sont les langues nationales. Le hassaniya, l'arabe parlé au quotidien, n'est pas encore pris en charge : c'est une amélioration prévue.",
     "en": "In Mauritania, Arabic is the official language; Arabic, Pulaar, Soninke and Wolof are the national languages. Hassaniya, the Arabic spoken every day, is not supported yet: it is a planned improvement.",
     "ar": "في موريتانيا، العربية هي اللغة الرسمية، والعربية والبولارية والسوننكية والولفية هي اللغات الوطنية. الحسانية، وهي العربية المتداولة يوميا، غير مدعومة بعد: إنها تحسين مخطط له.",
+    "questions": {
+      "fr": ["Tu comprends le hassaniya ?", "Quelles sont les langues nationales de la Mauritanie ?", "Quelle est la langue officielle en Mauritanie ?", "Tu parles pulaar ou wolof ?"],
+      "en": ["Do you understand Hassaniya?", "What are the national languages of Mauritania?", "What is the official language of Mauritania?", "Do you speak Pulaar or Wolof?"],
+      "ar": ["هل تفهم الحسانية؟", "ما هي اللغات الوطنية في موريتانيا؟", "ما هي اللغة الرسمية في موريتانيا؟", "هل تتكلم البولارية أو الولفية؟"]
+    },
     "mots": ["hassaniya", "mauritanie", "langues nationales", "poular", "pulaar", "soninké", "wolof", "dialecte", "mauritania", "national languages", "الحسانية", "موريتانيا", "اللغات الوطنية", "لهجة"]
   },
   {
@@ -109,6 +174,11 @@
     "fr": "L'assistant économise vos données mobiles : toute l'application pèse moins de 100 Ko et n'est téléchargée qu'une seule fois. Ensuite, poser une question ne consomme aucune donnée, car la réponse est calculée sur votre appareil.",
     "en": "The assistant saves your mobile data: the whole app weighs less than 100 KB and is downloaded only once. After that, asking a question uses no data, because the answer is computed on your device.",
     "ar": "يوفر المساعد بيانات هاتفك: حجم التطبيق كله أقل من 100 كيلوبايت ويُحمَّل مرة واحدة فقط. بعد ذلك لا يستهلك طرح سؤال أي بيانات، لأن الإجابة تُحسب على جهازك.",
+    "questions": {
+      "fr": ["Est-ce que ça consomme beaucoup de données ?", "Combien pèse l'application ?", "Est-ce que c'est gratuit ?", "Ça coûte du crédit ?"],
+      "en": ["Does it use a lot of mobile data?", "How big is the app?", "Is it free?", "Does it cost credit?"],
+      "ar": ["هل يستهلك الكثير من البيانات؟", "ما حجم التطبيق؟", "هل هو مجاني؟", "هل ينقص من رصيدي؟"]
+    },
     "mots": ["données mobiles", "forfait", "consommation", "mégaoctets", "crédit", "coût", "gratuit", "poids", "mobile data", "cost", "free", "size", "بيانات الهاتف", "رصيد", "استهلاك", "مجاني", "حجم"]
   },
   {
@@ -117,6 +187,11 @@
     "fr": "Ne communiquez jamais d'informations sensibles, comme un mot de passe ou des données bancaires, par message ou par téléphone : aucune administration ni entreprise sérieuse ne vous les demandera. En cas de doute, contactez directement l'organisme concerné, en allant vous-même sur son site officiel.",
     "en": "Never share sensitive information, such as a password or bank details, by message or by phone: no serious administration or company will ask you for it. If in doubt, contact the organisation directly, by going to its official website yourself.",
     "ar": "لا تشارك أبدا معلومات حساسة، مثل كلمة السر أو البيانات البنكية، عبر الرسائل أو الهاتف: لن تطلبها منك أي إدارة أو شركة جادة. عند الشك، اتصل مباشرة بالجهة المعنية بالدخول بنفسك إلى موقعها الرسمي.",
+    "questions": {
+      "fr": ["On me demande mon mot de passe, que faire ?", "J'ai reçu un message suspect de ma banque", "Comment reconnaître une arnaque ?", "Est-ce que je peux donner mon code ?"],
+      "en": ["Someone asks for my password, what should I do?", "I got a suspicious message from my bank", "How do I spot a scam?", "Can I give my code to someone?"],
+      "ar": ["شخص يريد كلمة السر الخاصة بي", "وصلتني رسالة مشبوهة من البنك", "كيف أعرف الاحتيال؟", "هل يمكنني إعطاء رمزي لشخص؟"]
+    },
     "mots": ["mot de passe", "code", "sms", "arnaque", "phishing", "hameçonnage", "sécurité", "banque", "password", "pin", "scam", "security", "bank", "كلمة السر", "احتيال", "رمز", "أمان", "بنك"]
   }
 ]
