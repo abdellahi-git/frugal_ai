@@ -161,7 +161,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 ## Bugs et limites connus
 
-- **Fichiers au-dessus des cibles de PLAN.md (section 3)** : app.js fait 12,6 Ko (cible 10 Ko) et search.js 7,8 Ko (cible 5 Ko). Le total reste sous la limite.
+- **Fichiers au-dessus des cibles de PLAN.md (section 3)** : app.js fait 12,2 Ko (cible 10 Ko) et search.js 7,8 Ko (cible 5 Ko). Le total reste sous la limite.
 - **Pas encore vérifié sur un vrai téléphone** : le mode avion et l'installation sur Android (vérifiés seulement dans Edge sur PC).
 - **Icône iOS** : `apple-touch-icon` a des coins transparents ; iOS peut les remplir en noir. C'est mineur.
 - **Vérification du service worker** : en ligne, le navigateur revérifie sw.js (1,4 Ko) à chaque ouverture. C'est le comportement normal. Hors ligne : 0 requête.
