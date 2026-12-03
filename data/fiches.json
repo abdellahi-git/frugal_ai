@@ -1,0 +1,3466 @@
+{
+ "_note": "Fiches de connaissances : données d'entraînement (10 formulations par langue). Non servi : training/entrainer.py en tire knowledge.json et model.json.",
+ "fiches": [
+  {
+   "id": "k01",
+   "source": "Frugal AI Challenge 2026 — FST, Université de Nouakchott (Nuit de l'Info 2026)",
+   "fr": "Cet assistant répond à vos questions directement sur votre téléphone ou votre ordinateur. Il cherche la réponse dans une petite base de fiches vérifiées et affiche toujours la source. Il n'utilise pas de gros modèle d'IA : il reste rapide même sur un appareil ancien.",
+   "en": "This assistant answers your questions directly on your phone or computer. It looks for the answer in a small set of verified cards and always shows the source. It does not use a large AI model, so it stays fast even on an old device.",
+   "ar": "يجيب هذا المساعد عن أسئلتك مباشرة على هاتفك أو حاسوبك. يبحث عن الإجابة في مجموعة صغيرة من البطاقات الموثوقة ويعرض المصدر دائما. لا يستخدم نموذج ذكاء اصطناعي كبيرا، لذلك يبقى سريعا حتى على جهاز قديم.",
+   "questions": {
+    "fr": [
+     "Qui es-tu ?",
+     "Présente-toi",
+     "C'est quoi cette application ?",
+     "C'est quoi cette appli ?",
+     "Tu sers à quoi exactement ?",
+     "C'est quoi le but de cet assistant ?",
+     "Explique-moi ce qu'est cette application",
+     "expliue-moi ce qu'est cette application",
+     "cette appli",
+     "c'est quoi cette appliction ?"
+    ],
+    "en": [
+     "Who are you?",
+     "Introduce yourself",
+     "What is this app?",
+     "What is this app for?",
+     "What's the point of this assistant?",
+     "Explain what this application is",
+     "What is this tool?",
+     "waht is this app for?",
+     "app for",
+     "wat is this app for?"
+    ],
+    "ar": [
+     "من أنت؟",
+     "عرّف بنفسك",
+     "ما هذا التطبيق؟",
+     "ما الهدف من هذا المساعد؟",
+     "اشرح لي ما هذا التطبيق",
+     "لأي شيء يصلح هذا التطبيق؟",
+     "ما هذه الأداة؟",
+     "ما هذه الدااه؟",
+     "الهدف هذا المساعد؟",
+     "لاي شيء يصلح هذا التبيق؟"
+    ]
+   },
+   "mots": [
+    "assistant",
+    "présentation",
+    "qui es-tu",
+    "c'est quoi",
+    "à quoi sert",
+    "about",
+    "who are you",
+    "مساعد",
+    "من أنت",
+    "تعريف"
+   ]
+  },
+  {
+   "id": "k02",
+   "source": "MDN — API Service Worker, https://developer.mozilla.org/fr/docs/Web/API/Service_Worker_API",
+   "fr": "Oui, l'assistant fonctionne sans Internet. Au premier chargement, l'application et toutes les fiches sont enregistrées sur votre appareil. Ensuite, vous pouvez poser vos questions même en mode avion ou sans réseau.",
+   "en": "Yes, the assistant works without Internet. On first load, the app and all the cards are saved on your device. After that, you can ask your questions even in airplane mode or with no network.",
+   "ar": "نعم، يعمل المساعد بدون إنترنت. عند التحميل الأول يُحفظ التطبيق وجميع البطاقات على جهازك. بعد ذلك يمكنك طرح أسئلتك حتى في وضع الطيران أو بدون شبكة.",
+   "questions": {
+    "fr": [
+     "Est-ce que ça marche sans connexion ?",
+     "Je n'ai pas Internet, je peux l'utiliser ?",
+     "Ça fonctionne en mode avion ?",
+     "Faut-il être connecté ?",
+     "Et si le réseau coupe ?",
+     "pas de réseau, ça marche ?",
+     "Ça marche hors ligne ?",
+     "utiliser sans connexion internet",
+     "je n'ai pas internet, je peux l'utliiser ?",
+     "utiliser sans connexion"
+    ],
+    "en": [
+     "Does it work offline?",
+     "Do I need an Internet connection?",
+     "Can I use it in airplane mode?",
+     "What if the network is down?",
+     "no internet, does it still work?",
+     "Can I use it without a connection?",
+     "offline mode",
+     "offilne mode",
+     "use without connection",
+     "what if the ntwork is down?"
+    ],
+    "ar": [
+     "هل يعمل بدون اتصال؟",
+     "هل أحتاج إلى الإنترنت؟",
+     "هل يعمل في وضع الطيران؟",
+     "ماذا لو انقطعت الشبكة؟",
+     "هل يشتغل بلا إنترنت؟",
+     "ليس عندي شبكة، هل يعمل؟",
+     "العمل بدون اتصال",
+     "هل احتاج الي الانرنت؟",
+     "يشتغل بلا انترنت؟",
+     "هل احتاج الي الانتنرت؟"
+    ]
+   },
+   "mots": [
+    "hors ligne",
+    "sans internet",
+    "mode avion",
+    "réseau",
+    "connexion",
+    "marche",
+    "fonctionne",
+    "offline",
+    "airplane",
+    "network",
+    "works",
+    "بدون إنترنت",
+    "وضع الطيران",
+    "شبكة",
+    "اتصال",
+    "يعمل"
+   ]
+  },
+  {
+   "id": "k03",
+   "source": "Guide d'utilisation de l'assistant — README de ce projet",
+   "fr": "Écrivez votre question dans le champ en bas du panneau, puis appuyez sur Entrée ou sur le bouton Envoyer. Utilisez des mots simples et précis. Vous pouvez aussi choisir une des questions proposées.",
+   "en": "Type your question in the field at the bottom of the panel, then press Enter or the Send button. Use simple, precise words. You can also pick one of the suggested questions.",
+   "ar": "اكتب سؤالك في الخانة أسفل اللوحة، ثم اضغط على زر الإدخال أو على زر إرسال. استخدم كلمات بسيطة ودقيقة. يمكنك أيضا اختيار أحد الأسئلة المقترحة.",
+   "questions": {
+    "fr": [
+     "Comment poser une question ?",
+     "Comment ça marche ?",
+     "Où est-ce que j'écris ?",
+     "Comment utiliser l'assistant ?",
+     "Où je tape ma question ?",
+     "Comment je te parle ?",
+     "mode d'emploi de l'assistant",
+     "Comment envoyer ma question ?",
+     "mode d'emploi de l'assitant",
+     "envoyer question"
+    ],
+    "en": [
+     "How do I ask a question?",
+     "How does it work?",
+     "Where do I type?",
+     "How do I use the assistant?",
+     "Where do I write my question?",
+     "How do I send my question?",
+     "user guide",
+     "How do I chat with you?",
+     "user giude",
+     "ask question"
+    ],
+    "ar": [
+     "كيف أطرح سؤالا؟",
+     "كيف يعمل؟",
+     "أين أكتب سؤالي؟",
+     "كيف أستخدم المساعد؟",
+     "أين أكتب؟",
+     "كيف أرسل سؤالي؟",
+     "طريقة الاستعمال",
+     "كيف أتكلم معك؟",
+     "اين اكتب سولاي؟",
+     "اتكلم معك؟"
+    ]
+   },
+   "mots": [
+    "poser",
+    "question",
+    "écrire",
+    "envoyer",
+    "utiliser",
+    "mode d'emploi",
+    "how to use",
+    "ask",
+    "type",
+    "send",
+    "اطرح",
+    "سؤال",
+    "اكتب",
+    "إرسال",
+    "استخدام"
+   ]
+  },
+  {
+   "id": "k04",
+   "source": "W3C — Structural markup and right-to-left text in HTML, https://www.w3.org/International/questions/qa-html-dir",
+   "fr": "L'assistant parle français, anglais et arabe. Choisissez la langue avec les boutons FR, EN et AR en haut de l'écran. En arabe, la page s'affiche de droite à gauche.",
+   "en": "The assistant speaks French, English and Arabic. Choose the language with the FR, EN and AR buttons at the top of the screen. In Arabic, the page is shown from right to left.",
+   "ar": "يتحدث المساعد الفرنسية والإنجليزية والعربية. اختر اللغة بالأزرار FR وEN وAR في أعلى الشاشة. بالعربية، تُعرض الصفحة من اليمين إلى اليسار.",
+   "questions": {
+    "fr": [
+     "Comment changer de langue ?",
+     "Tu parles arabe ?",
+     "Mettre l'interface en anglais",
+     "Quelles langues parles-tu ?",
+     "passer en arabe",
+     "changer la langue en français",
+     "l'appli est en quelle langue ?",
+     "mettre l'intrface en anglais",
+     "changer langue en",
+     "tu prles arabe ?"
+    ],
+    "en": [
+     "How do I change the language?",
+     "Do you speak French?",
+     "Can I use it in Arabic?",
+     "Which languages do you speak?",
+     "change to French",
+     "set the language to English",
+     "what languages are available?",
+     "cahnge to french",
+     "languages available",
+     "how do i change the lanugage?"
+    ],
+    "ar": [
+     "كيف أغير اللغة؟",
+     "هل تتكلم الفرنسية؟",
+     "أريد التطبيق بالإنجليزية",
+     "ما اللغات التي تتكلمها؟",
+     "تغيير اللغة إلى العربية",
+     "أريد الإنجليزية",
+     "ما اللغات المتاحة؟",
+     "ما اللغات التي تكلمها؟",
+     "اللغات المتاحه؟",
+     "اريد الانجلزييه"
+    ]
+   },
+   "mots": [
+    "langue",
+    "choisir la langue",
+    "langue de l interface",
+    "changer",
+    "arabe",
+    "anglais",
+    "français",
+    "traduire",
+    "language",
+    "choose language",
+    "app language",
+    "change",
+    "arabic",
+    "english",
+    "french",
+    "translate",
+    "لغة",
+    "تغيير",
+    "أغير",
+    "أبدل",
+    "اختيار اللغة",
+    "لغة التطبيق",
+    "العربية",
+    "الفرنسية",
+    "الإنجليزية",
+    "ترجمة"
+   ]
+  },
+  {
+   "id": "k05",
+   "source": "MDN — Web Speech API, https://developer.mozilla.org/fr/docs/Web/API/Web_Speech_API",
+   "fr": "Appuyez sur le bouton « Écouter » sous une réponse pour l'entendre à voix haute. La voix est produite par votre appareil, sans Internet quand une voix locale est installée. Appuyez à nouveau pour arrêter.",
+   "en": "Press the “Listen” button under an answer to hear it read aloud. The voice is produced by your device, without Internet when a local voice is installed. Press again to stop.",
+   "ar": "اضغط على زر «استمع» تحت الإجابة لسماعها بصوت عال. يُنتج الصوت جهازك، بدون إنترنت عندما يكون صوت محلي مثبتا. اضغط مرة أخرى للإيقاف.",
+   "questions": {
+    "fr": [
+     "Peux-tu lire la réponse à voix haute ?",
+     "Je n'arrive pas à lire, tu peux parler ?",
+     "Comment écouter une réponse ?",
+     "Il y a une lecture audio ?",
+     "lecture à voix haute",
+     "Tu peux parler ?",
+     "Je veux entendre la réponse",
+     "je veux entenrde la reponse",
+     "peux-tu lire reponse",
+     "lecure a voix haute"
+    ],
+    "en": [
+     "Can you read the answer aloud?",
+     "I can't read well, can you speak?",
+     "How do I listen to an answer?",
+     "Is there audio?",
+     "text to speech",
+     "Can you talk?",
+     "I want to hear the answer",
+     "is there adio?",
+     "want hear answer",
+     "can you read the asnwer aloud?"
+    ],
+    "ar": [
+     "هل يمكنك قراءة الإجابة بصوت عال؟",
+     "لا أستطيع القراءة جيدا، هل تتكلم؟",
+     "كيف أستمع إلى الإجابة؟",
+     "هل توجد قراءة صوتية؟",
+     "قراءة بصوت عال",
+     "هل يمكنك الكلام؟",
+     "أريد سماع الإجابة",
+     "قاءه بصوت عال",
+     "لا استطيع القراءه",
+     "هل يمكنك الكام؟"
+    ]
+   },
+   "mots": [
+    "écouter",
+    "voix",
+    "lire",
+    "lecture",
+    "audio",
+    "haute voix",
+    "malvoyant",
+    "listen",
+    "voice",
+    "read aloud",
+    "speak",
+    "استمع",
+    "صوت",
+    "قراءة",
+    "اسمع"
+   ]
+  },
+  {
+   "id": "k06",
+   "source": "Frugal AI Challenge 2026 — exigence « gestion responsable des réponses incertaines »",
+   "fr": "Quand l'assistant ne trouve pas de fiche assez proche de votre question, il répond « Je ne suis pas sûr » au lieu d'inventer une réponse. Reformulez avec d'autres mots, ou posez une question plus courte.",
+   "en": "When the assistant finds no card close enough to your question, it answers “I'm not sure” instead of making up an answer. Rephrase with other words, or ask a shorter question.",
+   "ar": "عندما لا يجد المساعد بطاقة قريبة بما يكفي من سؤالك، يجيب «لست متأكدا» بدلا من اختلاق إجابة. أعد الصياغة بكلمات أخرى، أو اطرح سؤالا أقصر.",
+   "questions": {
+    "fr": [
+     "Pourquoi tu réponds « je ne suis pas sûr » ?",
+     "Tu ne comprends pas ma question",
+     "Ta réponse est fausse",
+     "Tu ne connais pas la réponse ?",
+     "Tu ne sais pas répondre ?",
+     "Pourquoi tu n'es pas sûr ?",
+     "Tu t'es trompé",
+     "tu ne conais pas la reponse ?",
+     "ne comprends pas",
+     "poruquoi tu n'es pas sur ?"
+    ],
+    "en": [
+     "Why do you say you're not sure?",
+     "You didn't understand my question",
+     "Your answer is wrong",
+     "Don't you know the answer?",
+     "You don't know?",
+     "Why aren't you sure?",
+     "You got it wrong",
+     "you do't know?",
+     "don t know",
+     "your ansewr is wrong"
+    ],
+    "ar": [
+     "لماذا تقول إنك غير متأكد؟",
+     "لم تفهم سؤالي",
+     "إجابتك خاطئة",
+     "ألا تعرف الإجابة؟",
+     "أنت لا تعرف؟",
+     "لماذا لست متأكدا؟",
+     "أخطأت",
+     "انت لا تعف؟",
+     "تقول انك غير",
+     "لم تفهم سالي"
+    ]
+   },
+   "mots": [
+    "pas sûr",
+    "incertain",
+    "comprend pas",
+    "mauvaise réponse",
+    "erreur",
+    "invente",
+    "not sure",
+    "wrong answer",
+    "understand",
+    "mistake",
+    "متأكد",
+    "لا يفهم",
+    "خطأ",
+    "إجابة خاطئة"
+   ]
+  },
+  {
+   "id": "k07",
+   "source": "Règlement (UE) 2016/679 (RGPD), article 5 — minimisation des données",
+   "fr": "Vos questions ne sont ni enregistrées ni envoyées : la recherche se fait entièrement sur votre appareil. Seul votre choix de langue est gardé dans le navigateur. Ne tapez jamais de mot de passe ou de numéro de carte dans un assistant.",
+   "en": "Your questions are neither stored nor sent: the search happens entirely on your device. Only your language choice is kept in the browser. Never type a password or a card number into an assistant.",
+   "ar": "لا تُحفظ أسئلتك ولا تُرسل: يتم البحث بالكامل على جهازك. يُحفظ اختيارك للغة فقط في المتصفح. لا تكتب أبدا كلمة سر أو رقم بطاقة في أي مساعد.",
+   "questions": {
+    "fr": [
+     "Mes données sont-elles protégées ?",
+     "Vous enregistrez mes questions ?",
+     "Qui peut lire ce que j'écris ?",
+     "Mes conversations sont-elles envoyées quelque part ?",
+     "Mes questions sont gardées ?",
+     "confidentialité de mes messages",
+     "Tu envoies mes questions sur internet ?",
+     "vous enregisterz mes questions ?",
+     "envoies questions sur",
+     "qui peut lire ce que j'ecis ?"
+    ],
+    "en": [
+     "Is my data safe?",
+     "Do you save my questions?",
+     "Who can see what I type?",
+     "Are my conversations sent anywhere?",
+     "Are my questions kept?",
+     "privacy of my messages",
+     "Do you send my questions online?",
+     "is my data sfae?",
+     "questions kept",
+     "who can see what i tpye?"
+    ],
+    "ar": [
+     "هل بياناتي محمية؟",
+     "هل تحفظون أسئلتي؟",
+     "من يستطيع رؤية ما أكتب؟",
+     "هل ترسل محادثاتي إلى مكان ما؟",
+     "هل تحفظ أسئلتي؟",
+     "سرية رسائلي",
+     "هل ترسل أسئلتي عبر الإنترنت؟",
+     "هل تحفظون ايسلتي؟",
+     "ترسل اسيلتي عبر",
+     "من يتطيع رويه ما اكتب؟"
+    ]
+   },
+   "mots": [
+    "vie privée",
+    "données",
+    "enregistrées",
+    "confidentialité",
+    "personnelles",
+    "espionne",
+    "privacy",
+    "data",
+    "stored",
+    "saved",
+    "personal",
+    "خصوصية",
+    "بيانات",
+    "تحفظ",
+    "شخصية",
+    "سرية"
+   ]
+  },
+  {
+   "id": "k08",
+   "source": "MDN — Applications web progressives (PWA), https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps",
+   "fr": "Vous pouvez installer l'assistant comme une application. Sur Android avec Chrome, ouvrez le menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone avec Safari, touchez Partager puis « Sur l'écran d'accueil ».",
+   "en": "You can install the assistant like an app. On Android with Chrome, open the ⋮ menu then “Install app” or “Add to Home screen”. On iPhone with Safari, tap Share then “Add to Home Screen”.",
+   "ar": "يمكنك تثبيت المساعد مثل تطبيق. على أندرويد مع كروم، افتح القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على آيفون مع سفاري، اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",
+   "questions": {
+    "fr": [
+     "Comment installer l'application ?",
+     "Ajouter l'assistant à l'écran d'accueil",
+     "Peut-on le télécharger sur Android ?",
+     "Ça s'installe sur iPhone ?",
+     "installer l'assistant sur mon téléphone",
+     "Comment avoir l'icône sur l'écran ?",
+     "télécharger l'appli",
+     "comment installer l'applicaion ?",
+     "ca s installe",
+     "peut-on le telecahrger sur android ?"
+    ],
+    "en": [
+     "How do I install the app?",
+     "Add the assistant to the home screen",
+     "Can I download it on my phone?",
+     "Does it install on iPhone?",
+     "install the assistant on my phone",
+     "How do I get the icon on my screen?",
+     "download the app",
+     "how do i istall the app?",
+     "download app",
+     "install the assistnat on my phone"
+    ],
+    "ar": [
+     "كيف أثبت التطبيق؟",
+     "إضافته إلى الشاشة الرئيسية",
+     "هل يمكن تحميله على أندرويد؟",
+     "هل يعمل على آيفون؟",
+     "تثبيت المساعد على هاتفي",
+     "كيف أضع الأيقونة على الشاشة؟",
+     "تحميل التطبيق",
+     "اضافته الي الشاشه ارلييسيه",
+     "يعمل علي ايفون؟",
+     "هل يمكن تحميله علي اندويد؟"
+    ]
+   },
+   "mots": [
+    "installer",
+    "installation",
+    "écran d'accueil",
+    "télécharger",
+    "application",
+    "téléphone",
+    "install",
+    "home screen",
+    "download",
+    "app",
+    "phone",
+    "تثبيت",
+    "تطبيق",
+    "تحميل",
+    "الشاشة الرئيسية",
+    "هاتف"
+   ]
+  },
+  {
+   "id": "k09",
+   "source": "W3C — WCAG 2.2, critère 2.1.1 Clavier, https://www.w3.org/TR/WCAG22/",
+   "fr": "Tout se fait au clavier : Tab pour passer d'un élément à l'autre, Maj+Tab pour revenir, Entrée pour envoyer ou activer un bouton. L'élément actif est entouré d'un cadre bien visible.",
+   "en": "Everything works with the keyboard: Tab to move to the next element, Shift+Tab to go back, Enter to send or press a button. The active element has a clearly visible outline.",
+   "ar": "يمكن استخدام كل شيء بلوحة المفاتيح: زر Tab للانتقال إلى العنصر التالي، وShift+Tab للرجوع، وزر الإدخال للإرسال أو تفعيل زر. العنصر النشط محاط بإطار واضح.",
+   "questions": {
+    "fr": [
+     "Peut-on tout faire au clavier ?",
+     "Je ne peux pas utiliser la souris",
+     "Quels sont les raccourcis clavier ?",
+     "Comment naviguer avec la touche Tab ?",
+     "navigation au clavier",
+     "utiliser sans souris",
+     "touche Tab",
+     "peu-on tout faire au clavier ?",
+     "naviguer avec touche",
+     "tuche tab"
+    ],
+    "en": [
+     "Can I do everything with the keyboard?",
+     "Navigation for people who can't use a mouse",
+     "What are the keyboard shortcuts?",
+     "How do I move around with Tab?",
+     "keyboard navigation",
+     "use it without a mouse",
+     "Tab key",
+     "how do i move arund with tab?",
+     "use without mouse",
+     "can i do evertyhing with the keyboard?"
+    ],
+    "ar": [
+     "هل يمكن استخدام كل شيء بلوحة المفاتيح؟",
+     "لا أستطيع استخدام الفأرة",
+     "ما هي اختصارات لوحة المفاتيح؟",
+     "كيف أنتقل بين الأزرار؟",
+     "التنقل بلوحة المفاتيح",
+     "استخدامه بدون فأرة",
+     "زر Tab",
+     "استخامه بدون فاره",
+     "لا استطيع استخدام",
+     "لا استطيع اتخدام الفاره"
+    ]
+   },
+   "mots": [
+    "clavier",
+    "souris",
+    "tab",
+    "touche",
+    "raccourci",
+    "naviguer",
+    "keyboard",
+    "mouse",
+    "shortcut",
+    "key",
+    "navigate",
+    "لوحة المفاتيح",
+    "فأرة",
+    "اختصار",
+    "مفتاح"
+   ]
+  },
+  {
+   "id": "k10",
+   "source": "W3C — WCAG 2.2, critère 1.4.3 Contraste (minimum), https://www.w3.org/TR/WCAG22/",
+   "fr": "Pour agrandir le texte, utilisez le zoom du navigateur : Ctrl et + sur ordinateur, ou écartez deux doigts sur téléphone. Les couleurs de l'assistant respectent un contraste d'au moins 4,5 pour 1, recommandé pour les personnes malvoyantes.",
+   "en": "To make the text bigger, use the browser zoom: Ctrl and + on a computer, or spread two fingers on a phone. The assistant's colours have a contrast of at least 4.5 to 1, as recommended for people with low vision.",
+   "ar": "لتكبير النص، استخدم تكبير المتصفح: Ctrl و+ على الحاسوب، أو باعد بين إصبعين على الهاتف. تحترم ألوان المساعد تباينا لا يقل عن 4.5 إلى 1، وهو الموصى به لضعاف البصر.",
+   "questions": {
+    "fr": [
+     "Comment agrandir le texte ?",
+     "Je vois mal, que faire ?",
+     "Augmenter la taille des caractères",
+     "Les couleurs sont-elles lisibles ?",
+     "Je n'arrive pas à lire, c'est trop petit",
+     "zoomer sur le texte",
+     "écriture plus grande",
+     "je narrive pas a lire, c'est trop petit",
+     "zoomer sur texte",
+     "je vois mal, que fare ?"
+    ],
+    "en": [
+     "How do I make the text bigger?",
+     "I can't see well",
+     "Increase the text size",
+     "Is the contrast good enough?",
+     "I can't read, it's too small",
+     "zoom in on the text",
+     "larger writing",
+     "is the cnotrast good enough?",
+     "t see well",
+     "i ca'nt see well"
+    ],
+    "ar": [
+     "كيف أكبر النص؟",
+     "لا أرى جيدا، ماذا أفعل؟",
+     "زيادة حجم الحروف",
+     "هل الألوان واضحة؟",
+     "لا أستطيع القراءة، الخط صغير",
+     "تكبير الشاشة",
+     "كتابة أكبر",
+     "زياده حجم احروف",
+     "لا استطيع القراءه،",
+     "تكبير الاششه"
+    ]
+   },
+   "mots": [
+    "agrandir",
+    "texte",
+    "taille",
+    "zoom",
+    "petit",
+    "contraste",
+    "malvoyant",
+    "couleurs",
+    "bigger",
+    "text size",
+    "small",
+    "contrast",
+    "low vision",
+    "تكبير",
+    "النص",
+    "حجم الخط",
+    "تباين",
+    "ضعاف البصر"
+   ]
+  },
+  {
+   "id": "k11",
+   "source": "UIT — Facts and Figures 2024 : Internet use, https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/",
+   "fr": "L'inclusion numérique, c'est permettre à chacun d'utiliser les outils numériques, quels que soient sa connexion, son équipement, sa langue ou son handicap. Selon l'UIT, 2,6 milliards de personnes, un tiers de la population mondiale, étaient encore hors ligne en 2024.",
+   "en": "Digital inclusion means letting everyone use digital tools, whatever their connection, device, language or disability. According to the ITU, 2.6 billion people, one third of the world's population, were still offline in 2024.",
+   "ar": "الإدماج الرقمي هو تمكين الجميع من استخدام الأدوات الرقمية مهما كان اتصالهم أو جهازهم أو لغتهم أو إعاقتهم. حسب الاتحاد الدولي للاتصالات، كان 2.6 مليار شخص، أي ثلث سكان العالم، لا يزالون غير متصلين بالإنترنت في عام 2024.",
+   "questions": {
+    "fr": [
+     "Qu'est-ce que l'inclusion numérique ?",
+     "Pourquoi l'accès au numérique est important ?",
+     "Que veut dire exclusion numérique ?",
+     "inclusion numérique définition",
+     "exclusion numérique c'est quoi",
+     "Pourquoi tout le monde n'a pas accès au numérique ?",
+     "pourquoi tout le monde n'a pas acces au numrique ?",
+     "acces au numerique",
+     "inclusion numerique defiition",
+     "eclusion numerique c'est quoi"
+    ],
+    "en": [
+     "What is digital inclusion?",
+     "Why does digital access matter?",
+     "What does digital exclusion mean?",
+     "digital inclusion meaning",
+     "what is digital exclusion",
+     "Why doesn't everyone have digital access?",
+     "digital iclusion meaning",
+     "digital inclusion",
+     "why doesn't everyne have digital access?",
+     "what is digital exclsion"
+    ],
+    "ar": [
+     "ما هو الإدماج الرقمي؟",
+     "لماذا الوصول إلى الرقمي مهم؟",
+     "ماذا يعني الإقصاء الرقمي؟",
+     "تعريف الإدماج الرقمي",
+     "ما هو الإقصاء الرقمي",
+     "لماذا لا يصل الجميع إلى الرقمي؟",
+     "ما هو اادماج الرقمي؟",
+     "يعني الاقصاء الرقمي؟",
+     "لماذا لا يصل الجميع الي الرقي؟",
+     "تعريف الدماج الرقمي"
+    ]
+   },
+   "mots": [
+    "inclusion numérique",
+    "fracture numérique",
+    "accès",
+    "exclusion",
+    "handicap",
+    "digital inclusion",
+    "digital divide",
+    "access",
+    "disability",
+    "الإدماج الرقمي",
+    "الفجوة الرقمية",
+    "إعاقة",
+    "ولوج"
+   ]
+  },
+  {
+   "id": "k12",
+   "source": "AFNOR SPEC 2314 — Référentiel général pour l'IA frugale : mesurer et réduire l'impact environnemental de l'IA (juin 2024), https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environnementa/fa208976/421140",
+   "fr": "L'AFNOR a publié en juin 2024 un référentiel pour mesurer et réduire l'impact environnemental de l'IA (AFNOR SPEC 2314). Selon lui, la frugalité passe d'abord par la redéfinition des besoins. Ici, pas de gros modèle : un petit modèle et une recherche par mots-clés (BM25) dans quelques fiches, le tout en moins de 200 Ko.",
+   "en": "In June 2024, AFNOR published a framework to measure and reduce the environmental impact of AI (AFNOR SPEC 2314). According to it, frugality starts by redefining the needs. Here there is no large model: a small model and a keyword search (BM25) over a few cards, all in less than 200 KB.",
+   "ar": "نشرت الهيئة الفرنسية للتقييس (AFNOR) في يونيو 2024 مرجعا لقياس الأثر البيئي للذكاء الاصطناعي والحد منه (AFNOR SPEC 2314). حسب هذا المرجع، يبدأ الاقتصاد بإعادة تحديد الحاجات. هنا لا يوجد نموذج كبير: نموذج صغير وبحث بالكلمات المفتاحية (BM25) في بطاقات قليلة، والكل أقل من 200 كيلوبايت.",
+   "questions": {
+    "fr": [
+     "Qu'est-ce qu'une IA frugale ?",
+     "Pourquoi ne pas utiliser un gros modèle comme ChatGPT ?",
+     "Quel est l'impact environnemental de l'IA ?",
+     "IA frugale définition",
+     "frugalité de l'IA",
+     "C'est quoi la sobriété en IA ?",
+     "Pourquoi pas ChatGPT ?",
+     "ia frugale defintiion",
+     "ne pas utiliser",
+     "pourqoui pas chatgpt ?"
+    ],
+    "en": [
+     "What is frugal AI?",
+     "Why not use a big model like ChatGPT?",
+     "What is the environmental impact of AI?",
+     "frugal AI meaning",
+     "AI frugality",
+     "What is sober AI?",
+     "Why not ChatGPT?",
+     "ai fruglity",
+     "not chatgpt",
+     "what is frgal ai?"
+    ],
+    "ar": [
+     "ما هو الذكاء الاصطناعي المقتصد؟",
+     "لماذا لا تستخدم نموذجا كبيرا مثل ChatGPT؟",
+     "ما الأثر البيئي للذكاء الاصطناعي؟",
+     "تعريف الذكاء الاصطناعي المقتصد",
+     "الاقتصاد في الذكاء الاصطناعي",
+     "ما معنى ذكاء اصطناعي مقتصد؟",
+     "لماذا لا تستعمل شات جي بي تي؟",
+     "ما هو الذكاء الاصطنعاي المقتصد؟",
+     "الاقتصاد الذكاء الاصطناعي",
+     "ما الاثر البييي للذكاء االصطناعي؟"
+    ]
+   },
+   "mots": [
+    "ia frugale",
+    "frugal",
+    "frugalité",
+    "énergie",
+    "sobriété",
+    "environnement",
+    "écologie",
+    "frugal ai",
+    "energy",
+    "environment",
+    "مقتصد",
+    "طاقة",
+    "بيئة",
+    "الذكاء الاصطناعي"
+   ]
+  },
+  {
+   "id": "k13",
+   "source": "Constitution de la République islamique de Mauritanie (1991, révisée), article 6",
+   "fr": "En Mauritanie, l'arabe est la langue officielle ; l'arabe, le poular, le soninké et le wolof sont les langues nationales. Le hassaniya, l'arabe parlé au quotidien, n'est pas encore pris en charge : c'est une amélioration prévue.",
+   "en": "In Mauritania, Arabic is the official language; Arabic, Pulaar, Soninke and Wolof are the national languages. Hassaniya, the Arabic spoken every day, is not supported yet: it is a planned improvement.",
+   "ar": "في موريتانيا، العربية هي اللغة الرسمية، والعربية والبولارية والسوننكية والولفية هي اللغات الوطنية. الحسانية، وهي العربية المتداولة يوميا، غير مدعومة بعد: إنها تحسين مخطط له.",
+   "questions": {
+    "fr": [
+     "Tu comprends le hassaniya ?",
+     "Quelles sont les langues nationales de la Mauritanie ?",
+     "Quelle est la langue officielle en Mauritanie ?",
+     "Tu parles pulaar ou wolof ?",
+     "Tu parles hassaniya ?",
+     "langues nationales mauritanie",
+     "Tu comprends le wolof ?",
+     "tu comrpends le hassaniya ?",
+     "parles pulaar ou",
+     "tu parels pulaar ou wolof ?"
+    ],
+    "en": [
+     "Do you understand Hassaniya?",
+     "What are the national languages of Mauritania?",
+     "What is the official language of Mauritania?",
+     "Do you speak Pulaar or Wolof?",
+     "Do you speak Hassaniya?",
+     "Mauritania national languages",
+     "Do you understand Wolof?",
+     "do you speak hsasaniya?",
+     "understand hassaniya",
+     "what are the national languages of mauritana?"
+    ],
+    "ar": [
+     "هل تفهم الحسانية؟",
+     "ما هي اللغات الوطنية في موريتانيا؟",
+     "ما هي اللغة الرسمية في موريتانيا؟",
+     "هل تتكلم البولارية أو الولفية؟",
+     "هل تتكلم الحسانية؟",
+     "اللغات الوطنية الموريتانية",
+     "هل تفهم الولفية؟",
+     "اللغات الوطنيه المويرتانيه",
+     "اللغات الوطنيه موريتانيا؟",
+     "ما هي اللغه الرسميه في موريتاينا؟"
+    ]
+   },
+   "mots": [
+    "hassaniya",
+    "mauritanie",
+    "langues nationales",
+    "poular",
+    "pulaar",
+    "soninké",
+    "wolof",
+    "dialecte",
+    "mauritania",
+    "national languages",
+    "الحسانية",
+    "موريتانيا",
+    "اللغات الوطنية",
+    "لهجة"
+   ]
+  },
+  {
+   "id": "k14",
+   "source": "MDN — API Cache, https://developer.mozilla.org/fr/docs/Web/API/Cache",
+   "fr": "L'assistant économise vos données mobiles : toute l'application pèse moins de 200 Ko et n'est téléchargée qu'une seule fois. Ensuite, poser une question ne consomme aucune donnée, car la réponse est calculée sur votre appareil.",
+   "en": "The assistant saves your mobile data: the whole app weighs less than 200 KB and is downloaded only once. After that, asking a question uses no data, because the answer is computed on your device.",
+   "ar": "يوفر المساعد بيانات هاتفك: حجم التطبيق كله أقل من 200 كيلوبايت ويُحمَّل مرة واحدة فقط. بعد ذلك لا يستهلك طرح سؤال أي بيانات، لأن الإجابة تُحسب على جهازك.",
+   "questions": {
+    "fr": [
+     "Est-ce que ça consomme beaucoup de données ?",
+     "Combien pèse l'application ?",
+     "Est-ce que c'est gratuit ?",
+     "Ça coûte du crédit ?",
+     "Ça prend beaucoup de méga ?",
+     "taille de l'application",
+     "C'est payant ?",
+     "ca prend beaucup de mega ?",
+     "combien pese application",
+     "ca coute du creit ?"
+    ],
+    "en": [
+     "Does it use a lot of mobile data?",
+     "How big is the app?",
+     "Is it free?",
+     "Does it cost credit?",
+     "Does it use many megabytes?",
+     "app size",
+     "Do I have to pay?",
+     "do i hvae to pay?",
+     "use many megabytes",
+     "does it use many megabtyes?"
+    ],
+    "ar": [
+     "هل يستهلك الكثير من البيانات؟",
+     "ما حجم التطبيق؟",
+     "هل هو مجاني؟",
+     "هل ينقص من رصيدي؟",
+     "هل يأخذ ميغابايت كثيرة؟",
+     "حجم التطبيق",
+     "هل هو مدفوع؟",
+     "هل هو مفوع؟",
+     "ياخذ ميغابايت كثيره؟",
+     "هل هو مدوفع؟"
+    ]
+   },
+   "mots": [
+    "données mobiles",
+    "forfait",
+    "consommation",
+    "mégaoctets",
+    "crédit",
+    "coût",
+    "gratuit",
+    "poids",
+    "mobile data",
+    "cost",
+    "free",
+    "size",
+    "بيانات الهاتف",
+    "رصيد",
+    "استهلاك",
+    "مجاني",
+    "حجم"
+   ]
+  },
+  {
+   "id": "k15",
+   "source": "Cybermalveillance.gouv.fr — Que faire en cas de phishing ou hameçonnage ?, https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing",
+   "fr": "Ne communiquez jamais d'informations sensibles, comme un mot de passe ou des données bancaires, par message ou par téléphone : aucune administration ni entreprise sérieuse ne vous les demandera. En cas de doute, contactez directement l'organisme concerné, en allant vous-même sur son site officiel.",
+   "en": "Never share sensitive information, such as a password or bank details, by message or by phone: no serious administration or company will ask you for it. If in doubt, contact the organisation directly, by going to its official website yourself.",
+   "ar": "لا تشارك أبدا معلومات حساسة، مثل كلمة السر أو البيانات البنكية، عبر الرسائل أو الهاتف: لن تطلبها منك أي إدارة أو شركة جادة. عند الشك، اتصل مباشرة بالجهة المعنية بالدخول بنفسك إلى موقعها الرسمي.",
+   "questions": {
+    "fr": [
+     "On me demande mon mot de passe, que faire ?",
+     "J'ai reçu un message suspect de ma banque",
+     "Comment reconnaître une arnaque ?",
+     "Est-ce que je peux donner mon code ?",
+     "La banque me demande mon code par SMS",
+     "Dois-je donner mon mot de passe ?",
+     "reconnaître une arnaque",
+     "doi-je donner mon mot de passe ?",
+     "reconnaitre arnaque",
+     "j'ai recu un mesage suspect de ma banque"
+    ],
+    "en": [
+     "Someone asks for my password, what should I do?",
+     "I got a suspicious message from my bank",
+     "How do I spot a scam?",
+     "Can I give my code to someone?",
+     "The bank asks for my code by SMS",
+     "Should I give my password?",
+     "spot a scam",
+     "someone asks for my passwrd, what should i do?",
+     "spot scam",
+     "can i give my code to someoen?"
+    ],
+    "ar": [
+     "شخص يريد كلمة السر الخاصة بي",
+     "وصلتني رسالة مشبوهة من البنك",
+     "كيف أعرف الاحتيال؟",
+     "هل يمكنني إعطاء رمزي لشخص؟",
+     "البنك يطلب رمزي برسالة",
+     "هل أعطي كلمة السر؟",
+     "التعرف على الاحتيال",
+     "شخص يريد كلمه السر الخصه بي",
+     "اعطي كلمه السر؟",
+     "شخص يريد كلمه السر اخاصه بي"
+    ]
+   },
+   "mots": [
+    "mot de passe",
+    "code",
+    "sms",
+    "arnaque",
+    "sécurité",
+    "banque",
+    "password",
+    "pin",
+    "scam",
+    "security",
+    "bank",
+    "كلمة السر",
+    "احتيال",
+    "رمز",
+    "أمان",
+    "بنك"
+   ]
+  },
+  {
+   "id": "k16",
+   "source": "Wikipédia — Hallucination (intelligence artificielle), https://fr.wikipedia.org/wiki/Hallucination_(intelligence_artificielle)",
+   "fr": "Chaque réponse affiche sa source pour que vous puissiez la vérifier. Les IA peuvent produire des « hallucinations » : une réponse fausse ou trompeuse présentée comme un fait certain. Cet assistant ne répond qu'avec des fiches dont la source est indiquée.",
+   "en": "Every answer shows its source so you can check it. AI systems can produce “hallucinations”: a false or misleading answer presented as a certain fact. This assistant only answers with cards whose source is given.",
+   "ar": "تعرض كل إجابة مصدرها لكي تتمكن من التحقق منه. قد ينتج الذكاء الاصطناعي «هلوسات»: إجابة خاطئة أو مضللة تقدم على أنها حقيقة مؤكدة. لا يجيب هذا المساعد إلا ببطاقات يُذكر مصدرها.",
+   "mots": [
+    "source",
+    "vérifier",
+    "fiable",
+    "confiance",
+    "source",
+    "check",
+    "reliable",
+    "trust",
+    "مصدر",
+    "موثوق",
+    "ثقة"
+   ],
+   "questions": {
+    "fr": [
+     "Pourquoi tu donnes une source ?",
+     "D'où viennent tes réponses ?",
+     "Comment vérifier ta réponse ?",
+     "Tes infos sont fiables ?",
+     "c'est quoi le lien sous la réponse",
+     "Je peux te faire confiance ?",
+     "les reponses sont verifiees ?",
+     "les reponses sont vreifiees ?",
+     "ou viennent reponses",
+     "purquoi tu donnes une source ?"
+    ],
+    "en": [
+     "Why do you show a source?",
+     "Where do your answers come from?",
+     "How can I check your answer?",
+     "Is your information reliable?",
+     "what is the link under the answer",
+     "Can I trust you?",
+     "are the answers verified?",
+     "how can i check your asnwer?",
+     "link under answer",
+     "why do you show a sorce?"
+    ],
+    "ar": [
+     "لماذا تعرض المصدر؟",
+     "من أين تأتي إجاباتك؟",
+     "كيف أتحقق من إجابتك؟",
+     "هل معلوماتك موثوقة؟",
+     "ما هو الرابط تحت الإجابة",
+     "هل يمكنني الوثوق بك؟",
+     "هل الإجابات مؤكدة؟",
+     "هل الاجبات موكده؟",
+     "الاجابات موكده؟",
+     "كيف اتحقق من اابتك؟"
+    ]
+   }
+  },
+  {
+   "id": "k17",
+   "source": "MDN — Utiliser les service workers, https://developer.mozilla.org/fr/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+   "fr": "Quand une nouvelle version de l'application est publiée, elle se télécharge en arrière-plan. Elle ne remplace l'ancienne qu'une fois toutes les pages de l'application fermées : fermez l'onglet ou l'application, puis rouvrez-la.",
+   "en": "When a new version of the app is published, it downloads in the background. It only replaces the old one once all pages of the app are closed: close the tab or the app, then open it again.",
+   "ar": "عند نشر إصدار جديد من التطبيق، يتم تنزيله في الخلفية. ولا يحل محل الإصدار القديم إلا بعد إغلاق جميع صفحات التطبيق: أغلق علامة التبويب أو التطبيق ثم افتحه من جديد.",
+   "mots": [
+    "mise à jour",
+    "version",
+    "nouvelle version",
+    "update",
+    "new version",
+    "تحديث",
+    "إصدار"
+   ],
+   "questions": {
+    "fr": [
+     "Comment mettre à jour l'application ?",
+     "Il y a une nouvelle version ?",
+     "l'appli ne se met pas a jour",
+     "Comment avoir la dernière version ?",
+     "Pourquoi je vois encore l'ancienne version ?",
+     "mise à jour de l'assistant",
+     "faut-il réinstaller pour mettre à jour ?",
+     "mise a jour de l'asssitant",
+     "faut-il reinstaller pour",
+     "mise a jour de l'ssistant"
+    ],
+    "en": [
+     "How do I update the app?",
+     "Is there a new version?",
+     "the app doesn't update",
+     "How do I get the latest version?",
+     "Why do I still see the old version?",
+     "assistant update",
+     "do I need to reinstall to update?",
+     "the app desn't update",
+     "get latest version",
+     "how do i get the latest versoin?"
+    ],
+    "ar": [
+     "كيف أحدث التطبيق؟",
+     "هل يوجد إصدار جديد؟",
+     "التطبيق لا يتحدث",
+     "كيف أحصل على آخر إصدار؟",
+     "لماذا ما زلت أرى النسخة القديمة؟",
+     "تحديث المساعد",
+     "هل يجب إعادة التثبيت للتحديث؟",
+     "اتلطبيق لا يتحدث",
+     "يوجد اصدار جديد؟",
+     "هل يوجد ادار جديد؟"
+    ]
+   }
+  },
+  {
+   "id": "k18",
+   "source": "Aide Google Chrome — Utiliser des applications web, https://support.google.com/chrome/answer/9658361",
+   "fr": "Sur ordinateur avec Chrome, ouvrez l'application, cliquez sur le menu ⋮, puis sur « Désinstaller », et confirmez avec « Supprimer ». Vous pouvez aussi choisir d'effacer les données de l'application dans Chrome.",
+   "en": "On a computer with Chrome, open the app, click the ⋮ menu, then “Uninstall”, and confirm with “Remove”. You can also choose to delete the app's data from Chrome.",
+   "ar": "على الحاسوب مع كروم، افتح التطبيق، وانقر على القائمة ⋮ ثم «إلغاء التثبيت»، وأكد بالضغط على «إزالة». يمكنك أيضا اختيار حذف بيانات التطبيق من كروم.",
+   "mots": [
+    "désinstaller",
+    "supprimer",
+    "enlever",
+    "uninstall",
+    "remove",
+    "delete",
+    "إلغاء التثبيت",
+    "حذف",
+    "إزالة"
+   ],
+   "questions": {
+    "fr": [
+     "Comment désinstaller l'application ?",
+     "supprimer l'appli",
+     "Je veux enlever l'assistant de mon ordi",
+     "comment effacer l'application",
+     "desinstaller",
+     "retirer l'icône de l'ordinateur",
+     "Comment supprimer l'app et ses données ?",
+     "supprmer l'appli",
+     "supprimer app et",
+     "je veux enlever l'asistant de mon ordi"
+    ],
+    "en": [
+     "How do I uninstall the app?",
+     "delete the app",
+     "I want to remove the assistant from my computer",
+     "how to remove the app",
+     "uninstal",
+     "remove the icon from my computer",
+     "How do I delete the app and its data?",
+     "how to reomve the app",
+     "remove icon from",
+     "how do i deltee the app and its data?"
+    ],
+    "ar": [
+     "كيف ألغي تثبيت التطبيق؟",
+     "حذف التطبيق",
+     "أريد إزالة المساعد من حاسوبي",
+     "كيف أمسح التطبيق",
+     "إلغاء التثبيت",
+     "إزالة الأيقونة من الحاسوب",
+     "كيف أحذف التطبيق وبياناته؟",
+     "كيف الغي تثبيت التبطيق؟",
+     "اريد ازاله المساعد",
+     "كيف امسح التبيق"
+    ]
+   }
+  },
+  {
+   "id": "k19",
+   "source": "MDN — API Web Storage, https://developer.mozilla.org/fr/docs/Web/API/Web_Storage_API",
+   "fr": "L'assistant garde seulement votre choix de langue, dans le stockage local du navigateur (localStorage). Cette donnée reste même quand le navigateur est fermé puis rouvert. Aucune question n'y est enregistrée.",
+   "en": "The assistant only keeps your language choice, in the browser's local storage (localStorage). This data stays even when the browser is closed and reopened. No question is stored there.",
+   "ar": "يحتفظ المساعد فقط باختيارك للغة، في التخزين المحلي للمتصفح (localStorage). تبقى هذه المعلومة حتى بعد إغلاق المتصفح وإعادة فتحه. لا يُحفظ فيه أي سؤال.",
+   "mots": [
+    "localstorage",
+    "stockage local",
+    "cookies",
+    "réglages",
+    "storage",
+    "settings",
+    "تخزين محلي",
+    "إعدادات"
+   ],
+   "questions": {
+    "fr": [
+     "Qu'est-ce que tu gardes sur mon téléphone ?",
+     "Pourquoi l'appli se souvient de ma langue ?",
+     "c'est quoi le localStorage",
+     "Tu stockes quoi dans mon navigateur ?",
+     "Comment tu te rappelles de mes réglages ?",
+     "Est-ce que tu utilises des cookies ?",
+     "ma langue reste choisie, pourquoi",
+     "tu stockes quoi dans mon navigatuer ?",
+     "stockes dans navigateur",
+     "comment tu te rapelles de mes reglages ?"
+    ],
+    "en": [
+     "What do you store on my phone?",
+     "Why does the app remember my language?",
+     "what is localStorage",
+     "What do you keep in my browser?",
+     "How do you remember my settings?",
+     "Do you use cookies?",
+     "why is my language still selected",
+     "why does the app remember my lanugage?",
+     "use cookies",
+     "why does the app remember my languae?"
+    ],
+    "ar": [
+     "ماذا تحفظ على هاتفي؟",
+     "لماذا يتذكر التطبيق لغتي؟",
+     "ما هو التخزين المحلي",
+     "ماذا تخزن في متصفحي؟",
+     "كيف تتذكر إعداداتي؟",
+     "هل تستخدم ملفات تعريف الارتباط؟",
+     "لماذا تبقى لغتي مختارة",
+     "كيف تتذكر ادعاداتي؟",
+     "تتذكر اعداداتي؟",
+     "هل تستخدم ملفات تعريف الارباط؟"
+    ]
+   }
+  },
+  {
+   "id": "k20",
+   "source": "MDN — Navigator.onLine, https://developer.mozilla.org/fr/docs/Web/API/Navigator/onLine",
+   "fr": "L'indication « Réseau : connecté » vient du navigateur : l'appareil est relié à un réseau, mais cela ne garantit pas qu'Internet fonctionne. De toute façon, l'assistant répond sur votre appareil, avec ou sans réseau.",
+   "en": "The “Network: connected” indicator comes from the browser: the device is linked to a network, but that does not guarantee the Internet works. Either way, the assistant answers on your device, with or without a network.",
+   "ar": "مؤشر «الشبكة: متصلة» يأتي من المتصفح: الجهاز مرتبط بشبكة، لكن هذا لا يضمن أن الإنترنت يعمل. وفي كل الأحوال، يجيب المساعد على جهازك، مع الشبكة أو بدونها.",
+   "mots": [
+    "badge",
+    "statut",
+    "connecté",
+    "indicateur",
+    "status",
+    "connected",
+    "indicator",
+    "شارة",
+    "حالة",
+    "متصلة"
+   ],
+   "questions": {
+    "fr": [
+     "Il dit connecté mais internet ne marche pas",
+     "Pourquoi réseau connecté alors que je n'ai pas internet ?",
+     "le statut réseau est faux",
+     "Que veut dire Réseau : connecté ?",
+     "c'est quoi le badge hors ligne",
+     "Pourquoi c'est écrit hors ligne ?",
+     "le voyant réseau se trompe",
+     "le voant reseau se trompe",
+     "dit connecte mais",
+     "que veut dire reseau : cnnecte ?"
+    ],
+    "en": [
+     "It says connected but the internet doesn't work",
+     "Why does it say network connected when I have no internet?",
+     "the network status is wrong",
+     "What does Network: connected mean?",
+     "what is the offline badge",
+     "Why does it say offline?",
+     "the network indicator is wrong",
+     "why does it say network cnonected when i have no internet?",
+     "offline badge",
+     "why does it say offlien?"
+    ],
+    "ar": [
+     "يقول متصل لكن الإنترنت لا يعمل",
+     "لماذا مكتوب الشبكة متصلة وليس عندي إنترنت؟",
+     "حالة الشبكة خاطئة",
+     "ماذا تعني الشبكة: متصلة؟",
+     "ما هي شارة بدون إنترنت",
+     "لماذا مكتوب بدون إنترنت؟",
+     "مؤشر الشبكة خاطئ",
+     "يقول متصل لكن الاترنت لا يعمل",
+     "مكتوب الشبكه متصله",
+     "يقول متصل لكن الانرتنت لا يعمل"
+    ]
+   }
+  },
+  {
+   "id": "k21",
+   "source": "MDN — Applications web progressives, https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps",
+   "fr": "Une application web progressive (PWA) est une application construite avec les technologies du web. Comme une application classique, elle peut être installée sur l'appareil et fonctionner hors ligne. Cet assistant est une PWA.",
+   "en": "A progressive web app (PWA) is an app built with web technologies. Like a regular app, it can be installed on the device and work offline. This assistant is a PWA.",
+   "ar": "تطبيق الويب التقدمي (PWA) هو تطبيق مبني بتقنيات الويب. مثل التطبيقات العادية، يمكن تثبيته على الجهاز والعمل بدون إنترنت. هذا المساعد تطبيق ويب تقدمي.",
+   "mots": [
+    "pwa",
+    "application web progressive",
+    "site",
+    "progressive web app",
+    "website",
+    "تطبيق ويب تقدمي",
+    "موقع"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi une PWA ?",
+     "application web progressive c'est quoi",
+     "Est-ce une vraie application ?",
+     "Différence entre site web et application ?",
+     "pwa definition",
+     "C'est un site ou une appli ?",
+     "Peut-on l'utiliser comme une application ?",
+     "est-ce une vraie applicatoin ?",
+     "peut-on utiliser comme",
+     "cest quoi une pwa ?"
+    ],
+    "en": [
+     "What is a PWA?",
+     "what is a progressive web app",
+     "Is it a real app?",
+     "Difference between a website and an app?",
+     "pwa meaning",
+     "Is it a website or an app?",
+     "Can I use it like a regular app?",
+     "what is a progrssive web app",
+     "real app",
+     "can i use it like a regluar app?"
+    ],
+    "ar": [
+     "ما هو تطبيق الويب التقدمي؟",
+     "ما معنى PWA",
+     "هل هو تطبيق حقيقي؟",
+     "ما الفرق بين الموقع والتطبيق؟",
+     "تعريف تطبيق الويب التقدمي",
+     "هل هو موقع أم تطبيق؟",
+     "هل يمكن استخدامه كتطبيق عادي؟",
+     "ما هو تطبيق الويب اتلقدمي؟",
+     "تطبيق الويب التقدمي؟",
+     "هل يمكن استخدماه كتطبيق عادي؟"
+    ]
+   }
+  },
+  {
+   "id": "k22",
+   "source": "Parlement européen — Intelligence artificielle : définition et utilisation, https://www.europarl.europa.eu/topics/fr/article/20200827STO85804/intelligence-artificielle-definition-et-utilisation",
+   "fr": "Selon le Parlement européen, l'intelligence artificielle (IA) désigne la possibilité pour une machine de reproduire des comportements liés aux humains. Elle permet à des systèmes techniques de percevoir leur environnement.",
+   "en": "According to the European Parliament, artificial intelligence (AI) is the ability of a machine to reproduce human-like behaviour. It allows technical systems to perceive their environment.",
+   "ar": "حسب البرلمان الأوروبي، يعني الذكاء الاصطناعي قدرة الآلة على محاكاة سلوكيات مرتبطة بالبشر. وهو يسمح لأنظمة تقنية بإدراك محيطها.",
+   "mots": [
+    "intelligence artificielle",
+    "ia",
+    "définition",
+    "artificial intelligence",
+    "ai",
+    "definition",
+    "الذكاء الاصطناعي",
+    "تعريف"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi l'intelligence artificielle ?",
+     "IA définition",
+     "ça veut dire quoi IA",
+     "Comment définir l'IA ?",
+     "l'intelligence artificielle c'est quoi exactement",
+     "Qu'est-ce que l'IA ?",
+     "intelligence artificiel definition",
+     "c'est quoi l'inteligence artificielle ?",
+     "intelligence artificielle",
+     "c'est quoi l'itnelligence artificielle ?"
+    ],
+    "en": [
+     "What is artificial intelligence?",
+     "AI definition",
+     "what does AI mean",
+     "How do you define AI?",
+     "what exactly is artificial intelligence",
+     "What's AI?",
+     "artifical intelligence meaning",
+     "what is artificial inelligence?",
+     "define ai",
+     "what is artificial intleligence?"
+    ],
+    "ar": [
+     "ما هو الذكاء الاصطناعي؟",
+     "تعريف الذكاء الاصطناعي",
+     "ماذا يعني الذكاء الاصطناعي",
+     "كيف نعرف الذكاء الاصطناعي؟",
+     "ما المقصود بالذكاء الاصطناعي",
+     "الذكاء الاصطناعي ما هو بالضبط",
+     "شرح الذكاء الاصطناعي",
+     "ما هو الذكاء الاصطاعي؟",
+     "الذكاء الاصطناعي؟",
+     "كيف نعرف الذكاء الاصطنعي؟"
+    ]
+   }
+  },
+  {
+   "id": "k23",
+   "source": "Wikipédia — Intelligence artificielle générative, https://fr.wikipedia.org/wiki/Intelligence_artificielle_g%C3%A9n%C3%A9rative",
+   "fr": "Une IA générative est capable de générer du texte, des images, des vidéos ou d'autres médias en réponse à des requêtes. Cet assistant n'en est pas une : il ne rédige pas ses réponses, il retrouve des fiches vérifiées.",
+   "en": "A generative AI can generate text, images, videos or other media in response to prompts. This assistant is not one: it does not write its answers, it retrieves verified cards.",
+   "ar": "الذكاء الاصطناعي التوليدي قادر على توليد نصوص أو صور أو فيديوهات أو وسائط أخرى استجابة للطلبات. هذا المساعد ليس كذلك: فهو لا يكتب إجاباته، بل يسترجع بطاقات موثوقة.",
+   "mots": [
+    "ia générative",
+    "générer",
+    "créer",
+    "generative ai",
+    "generate",
+    "توليدي",
+    "توليد"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi l'IA générative ?",
+     "IA générative definition",
+     "Tu es une IA générative ?",
+     "Comment une IA crée des images ?",
+     "Qu'est-ce qui génère du texte ?",
+     "difference entre ia generative et toi",
+     "Tu écris tes réponses toi-même ?",
+     "tu ecris tes reposnes toi-meme ?",
+     "es ia generative",
+     "ia generatvie definition"
+    ],
+    "en": [
+     "What is generative AI?",
+     "generative AI definition",
+     "Are you a generative AI?",
+     "How does an AI create images?",
+     "What generates text?",
+     "difference between generative AI and you",
+     "Do you write your answers yourself?",
+     "are you a generaive ai?",
+     "difference between generative",
+     "do you write your answers yorself?"
+    ],
+    "ar": [
+     "ما هو الذكاء الاصطناعي التوليدي؟",
+     "تعريف الذكاء الاصطناعي التوليدي",
+     "هل أنت ذكاء اصطناعي توليدي؟",
+     "كيف يصنع الذكاء الاصطناعي الصور؟",
+     "ما الذي يولد النصوص؟",
+     "الفرق بينك وبين الذكاء التوليدي",
+     "هل تكتب إجاباتك بنفسك؟",
+     "تعريف الذكاء الاصنطاعي التوليدي",
+     "تعريف الذكاء الاصطناعي",
+     "الفرق بينك وبين الذكاء اتوليدي"
+    ]
+   }
+  },
+  {
+   "id": "k24",
+   "source": "Wikipédia — Grand modèle de langage, https://fr.wikipedia.org/wiki/Grand_mod%C3%A8le_de_langage",
+   "fr": "Un grand modèle de langage (LLM) est un modèle de langage qui possède un nombre élevé de paramètres. Il est entraîné à partir d'une grande quantité de textes. Cet assistant n'en utilise pas, pour rester léger.",
+   "en": "A large language model (LLM) is a language model with a large number of parameters. It is trained on a large amount of text. This assistant does not use one, to stay lightweight.",
+   "ar": "النموذج اللغوي الكبير (LLM) هو نموذج لغوي يملك عددا كبيرا من المعاملات. ويُدرَّب على كمية كبيرة من النصوص. لا يستخدم هذا المساعد نموذجا من هذا النوع، ليبقى خفيفا.",
+   "mots": [
+    "llm",
+    "grand modèle de langage",
+    "chatgpt",
+    "paramètres",
+    "large language model",
+    "parameters",
+    "نموذج لغوي كبير",
+    "معاملات"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi un LLM ?",
+     "grand modèle de langage",
+     "Comment marche ChatGPT ?",
+     "Combien de paramètres a un LLM ?",
+     "c'est quoi un modele de langage",
+     "LLM ça veut dire quoi",
+     "Tu es un grand modèle ?",
+     "ce'st quoi un llm ?",
+     "marche chatgpt",
+     "combien de paraetres a un llm ?"
+    ],
+    "en": [
+     "What is an LLM?",
+     "large language model",
+     "How does ChatGPT work?",
+     "How many parameters does an LLM have?",
+     "what is a language model",
+     "what does LLM stand for",
+     "Are you a large model?",
+     "large lnaguage model",
+     "large model",
+     "large lanugage model"
+    ],
+    "ar": [
+     "ما هو النموذج اللغوي الكبير؟",
+     "نموذج لغوي كبير",
+     "كيف يعمل شات جي بي تي؟",
+     "كم عدد معاملات النموذج اللغوي الكبير؟",
+     "ما هو النموذج اللغوي",
+     "ماذا يعني LLM",
+     "هل أنت نموذج كبير؟",
+     "نوذج لغوي كبير",
+     "يعني llm",
+     "هل انت نمذوج كبير؟"
+    ]
+   }
+  },
+  {
+   "id": "k25",
+   "source": "Wikipédia — Hallucination (intelligence artificielle), https://fr.wikipedia.org/wiki/Hallucination_(intelligence_artificielle)",
+   "fr": "En intelligence artificielle, une hallucination est une réponse fausse ou trompeuse présentée comme un fait certain ; on parle aussi de confabulation. Pour l'éviter, cet assistant répond « Je ne suis pas sûr » quand il ne trouve pas de fiche.",
+   "en": "In artificial intelligence, a hallucination is a false or misleading answer presented as a certain fact; it is also called confabulation. To avoid it, this assistant answers “I'm not sure” when it finds no card.",
+   "ar": "في الذكاء الاصطناعي، الهلوسة هي إجابة خاطئة أو مضللة تقدم على أنها حقيقة مؤكدة، وتسمى أيضا التخريف. لتجنبها، يجيب هذا المساعد «لست متأكدا» عندما لا يجد بطاقة.",
+   "mots": [
+    "hallucination",
+    "confabulation",
+    "faux",
+    "mentir",
+    "hallucination",
+    "lie",
+    "false",
+    "هلوسة",
+    "تخريف",
+    "يكذب"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi une hallucination d'IA ?",
+     "Pourquoi les IA inventent des choses ?",
+     "hallucination intelligence artificielle",
+     "ChatGPT dit des choses fausses, pourquoi ?",
+     "confabulation c'est quoi",
+     "Une IA peut-elle mentir ?",
+     "ia qui invente des faits",
+     "confbaulation c'est quoi",
+     "hallucination ia",
+     "c'est quoi une halulcination d'ia ?"
+    ],
+    "en": [
+     "What is an AI hallucination?",
+     "Why do AIs make things up?",
+     "AI hallucination meaning",
+     "ChatGPT says false things, why?",
+     "what is confabulation",
+     "Can an AI lie?",
+     "AI inventing facts",
+     "ai halucination meaning",
+     "ais make things",
+     "ai inevnting facts"
+    ],
+    "ar": [
+     "ما هي هلوسة الذكاء الاصطناعي؟",
+     "لماذا يخترع الذكاء الاصطناعي أشياء؟",
+     "الهلوسة في الذكاء الاصطناعي",
+     "لماذا يقول شات جي بي تي أشياء خاطئة؟",
+     "ما هو التخريف",
+     "هل يمكن للذكاء الاصطناعي أن يكذب؟",
+     "ذكاء اصطناعي يخترع الحقائق",
+     "هل يمكن للذكاء الاصنطاعي ان يكذب؟",
+     "يمكن للذكاء الاصطناعي",
+     "ما هو الترخيف"
+    ]
+   }
+  },
+  {
+   "id": "k26",
+   "source": "Wikipédia — Biais algorithmique, https://fr.wikipedia.org/wiki/Biais_algorithmique",
+   "fr": "Un biais algorithmique, c'est quand le résultat d'un algorithme n'est pas neutre ou équitable. Il peut venir de raisons inconscientes ou délibérées de la part de ses auteurs.",
+   "en": "Algorithmic bias is when the result of an algorithm is not neutral or fair. It can come from unconscious or deliberate reasons on the part of its authors.",
+   "ar": "التحيز الخوارزمي هو أن تكون نتيجة الخوارزمية غير محايدة أو غير منصفة. وقد يأتي من أسباب غير واعية أو متعمدة من طرف مصمميها.",
+   "mots": [
+    "biais",
+    "neutre",
+    "équitable",
+    "discrimination",
+    "bias",
+    "fair",
+    "neutral",
+    "تحيز",
+    "محايد",
+    "تمييز"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi un biais algorithmique ?",
+     "Les IA sont-elles neutres ?",
+     "IA raciste ou sexiste, c'est possible ?",
+     "biais ia",
+     "Une IA peut être injuste ?",
+     "pourquoi les algorithmes discriminent",
+     "Tu as des biais ?",
+     "pourquoi les algorithmes discrimnient",
+     "ia raciste ou",
+     "pourquoi les algorithmes dscriminent"
+    ],
+    "en": [
+     "What is algorithmic bias?",
+     "Are AIs neutral?",
+     "Can AI be racist or sexist?",
+     "ai bias",
+     "Can an AI be unfair?",
+     "why do algorithms discriminate",
+     "Are you biased?",
+     "can an ai be unafir?",
+     "algorithms discriminate",
+     "what is agorithmic bias?"
+    ],
+    "ar": [
+     "ما هو التحيز الخوارزمي؟",
+     "هل الذكاء الاصطناعي محايد؟",
+     "هل يمكن أن يكون الذكاء الاصطناعي عنصريا؟",
+     "تحيز الذكاء الاصطناعي",
+     "هل يمكن أن يكون الذكاء الاصطناعي ظالما؟",
+     "لماذا تميز الخوارزميات",
+     "هل لديك تحيز؟",
+     "هل لديك تحز؟",
+     "لديك تحيز؟",
+     "هل يمكن ان يكون الذكاء الاصناعي عنصريا؟"
+    ]
+   }
+  },
+  {
+   "id": "k27",
+   "source": "Wikipédia — Okapi BM25, https://fr.wikipedia.org/wiki/Okapi_BM25",
+   "fr": "Pour trouver une fiche, l'assistant utilise notamment Okapi BM25, une méthode de pondération utilisée en recherche d'information. C'est un modèle « sac de mots » : il classe les fiches selon la fréquence des mots de votre question.",
+   "en": "To find a card, the assistant uses, among other things, Okapi BM25, a weighting method used in information retrieval. It is a “bag of words” model: it ranks the cards by the frequency of the words in your question.",
+   "ar": "للعثور على بطاقة، يستخدم المساعد خصوصا طريقة أوكابي BM25، وهي طريقة ترجيح تُستعمل في استرجاع المعلومات. إنها نموذج «حقيبة كلمات»: ترتب البطاقات حسب تكرار كلمات سؤالك.",
+   "mots": [
+    "bm25",
+    "okapi",
+    "recherche",
+    "algorithme",
+    "search",
+    "algorithm",
+    "بحث",
+    "خوارزمية"
+   ],
+   "questions": {
+    "fr": [
+     "Comment tu trouves la réponse ?",
+     "C'est quoi BM25 ?",
+     "Comment fonctionne ta recherche ?",
+     "algorithme de recherche utilisé",
+     "okapi bm25",
+     "Tu cherches comment dans tes fiches ?",
+     "Quelle méthode de recherche ?",
+     "alorithme de recherche utilise",
+     "trouves reponse",
+     "tu chercehs comment dans tes fiches ?"
+    ],
+    "en": [
+     "How do you find the answer?",
+     "What is BM25?",
+     "How does your search work?",
+     "search algorithm used",
+     "okapi bm25",
+     "How do you search your cards?",
+     "Which search method?",
+     "what is b25?",
+     "search work",
+     "what is bm5?"
+    ],
+    "ar": [
+     "كيف تجد الإجابة؟",
+     "ما هو BM25؟",
+     "كيف يعمل البحث عندك؟",
+     "خوارزمية البحث المستخدمة",
+     "أوكابي BM25",
+     "كيف تبحث في بطاقاتك؟",
+     "ما طريقة البحث؟",
+     "كيف تجد الجاابه؟",
+     "تجد الاجابه؟",
+     "كيف تجد الااجبه؟"
+    ]
+   }
+  },
+  {
+   "id": "k28",
+   "source": "Wikipédia — TF-IDF, https://fr.wikipedia.org/wiki/TF-IDF",
+   "fr": "L'assistant reconnaît aussi le sens des questions avec un petit modèle : TF-IDF sur des morceaux de mots, puis une régression logistique. Le TF-IDF est une méthode de pondération : un terme compte plus s'il est fréquent dans un texte et rare dans les autres.",
+   "en": "The assistant also recognises the meaning of questions with a small model: TF-IDF on pieces of words, then a logistic regression. TF-IDF is a weighting method: a term counts more if it is frequent in a text and rare in the others.",
+   "ar": "يتعرف المساعد أيضا على معنى الأسئلة بنموذج صغير: TF-IDF على أجزاء من الكلمات، ثم انحدار لوجستي. TF-IDF طريقة ترجيح: يزداد وزن الكلمة إذا تكررت في نص وندرت في النصوص الأخرى.",
+   "mots": [
+    "tf-idf",
+    "modèle",
+    "apprentissage",
+    "entraînement",
+    "régression logistique",
+    "model",
+    "machine learning",
+    "training",
+    "نموذج",
+    "تعلم آلي",
+    "تدريب"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi TF-IDF ?",
+     "Quel modèle d'IA tu utilises ?",
+     "Comment tu comprends mes questions ?",
+     "tu utilises du machine learning ?",
+     "régression logistique",
+     "Comment as-tu été entraîné ?",
+     "tf idf definition",
+     "quel modele d'ia tu utliises ?",
+     "quel modele ia",
+     "quel modele d'ia tu utilses ?"
+    ],
+    "en": [
+     "What is TF-IDF?",
+     "Which AI model do you use?",
+     "How do you understand my questions?",
+     "do you use machine learning?",
+     "logistic regression",
+     "How were you trained?",
+     "tf idf meaning",
+     "what is tfi-df?",
+     "understand questions",
+     "do you use machine laerning?"
+    ],
+    "ar": [
+     "ما هو TF-IDF؟",
+     "ما نموذج الذكاء الاصطناعي الذي تستخدمه؟",
+     "كيف تفهم أسئلتي؟",
+     "هل تستخدم التعلم الآلي؟",
+     "الانحدار اللوجستي",
+     "كيف تم تدريبك؟",
+     "تعريف TF-IDF",
+     "كيف تم تدربيك؟",
+     "تفهم اسيلتي؟",
+     "تعريف tf-df"
+    ]
+   }
+  },
+  {
+   "id": "k29",
+   "source": "Wikipédia — Distance de Levenshtein, https://fr.wikipedia.org/wiki/Distance_de_Levenshtein",
+   "fr": "L'assistant tolère les fautes de frappe grâce à la distance de Levenshtein : le nombre minimal d'insertions, de suppressions et de substitutions de lettres pour passer d'un mot à un autre. Un mot mal écrit d'une lettre est reconnu.",
+   "en": "The assistant tolerates typos thanks to the Levenshtein distance: the minimum number of letter insertions, deletions and substitutions needed to turn one word into another. A word misspelt by one letter is recognised.",
+   "ar": "يتسامح المساعد مع الأخطاء المطبعية بفضل مسافة ليفنشتاين: أقل عدد من عمليات إدراج الحروف وحذفها واستبدالها لتحويل كلمة إلى أخرى. الكلمة التي فيها خطأ في حرف واحد يتم التعرف عليها.",
+   "mots": [
+    "faute",
+    "orthographe",
+    "levenshtein",
+    "typo",
+    "spelling",
+    "misspell",
+    "خطأ إملائي",
+    "إملاء"
+   ],
+   "questions": {
+    "fr": [
+     "Tu comprends les fautes d'orthographe ?",
+     "Et si j'écris mal ?",
+     "J'ai fait une faute, tu comprends ?",
+     "distance de Levenshtein",
+     "Comment tu corriges les fautes ?",
+     "je sais pas bien ecrire",
+     "Faut-il écrire sans faute ?",
+     "tu comprends les fautes d'orhtographe ?",
+     "faut-il ecrire sans",
+     "distance de leenshtein"
+    ],
+    "en": [
+     "Do you understand spelling mistakes?",
+     "What if I misspell?",
+     "I made a typo, do you understand?",
+     "Levenshtein distance",
+     "How do you correct typos?",
+     "I can't spell well",
+     "Do I need perfect spelling?",
+     "do you undrestand spelling mistakes?",
+     "made typo understand",
+     "do i need perfect seplling?"
+    ],
+    "ar": [
+     "هل تفهم الأخطاء الإملائية؟",
+     "ماذا لو كتبت خطأ؟",
+     "أخطأت في الكتابة، هل تفهم؟",
+     "مسافة ليفنشتاين",
+     "كيف تصحح الأخطاء؟",
+     "لا أكتب جيدا",
+     "هل يجب أن أكتب بدون أخطاء؟",
+     "كيف تصحح ااخطاء؟",
+     "لو كتبت خطا؟",
+     "كيف تصحح الاطاء؟"
+    ]
+   }
+  },
+  {
+   "id": "k30",
+   "source": "AIE — Electricity 2024, résumé, https://www.iea.org/reports/electricity-2024/executive-summary",
+   "fr": "Selon l'Agence internationale de l'énergie, les centres de données ont consommé environ 460 TWh d'électricité en 2022, et leur consommation totale pourrait dépasser 1 000 TWh en 2026. La consommation des centres de données, de l'IA et des cryptomonnaies pourrait doubler d'ici 2026.",
+   "en": "According to the International Energy Agency, data centres consumed about 460 TWh of electricity in 2022, and their total consumption could exceed 1,000 TWh in 2026. Consumption by data centres, AI and cryptocurrencies could double by 2026.",
+   "ar": "حسب الوكالة الدولية للطاقة، استهلكت مراكز البيانات نحو 460 تيراواط ساعة من الكهرباء في عام 2022، وقد يتجاوز استهلاكها الإجمالي 1000 تيراواط ساعة في عام 2026. وقد يتضاعف استهلاك مراكز البيانات والذكاء الاصطناعي والعملات المشفرة بحلول 2026.",
+   "mots": [
+    "data center",
+    "centres de données",
+    "électricité",
+    "twh",
+    "serveurs",
+    "data centre",
+    "electricity",
+    "servers",
+    "مراكز البيانات",
+    "كهرباء",
+    "خوادم"
+   ],
+   "questions": {
+    "fr": [
+     "Combien d'électricité consomment les data centers ?",
+     "L'IA consomme beaucoup d'énergie ?",
+     "consommation des centres de données",
+     "ChatGPT pollue ?",
+     "impact énergétique de l'IA",
+     "Combien de TWh pour les data centers ?",
+     "les serveurs consomment combien",
+     "chatpgt pollue ?",
+     "impact energetique ia",
+     "consommtaion des centres de donnees"
+    ],
+    "en": [
+     "How much electricity do data centres use?",
+     "Does AI use a lot of energy?",
+     "data center consumption",
+     "Does ChatGPT pollute?",
+     "energy impact of AI",
+     "How many TWh for data centres?",
+     "how much power do servers use",
+     "how much electircity do data centres use?",
+     "many twh for",
+     "does ai use a lot of eenrgy?"
+    ],
+    "ar": [
+     "كم تستهلك مراكز البيانات من الكهرباء؟",
+     "هل يستهلك الذكاء الاصطناعي الكثير من الطاقة؟",
+     "استهلاك مراكز البيانات",
+     "هل يلوث شات جي بي تي؟",
+     "الأثر الطاقي للذكاء الاصطناعي",
+     "كم تيراواط ساعة لمراكز البيانات؟",
+     "كم تستهلك الخوادم",
+     "هل يولث شات جي بي تي؟",
+     "كم تيراواط ساعه",
+     "كم تستهلك الوادم"
+    ]
+   }
+  },
+  {
+   "id": "k31",
+   "source": "Arcep — L'empreinte environnementale du numérique, https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/lempreinte-environnementale-du-numerique.html",
+   "fr": "Selon l'Arcep, le numérique représentait environ 4 % de l'empreinte carbone de la France en 2022. Dans le monde, il pèse 3 à 4 % des émissions de gaz à effet de serre.",
+   "en": "According to Arcep, digital technology accounted for about 4% of France's carbon footprint in 2022. Worldwide, it represents 3 to 4% of greenhouse gas emissions.",
+   "ar": "حسب هيئة Arcep، شكّل القطاع الرقمي نحو 4% من البصمة الكربونية لفرنسا في عام 2022. وعلى مستوى العالم، يمثل من 3 إلى 4% من انبعاثات الغازات الدفيئة.",
+   "mots": [
+    "empreinte carbone",
+    "co2",
+    "émissions",
+    "pollution numérique",
+    "carbon footprint",
+    "emissions",
+    "البصمة الكربونية",
+    "انبعاثات",
+    "تلوث"
+   ],
+   "questions": {
+    "fr": [
+     "Le numérique pollue combien ?",
+     "empreinte carbone du numérique",
+     "Internet pollue-t-il ?",
+     "part du numérique dans les émissions de CO2",
+     "impact écologique du numérique en France",
+     "Combien de CO2 à cause du numérique ?",
+     "pollution numerique",
+     "empreitne carbone du numerique",
+     "numerique pollue combien",
+     "part du numeique dans les emissions de co2"
+    ],
+    "en": [
+     "How much does digital tech pollute?",
+     "carbon footprint of digital technology",
+     "Does the internet pollute?",
+     "share of digital in CO2 emissions",
+     "environmental impact of digital in France",
+     "How much CO2 from digital?",
+     "digital pollution",
+     "carbon footprint of digital tehnology",
+     "internet pollute",
+     "digital polluion"
+    ],
+    "ar": [
+     "كم يلوث القطاع الرقمي؟",
+     "البصمة الكربونية للرقمي",
+     "هل يلوث الإنترنت؟",
+     "حصة الرقمي من انبعاثات ثاني أكسيد الكربون",
+     "الأثر البيئي للرقمي في فرنسا",
+     "كم من الكربون بسبب الرقمي؟",
+     "التلوث الرقمي",
+     "التولث الرقمي",
+     "حصه الرقمي انبعاثات",
+     "اللوث الرقمي"
+    ]
+   }
+  },
+  {
+   "id": "k32",
+   "source": "RGESN 2024 (citant l'étude ADEME-Arcep), https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/",
+   "fr": "Les terminaux (téléphones, ordinateurs, écrans…) représentent 65 à 92 % de l'empreinte environnementale du numérique, selon l'étude ADEME-Arcep citée par le RGESN. C'est pourquoi cet assistant est conçu pour rester léger et ne pas exiger un appareil récent.",
+   "en": "Devices (phones, computers, screens…) account for 65 to 92% of the environmental footprint of digital technology, according to the ADEME-Arcep study cited by the RGESN. That is why this assistant is designed to stay light and not require a recent device.",
+   "ar": "تمثل الأجهزة (الهواتف والحواسيب والشاشات…) من 65 إلى 92% من البصمة البيئية للرقمي، حسب دراسة ADEME وArcep التي يذكرها مرجع RGESN. لهذا صُمم هذا المساعد ليبقى خفيفا ولا يتطلب جهازا حديثا.",
+   "mots": [
+    "terminaux",
+    "appareils",
+    "fabrication",
+    "téléphone",
+    "devices",
+    "manufacturing",
+    "أجهزة",
+    "تصنيع"
+   ],
+   "questions": {
+    "fr": [
+     "Qu'est-ce qui pollue le plus dans le numérique ?",
+     "Mon téléphone pollue ?",
+     "fabrication des appareils impact",
+     "Faut-il changer de téléphone souvent ?",
+     "les écrans polluent-ils",
+     "terminaux empreinte environnementale",
+     "Pourquoi garder un vieux téléphone ?",
+     "mon tleephone pollue ?",
+     "fabrication appareils impact",
+     "pourquoi garder un vieux teelphone ?"
+    ],
+    "en": [
+     "What pollutes most in digital tech?",
+     "Does my phone pollute?",
+     "impact of making devices",
+     "Should I change phones often?",
+     "do screens pollute",
+     "devices environmental footprint",
+     "Why keep an old phone?",
+     "does my phone pollte?",
+     "should change phones",
+     "what pllutes most in digital tech?"
+    ],
+    "ar": [
+     "ما الذي يلوث أكثر في الرقمي؟",
+     "هل يلوث هاتفي؟",
+     "أثر تصنيع الأجهزة",
+     "هل يجب تغيير الهاتف كثيرا؟",
+     "هل تلوث الشاشات",
+     "البصمة البيئية للأجهزة",
+     "لماذا أحتفظ بهاتف قديم؟",
+     "هل يلوث هاتيف؟",
+     "الذي يلوث اكثر",
+     "هل يجب تغيير الاتف كثيرا؟"
+    ]
+   }
+  },
+  {
+   "id": "k33",
+   "source": "Référentiel général d'écoconception de services numériques (RGESN) — 2024, https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/",
+   "fr": "Le RGESN (Référentiel général d'écoconception de services numériques) est un référentiel français, en version 2 depuis le 28 mai 2024. Son objectif est de réduire la consommation de ressources informatiques et énergétiques des services numériques.",
+   "en": "The RGESN (general eco-design framework for digital services) is a French framework, in version 2 since 28 May 2024. Its goal is to reduce the computing and energy resources used by digital services.",
+   "ar": "مرجع RGESN (المرجع العام للتصميم البيئي للخدمات الرقمية) مرجع فرنسي، في نسخته الثانية منذ 28 مايو 2024. هدفه تقليل استهلاك الخدمات الرقمية للموارد الحاسوبية والطاقة.",
+   "mots": [
+    "rgesn",
+    "écoconception",
+    "sobriété",
+    "référentiel",
+    "eco-design",
+    "sustainable",
+    "التصميم البيئي",
+    "مرجع"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi le RGESN ?",
+     "écoconception numérique",
+     "Comment faire un site écologique ?",
+     "référentiel écoconception",
+     "service numérique sobre",
+     "Comment réduire l'impact d'une appli ?",
+     "eco conception web",
+     "ecoonception numerique",
+     "reduire impact appli",
+     "comment reduire l'imapct d'une appli ?"
+    ],
+    "en": [
+     "What is the RGESN?",
+     "digital eco-design",
+     "How to make an eco-friendly website?",
+     "eco-design guidelines",
+     "sustainable digital service",
+     "How to reduce an app's impact?",
+     "web ecodesign",
+     "digital eco-desgin",
+     "make eco-friendly website",
+     "how to reduce an app's impct?"
+    ],
+    "ar": [
+     "ما هو RGESN؟",
+     "التصميم البيئي الرقمي",
+     "كيف أصنع موقعا صديقا للبيئة؟",
+     "مرجع التصميم البيئي",
+     "خدمة رقمية مقتصدة",
+     "كيف أقلل أثر تطبيق؟",
+     "التصميم البيئي للويب",
+     "اتصميم البييي الرقمي",
+     "اقلل اثر تطبيق؟",
+     "التصيمم البييي للويب"
+    ]
+   }
+  },
+  {
+   "id": "k34",
+   "source": "W3C WAI — Introduction à l'accessibilité du web, https://www.w3.org/WAI/fundamentals/accessibility-intro/fr",
+   "fr": "Selon le W3C, l'accessibilité du web signifie que les sites web, les outils et les technologies sont conçus et développés pour que les personnes en situation de handicap puissent les utiliser.",
+   "en": "According to the W3C, web accessibility means that websites, tools and technologies are designed and developed so that people with disabilities can use them.",
+   "ar": "حسب W3C، تعني إمكانية الوصول إلى الويب أن المواقع والأدوات والتقنيات مصممة ومطورة بحيث يستطيع الأشخاص ذوو الإعاقة استخدامها.",
+   "mots": [
+    "accessibilité",
+    "handicap",
+    "accessible",
+    "accessibility",
+    "disability",
+    "إمكانية الوصول",
+    "إعاقة",
+    "ميسر"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi l'accessibilité numérique ?",
+     "accessibilité web définition",
+     "Un site accessible c'est quoi ?",
+     "Comment rendre un site accessible ?",
+     "handicap et internet",
+     "accessibilite",
+     "Pourquoi l'accessibilité est importante ?",
+     "comment rendre un site accessble ?",
+     "rendre site accessible",
+     "c'est quoi l'accessibiilte numerique ?"
+    ],
+    "en": [
+     "What is digital accessibility?",
+     "web accessibility definition",
+     "What is an accessible website?",
+     "How to make a site accessible?",
+     "disability and the internet",
+     "accesibility",
+     "Why does accessibility matter?",
+     "why does accsesibility matter?",
+     "accessible website",
+     "web accessibiity definition"
+    ],
+    "ar": [
+     "ما هي إمكانية الوصول الرقمي؟",
+     "تعريف إمكانية الوصول إلى الويب",
+     "ما هو الموقع الميسر؟",
+     "كيف أجعل موقعا ميسرا؟",
+     "الإعاقة والإنترنت",
+     "إتاحة الويب",
+     "لماذا إمكانية الوصول مهمة؟",
+     "الاعاقه والناترنت",
+     "امكانيه الوصول مهمه؟",
+     "اتحاه الويب"
+    ]
+   }
+  },
+  {
+   "id": "k35",
+   "source": "W3C WAI — Introduction à l'accessibilité du web, https://www.w3.org/WAI/fundamentals/accessibility-intro/fr",
+   "fr": "L'accessibilité ne profite pas qu'aux personnes handicapées : selon le W3C, elle bénéficie aussi aux personnes sans handicap, comme les personnes âgées ou celles qui ont un handicap temporaire, par exemple un bras cassé.",
+   "en": "Accessibility does not only help people with disabilities: according to the W3C, it also benefits people without disabilities, such as older people or people with a temporary disability, for example a broken arm.",
+   "ar": "لا تفيد إمكانية الوصول ذوي الإعاقة فقط: حسب W3C، تفيد أيضا الأشخاص بدون إعاقة، مثل كبار السن أو من لديهم إعاقة مؤقتة، كذراع مكسورة مثلا.",
+   "mots": [
+    "personnes âgées",
+    "temporaire",
+    "tout le monde",
+    "older people",
+    "temporary",
+    "everyone",
+    "كبار السن",
+    "مؤقتة",
+    "الجميع"
+   ],
+   "questions": {
+    "fr": [
+     "L'accessibilité c'est seulement pour les handicapés ?",
+     "Qui profite de l'accessibilité ?",
+     "accessibilité personnes âgées",
+     "Pourquoi l'accessibilité aide tout le monde ?",
+     "handicap temporaire",
+     "à qui sert l'accessibilité",
+     "Je ne suis pas handicapé, ça me concerne ?",
+     "pourquoi l'acecssibilite aide tout le monde ?",
+     "qui profite accessibilite",
+     "pourquoi l'accessiilite aide tout le monde ?"
+    ],
+    "en": [
+     "Is accessibility only for disabled people?",
+     "Who benefits from accessibility?",
+     "accessibility for older people",
+     "Why does accessibility help everyone?",
+     "temporary disability",
+     "who is accessibility for",
+     "I'm not disabled, does it concern me?",
+     "is accessibliity only for disabled people?",
+     "who benefits from",
+     "temporary dsability"
+    ],
+    "ar": [
+     "هل إمكانية الوصول فقط لذوي الإعاقة؟",
+     "من يستفيد من إمكانية الوصول؟",
+     "إمكانية الوصول لكبار السن",
+     "لماذا تساعد إمكانية الوصول الجميع؟",
+     "إعاقة مؤقتة",
+     "لمن إمكانية الوصول",
+     "لست معاقا، هل يهمني ذلك؟",
+     "لست معقا، هل يهمني ذلك؟",
+     "لست معاقا، يهمني",
+     "لمن اكمانيه الوصول"
+    ]
+   }
+  },
+  {
+   "id": "k36",
+   "source": "NV Access — About NVDA, https://www.nvaccess.org/about-nvda/",
+   "fr": "Un lecteur d'écran lit à voix haute ce qui est affiché. NVDA est un lecteur d'écran gratuit et open source pour Windows, qui permet aux personnes aveugles et malvoyantes d'utiliser l'ordinateur. Dans cet assistant, chaque bouton a une étiquette lisible par les lecteurs d'écran.",
+   "en": "A screen reader reads aloud what is on the screen. NVDA is a free, open source screen reader for Windows that lets blind and vision-impaired people use a computer. In this assistant, every button has a label that screen readers can read.",
+   "ar": "قارئ الشاشة يقرأ بصوت عال ما يظهر على الشاشة. NVDA قارئ شاشة مجاني ومفتوح المصدر لنظام ويندوز، يتيح للمكفوفين وضعاف البصر استخدام الحاسوب. في هذا المساعد، لكل زر تسمية يقرؤها قارئ الشاشة.",
+   "mots": [
+    "lecteur d'écran",
+    "nvda",
+    "aveugle",
+    "malvoyant",
+    "screen reader",
+    "blind",
+    "قارئ الشاشة",
+    "كفيف",
+    "ضعاف البصر"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi un lecteur d'écran ?",
+     "Je suis aveugle, je peux utiliser l'appli ?",
+     "NVDA c'est quoi",
+     "logiciel pour malvoyants gratuit",
+     "lecteur d'ecran gratuit",
+     "Comment un aveugle utilise un ordinateur ?",
+     "Ça marche avec un lecteur d'écran ?",
+     "nvda c'set quoi",
+     "ca marche avec",
+     "leceur d'ecran gratuit"
+    ],
+    "en": [
+     "What is a screen reader?",
+     "I'm blind, can I use the app?",
+     "what is NVDA",
+     "free software for visually impaired people",
+     "free screen reader",
+     "How does a blind person use a computer?",
+     "Does it work with a screen reader?",
+     "free sofwtare for visually impaired people",
+     "free software for",
+     "free sofware for visually impaired people"
+    ],
+    "ar": [
+     "ما هو قارئ الشاشة؟",
+     "أنا كفيف، هل يمكنني استخدام التطبيق؟",
+     "ما هو NVDA",
+     "برنامج مجاني لضعاف البصر",
+     "قارئ شاشة مجاني",
+     "كيف يستخدم الكفيف الحاسوب؟",
+     "هل يعمل مع قارئ الشاشة؟",
+     "برامج مجاني لضعاف البصر",
+     "انا كفيف، يمكنني",
+     "انا كفيف، هل يمكنني استخدام التطيق؟"
+    ]
+   }
+  },
+  {
+   "id": "k37",
+   "source": "OMS — Handicap (aide-mémoire), https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+   "fr": "Selon l'Organisation mondiale de la santé, environ 1,3 milliard de personnes vivent avec un handicap important, soit 16 % de la population mondiale, ou 1 personne sur 6.",
+   "en": "According to the World Health Organization, an estimated 1.3 billion people experience significant disability, that is 16% of the world's population, or 1 in 6 people.",
+   "ar": "حسب منظمة الصحة العالمية، يعيش نحو 1.3 مليار شخص مع إعاقة كبيرة، أي 16% من سكان العالم، أو شخص من كل 6 أشخاص.",
+   "mots": [
+    "handicapés",
+    "oms",
+    "statistiques",
+    "1,3 milliard",
+    "disabled",
+    "who",
+    "statistics",
+    "ذوو الإعاقة",
+    "منظمة الصحة العالمية",
+    "إحصائيات"
+   ],
+   "questions": {
+    "fr": [
+     "Combien de personnes handicapées dans le monde ?",
+     "nombre de handicapés",
+     "pourcentage de personnes en situation de handicap",
+     "Le handicap concerne combien de gens ?",
+     "statistiques handicap OMS",
+     "1 personne sur 6 handicapée ?",
+     "combien d'handicapes",
+     "combien de personnes handciapees dans le monde ?",
+     "combien handicapes",
+     "combien de personnes handiacpees dans le monde ?"
+    ],
+    "en": [
+     "How many people have a disability worldwide?",
+     "number of disabled people",
+     "percentage of people with disabilities",
+     "How many people does disability affect?",
+     "WHO disability statistics",
+     "is 1 in 6 people disabled?",
+     "how many disabled ppl",
+     "how many people have a dsability worldwide?",
+     "1 in 6",
+     "how many people have a disaility worldwide?"
+    ],
+    "ar": [
+     "كم عدد ذوي الإعاقة في العالم؟",
+     "عدد المعاقين",
+     "نسبة الأشخاص ذوي الإعاقة",
+     "كم شخصا تمسه الإعاقة؟",
+     "إحصائيات الإعاقة منظمة الصحة",
+     "هل شخص من كل 6 معاق؟",
+     "كم معاق في العالم",
+     "كم شخصا تمسه الاعقه؟",
+     "نسبه الاشخاص ذوي",
+     "نسبه الاشاخص ذوي الاعاقه"
+    ]
+   }
+  },
+  {
+   "id": "k38",
+   "source": "W3C — Understanding WCAG 2.2, critères 2.5.8 et 2.5.5, https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+   "fr": "Les règles WCAG 2.2 demandent des zones cliquables d'au moins 24 × 24 pixels CSS (critère 2.5.8, niveau AA), et d'au moins 44 × 44 pixels pour le niveau renforcé (critère 2.5.5). Les boutons de cet assistant font au moins 44 pixels.",
+   "en": "The WCAG 2.2 guidelines require clickable targets of at least 24 × 24 CSS pixels (criterion 2.5.8, level AA), and at least 44 × 44 pixels for the enhanced level (criterion 2.5.5). This assistant's buttons are at least 44 pixels.",
+   "ar": "تشترط إرشادات WCAG 2.2 أن تكون مساحات النقر 24 × 24 بكسل CSS على الأقل (المعيار 2.5.8، المستوى AA)، و44 × 44 بكسل على الأقل للمستوى المعزز (المعيار 2.5.5). أزرار هذا المساعد لا تقل عن 44 بكسل.",
+   "mots": [
+    "taille des boutons",
+    "cible",
+    "pixels",
+    "doigts",
+    "tactile",
+    "button size",
+    "target",
+    "touch",
+    "حجم الأزرار",
+    "بكسل",
+    "اللمس"
+   ],
+   "questions": {
+    "fr": [
+     "Pourquoi les boutons sont si gros ?",
+     "taille minimale d'un bouton",
+     "Quelle taille pour un bouton accessible ?",
+     "j'ai des gros doigts, les boutons sont petits",
+     "WCAG taille des cibles",
+     "44 pixels pourquoi",
+     "boutons faciles à toucher",
+     "j'ai des gros doigst, les boutons sont petits",
+     "j ai gros",
+     "botuons faciles a toucher"
+    ],
+    "en": [
+     "Why are the buttons so big?",
+     "minimum button size",
+     "What size for an accessible button?",
+     "I have big fingers, the buttons are small",
+     "WCAG target size",
+     "why 44 pixels",
+     "buttons easy to tap",
+     "wcag taregt size",
+     "buttons easy tap",
+     "butons easy to tap"
+    ],
+    "ar": [
+     "لماذا الأزرار كبيرة؟",
+     "الحجم الأدنى للزر",
+     "ما حجم الزر الميسر؟",
+     "أصابعي كبيرة والأزرار صغيرة",
+     "حجم الأهداف في WCAG",
+     "لماذا 44 بكسل",
+     "أزرار سهلة اللمس",
+     "ازار سهله اللمس",
+     "حجم الزر الميسر؟",
+     "لماذا الازارر كبيره؟"
+    ]
+   }
+  },
+  {
+   "id": "k39",
+   "source": "W3C — WCAG 2.2, critère 1.1.1 Contenu non textuel, https://www.w3.org/TR/WCAG22/",
+   "fr": "Selon les règles WCAG 2.2 (critère 1.1.1), tout contenu non textuel présenté à l'utilisateur, comme une image, doit avoir une alternative textuelle qui remplit la même fonction. Les lecteurs d'écran lisent ce texte à la place de l'image.",
+   "en": "According to WCAG 2.2 (criterion 1.1.1), all non-text content presented to the user, such as an image, must have a text alternative that serves the same purpose. Screen readers read this text instead of the image.",
+   "ar": "حسب إرشادات WCAG 2.2 (المعيار 1.1.1)، يجب أن يكون لكل محتوى غير نصي يُعرض على المستخدم، كالصورة، بديل نصي يؤدي الغرض نفسه. تقرأ برامج قراءة الشاشة هذا النص بدلا من الصورة.",
+   "mots": [
+    "texte alternatif",
+    "alt",
+    "image",
+    "description",
+    "alt text",
+    "picture",
+    "نص بديل",
+    "صورة",
+    "وصف"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi un texte alternatif ?",
+     "attribut alt image",
+     "Comment rendre une image accessible ?",
+     "décrire les images pour les aveugles",
+     "alt text",
+     "Pourquoi décrire une image ?",
+     "texte alternatif obligatoire ?",
+     "c'est quoi un texte alteratif ?",
+     "decrire images pour",
+     "comment rendre une image accessile ?"
+    ],
+    "en": [
+     "What is alt text?",
+     "image alt attribute",
+     "How to make an image accessible?",
+     "describe images for blind people",
+     "alternative text",
+     "Why describe an image?",
+     "is alt text required?",
+     "descibe images for blind people",
+     "alt text",
+     "altrnative text"
+    ],
+    "ar": [
+     "ما هو النص البديل؟",
+     "سمة alt للصورة",
+     "كيف أجعل الصورة ميسرة؟",
+     "وصف الصور للمكفوفين",
+     "النص البديل للصور",
+     "لماذا نصف الصورة؟",
+     "هل النص البديل إجباري؟",
+     "لماذا نصف الصوهر؟",
+     "النص البديل؟",
+     "سمه alt لصلوره"
+    ]
+   }
+  },
+  {
+   "id": "k40",
+   "source": "UNESCO — Literacy, https://www.unesco.org/en/literacy",
+   "fr": "Selon l'UNESCO, 739 millions d'adultes ne savent toujours pas lire et écrire, et deux tiers d'entre eux sont des femmes. C'est pour cela que l'assistant peut lire ses réponses à voix haute.",
+   "en": "According to UNESCO, 739 million adults still cannot read and write, and two thirds of them are women. That is why the assistant can read its answers aloud.",
+   "ar": "حسب اليونسكو، لا يزال 739 مليون بالغ لا يعرفون القراءة والكتابة، وثلثاهم من النساء. لهذا يستطيع المساعد قراءة إجاباته بصوت عال.",
+   "mots": [
+    "analphabétisme",
+    "illettrisme",
+    "alphabétisation",
+    "lire et écrire",
+    "literacy",
+    "illiteracy",
+    "الأمية",
+    "محو الأمية",
+    "القراءة والكتابة"
+   ],
+   "questions": {
+    "fr": [
+     "Combien de personnes ne savent pas lire ?",
+     "analphabétisme dans le monde",
+     "illettrisme chiffres",
+     "femmes analphabètes",
+     "taux d'alphabétisation",
+     "nombre d'analphabetes",
+     "analhabetisme dans le monde",
+     "analphabetisme dans monde",
+     "aanlphabetisme dans le monde",
+     "combien de pesonnes ne savent pas lire ?"
+    ],
+    "en": [
+     "How many people can't read?",
+     "illiteracy in the world",
+     "illiteracy figures",
+     "illiterate women",
+     "literacy rate",
+     "number of illiterate adults",
+     "ltieracy rate",
+     "many people t",
+     "lietracy rate",
+     "illitercay figures"
+    ],
+    "ar": [
+     "كم عدد الذين لا يعرفون القراءة؟",
+     "الأمية في العالم",
+     "أرقام الأمية",
+     "النساء الأميات",
+     "نسبة محو الأمية",
+     "عدد الأميين",
+     "النساء الايمات",
+     "الاميه العالم",
+     "ارقام الميه",
+     "المايه في العالم"
+    ]
+   }
+  },
+  {
+   "id": "k41",
+   "source": "UIT — Facts and Figures 2024 : The gender digital divide, https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-the-gender-digital-divide/",
+   "fr": "Selon l'UIT, en 2024, 70 % des hommes utilisent Internet dans le monde, contre 65 % des femmes. L'écart se réduit : l'indice de parité est passé de 0,91 en 2019 à 0,94 en 2024.",
+   "en": "According to the ITU, in 2024, 70% of men worldwide use the Internet, compared with 65% of women. The gap is narrowing: the parity score rose from 0.91 in 2019 to 0.94 in 2024.",
+   "ar": "حسب الاتحاد الدولي للاتصالات، في عام 2024 يستخدم 70% من الرجال في العالم الإنترنت، مقابل 65% من النساء. الفجوة تتقلص: ارتفع مؤشر التكافؤ من 0.91 في 2019 إلى 0.94 في 2024.",
+   "mots": [
+    "femmes",
+    "hommes",
+    "genre",
+    "parité",
+    "women",
+    "men",
+    "gender",
+    "النساء",
+    "الرجال",
+    "المساواة"
+   ],
+   "questions": {
+    "fr": [
+     "Les femmes utilisent-elles moins Internet ?",
+     "fracture numérique hommes femmes",
+     "égalité femmes numérique",
+     "combien de femmes en ligne",
+     "écart de genre internet",
+     "parité numérique",
+     "femmes et internet chiffres",
+     "parite nmerique",
+     "ecart genre internet",
+     "femmes et itnernet chiffres"
+    ],
+    "en": [
+     "Do women use the Internet less?",
+     "gender digital divide",
+     "women and digital equality",
+     "how many women are online",
+     "internet gender gap",
+     "digital gender parity",
+     "women and internet figures",
+     "how many women are onlnie",
+     "women and internet",
+     "diigtal gender parity"
+    ],
+    "ar": [
+     "هل تستخدم النساء الإنترنت أقل؟",
+     "الفجوة الرقمية بين الرجال والنساء",
+     "المساواة الرقمية للنساء",
+     "كم امرأة تستخدم الإنترنت",
+     "الفجوة بين الجنسين في الإنترنت",
+     "التكافؤ الرقمي",
+     "أرقام النساء والإنترنت",
+     "هل تستخدم النساء االنترنت اقل؟",
+     "تستخدم النساء الانترنت",
+     "الساواه الرقميه للنساء"
+    ]
+   }
+  },
+  {
+   "id": "k42",
+   "source": "UIT — Facts and Figures 2024 : Internet use in urban and rural areas, https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use-in-urban-and-rural-areas/",
+   "fr": "Selon l'UIT, en 2024, 83 % des habitants des villes utilisent Internet, contre 48 % des habitants des zones rurales, soit moins de la moitié.",
+   "en": "According to the ITU, in 2024, 83% of urban dwellers use the Internet, compared with 48% of the rural population, less than half.",
+   "ar": "حسب الاتحاد الدولي للاتصالات، في عام 2024 يستخدم 83% من سكان المدن الإنترنت، مقابل 48% من سكان الأرياف، أي أقل من النصف.",
+   "mots": [
+    "rural",
+    "campagne",
+    "ville",
+    "village",
+    "urbain",
+    "countryside",
+    "city",
+    "urban",
+    "الريف",
+    "المدينة",
+    "القرى"
+   ],
+   "questions": {
+    "fr": [
+     "Internet à la campagne",
+     "différence ville campagne internet",
+     "zones rurales connexion",
+     "combien de ruraux en ligne",
+     "pourquoi internet manque dans les villages",
+     "fracture territoriale",
+     "internet en brousse",
+     "differnce ville campagne internet",
+     "internet manque dans",
+     "interet a la campagne"
+    ],
+    "en": [
+     "Internet in the countryside",
+     "city vs countryside internet",
+     "rural areas connection",
+     "how many rural people are online",
+     "why villages lack internet",
+     "urban rural divide",
+     "internet in remote areas",
+     "why vilages lack internet",
+     "many rural people",
+     "urban rural dvide"
+    ],
+    "ar": [
+     "الإنترنت في الريف",
+     "الفرق بين المدينة والريف في الإنترنت",
+     "الاتصال في المناطق الريفية",
+     "كم من سكان الريف متصلون",
+     "لماذا تفتقر القرى إلى الإنترنت",
+     "الفجوة بين المدن والأرياف",
+     "الإنترنت في البادية",
+     "لماذا تفتقر القري الي اانترنت",
+     "الفرق بين المدينه",
+     "الفجوه بين المدن والارايف"
+    ]
+   }
+  },
+  {
+   "id": "k43",
+   "source": "UIT — Facts and Figures 2024 : Mobile network coverage, https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-mobile-network-coverage/",
+   "fr": "Selon l'UIT, en 2024, un réseau mobile 3G ou mieux est disponible pour 96 % de la population mondiale, et la 4G pour 92 %.",
+   "en": "According to the ITU, in 2024, a 3G or better mobile network is available to 96% of the world's population, and 4G to 92%.",
+   "ar": "حسب الاتحاد الدولي للاتصالات، في عام 2024 تتوفر شبكة جوال من الجيل الثالث أو أفضل لـ96% من سكان العالم، والجيل الرابع لـ92%.",
+   "mots": [
+    "couverture",
+    "3g",
+    "4g",
+    "réseau mobile",
+    "antenne",
+    "coverage",
+    "mobile network",
+    "التغطية",
+    "الجيل الرابع",
+    "شبكة الجوال"
+   ],
+   "questions": {
+    "fr": [
+     "Quelle part du monde a la 4G ?",
+     "couverture réseau mobile",
+     "Y a-t-il de la 3G partout ?",
+     "combien de personnes couvertes par la 4G",
+     "réseau mobile dans le monde",
+     "couverture 4g monde",
+     "zones sans réseau",
+     "zones sans reeau",
+     "y a-t-il 3g",
+     "covuerture 4g monde"
+    ],
+    "en": [
+     "What share of the world has 4G?",
+     "mobile network coverage",
+     "Is there 3G everywhere?",
+     "how many people are covered by 4G",
+     "mobile network worldwide",
+     "4g coverage world",
+     "areas without network",
+     "mobile network covergae",
+     "share world has",
+     "what shrae of the world has 4g?"
+    ],
+    "ar": [
+     "ما نسبة العالم التي لديها الجيل الرابع؟",
+     "تغطية شبكة الجوال",
+     "هل يوجد الجيل الثالث في كل مكان؟",
+     "كم شخصا تغطيهم شبكة الجيل الرابع",
+     "شبكة الجوال في العالم",
+     "تغطية 4G في العالم",
+     "مناطق بدون شبكة",
+     "كم شخصا تطيهم شبكه الجيل الرابع",
+     "نسبه العالم التي",
+     "ما نسبه العالم التي لديها الجيل ارابع؟"
+    ]
+   }
+  },
+  {
+   "id": "k44",
+   "source": "UIT — Facts and Figures 2024 : Affordability of ICT services, https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-affordability-of-ict-services/",
+   "fr": "Selon l'UIT, l'accès haut débit est jugé abordable s'il coûte moins de 2 % du revenu national brut mensuel par habitant. Sur les 208 économies étudiées, 140 atteignent cet objectif.",
+   "en": "According to the ITU, broadband access is considered affordable if it costs less than 2% of monthly gross national income per capita. Of the 208 economies with data, 140 meet this target.",
+   "ar": "حسب الاتحاد الدولي للاتصالات، يعتبر الإنترنت عالي السرعة في المتناول إذا كلف أقل من 2% من الدخل القومي الإجمالي الشهري للفرد. من بين 208 اقتصادات تتوفر بياناتها، يحقق 140 منها هذا الهدف.",
+   "mots": [
+    "abordable",
+    "prix",
+    "cher",
+    "revenu",
+    "affordable",
+    "expensive",
+    "income",
+    "في المتناول",
+    "غال",
+    "الدخل"
+   ],
+   "questions": {
+    "fr": [
+     "Internet est-il trop cher ?",
+     "prix d'internet dans le monde",
+     "c'est quoi un internet abordable",
+     "objectif 2 % du revenu",
+     "coût de la connexion dans le monde",
+     "combien de pays ont internet pas cher",
+     "accessibilite financiere internet",
+     "inetrnet est-il trop cher ?",
+     "internet abordable",
+     "c'est quoi un internet abrdable"
+    ],
+    "en": [
+     "Is the Internet too expensive?",
+     "price of internet worldwide",
+     "what is affordable internet",
+     "2% of income target",
+     "cost of connection worldwide",
+     "how many countries have cheap internet",
+     "internet affordability",
+     "is the internet too expensve?",
+     "cost connection worldwide",
+     "is the internet too expesive?"
+    ],
+    "ar": [
+     "هل الإنترنت غال جدا؟",
+     "سعر الإنترنت في العالم",
+     "ما هو الإنترنت الميسور",
+     "هدف 2% من الدخل",
+     "تكلفة الاتصال في العالم",
+     "كم دولة لديها إنترنت رخيص",
+     "القدرة على تحمل تكلفة الإنترنت",
+     "كم دوله لديها انتنرت رخيص",
+     "الانترنت الميسور",
+     "القدره علي تحمل تكلفه الانرنت"
+    ]
+   }
+  },
+  {
+   "id": "k45",
+   "source": "UIT — Facts and Figures 2024 : Internet use, https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/",
+   "fr": "Selon l'UIT, 5,5 milliards de personnes utilisent Internet en 2024, soit 68 % de la population mondiale ; 2,6 milliards restent hors ligne. En Afrique, 38 % des habitants l'utilisent, et dans les pays à faible revenu, 27 %.",
+   "en": "According to the ITU, 5.5 billion people use the Internet in 2024, that is 68% of the world's population; 2.6 billion remain offline. In Africa 38% of people use it, and in low-income countries 27%.",
+   "ar": "حسب الاتحاد الدولي للاتصالات، يستخدم 5.5 مليار شخص الإنترنت في عام 2024، أي 68% من سكان العالم، ويبقى 2.6 مليار بدون اتصال. في أفريقيا يستخدمه 38% من السكان، وفي البلدان منخفضة الدخل 27%.",
+   "mots": [
+    "internautes",
+    "afrique",
+    "utilisateurs",
+    "milliards",
+    "users",
+    "africa",
+    "billion",
+    "مستخدمو الإنترنت",
+    "أفريقيا",
+    "مليار"
+   ],
+   "questions": {
+    "fr": [
+     "Combien de personnes utilisent Internet ?",
+     "internet en Afrique",
+     "pourcentage de la population connectée",
+     "combien d'internautes dans le monde",
+     "pays pauvres et internet",
+     "taux de connexion afrique",
+     "nombre d'utilisateurs internet 2024",
+     "Combien de gens n'ont pas Internet ?",
+     "combien de peronnes utilisent internet ?",
+     "taux connexion afrique"
+    ],
+    "en": [
+     "How many people use the Internet?",
+     "internet in Africa",
+     "percentage of people online",
+     "how many internet users in the world",
+     "poor countries and internet",
+     "africa connection rate",
+     "number of internet users 2024",
+     "How many people are still offline?",
+     "poor countres and internet",
+     "many people use"
+    ],
+    "ar": [
+     "كم شخصا يستخدم الإنترنت؟",
+     "الإنترنت في أفريقيا",
+     "نسبة السكان المتصلين",
+     "كم عدد مستخدمي الإنترنت في العالم",
+     "البلدان الفقيرة والإنترنت",
+     "نسبة الاتصال في أفريقيا",
+     "عدد مستخدمي الإنترنت 2024",
+     "كم شخصا ليس لديه إنترنت؟",
+     "عدد مستخدمي الانرنت 2024",
+     "نسبه الاتصال افريقيا"
+    ]
+   }
+  },
+  {
+   "id": "k46",
+   "source": "CNIL — Donnée personnelle, https://www.cnil.fr/fr/definition/donnee-personnelle",
+   "fr": "Selon la CNIL, une donnée personnelle est toute information se rapportant à une personne physique identifiée ou identifiable. Cet assistant n'en collecte aucune.",
+   "en": "According to the CNIL, personal data is any information relating to an identified or identifiable natural person. This assistant collects none.",
+   "ar": "حسب اللجنة الفرنسية للمعلوماتية والحريات (CNIL)، المعطى الشخصي هو كل معلومة تتعلق بشخص طبيعي محدد الهوية أو يمكن تحديد هويته. لا يجمع هذا المساعد أي معطى منها.",
+   "mots": [
+    "donnée personnelle",
+    "information personnelle",
+    "identifier",
+    "personal data",
+    "identify",
+    "معطى شخصي",
+    "معلومات شخصية"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi une donnée personnelle ?",
+     "définition données personnelles",
+     "mon numéro est une donnée personnelle ?",
+     "Qu'est-ce qu'une info personnelle ?",
+     "donnees perso",
+     "exemples de données personnelles",
+     "mon nom c'est une donnée personnelle ?",
+     "mon nom c'est une donnee personelle ?",
+     "exemples donnees personnelles",
+     "mon numero est une donnee persnnelle ?"
+    ],
+    "en": [
+     "What is personal data?",
+     "personal data definition",
+     "is my phone number personal data?",
+     "What counts as personal information?",
+     "personal info",
+     "examples of personal data",
+     "is my name personal data?",
+     "is my name perosnal data?",
+     "name personal data",
+     "personal data deifnition"
+    ],
+    "ar": [
+     "ما هي المعطيات الشخصية؟",
+     "تعريف البيانات الشخصية",
+     "هل رقم هاتفي معطى شخصي؟",
+     "ما هي المعلومات الشخصية؟",
+     "بيانات شخصية",
+     "أمثلة على البيانات الشخصية",
+     "هل اسمي معطى شخصي؟",
+     "ما هي امعطيات الشخصيه؟",
+     "رقم هاتفي معطي",
+     "بيناات شخصيه"
+    ]
+   }
+  },
+  {
+   "id": "k47",
+   "source": "CNIL — RGPD, chapitre III : droits de la personne concernée, https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3",
+   "fr": "Le RGPD vous donne notamment le droit d'accès (article 15) : obtenir la confirmation que des données vous concernant sont traitées, et y accéder. Il donne aussi le droit à l'effacement, ou « droit à l'oubli » (article 17).",
+   "en": "The GDPR gives you, among others, the right of access (Article 15): to get confirmation that data about you is being processed, and to access it. It also gives the right to erasure, or “right to be forgotten” (Article 17).",
+   "ar": "يمنحك النظام الأوروبي لحماية البيانات (RGPD) خصوصا حق الاطلاع (المادة 15): الحصول على تأكيد بأن بيانات تخصك تتم معالجتها، والوصول إليها. ويمنح أيضا الحق في المحو أو «الحق في النسيان» (المادة 17).",
+   "mots": [
+    "rgpd",
+    "droit à l'oubli",
+    "effacement",
+    "droit d'accès",
+    "gdpr",
+    "erasure",
+    "right of access",
+    "حق النسيان",
+    "المحو",
+    "حق الاطلاع"
+   ],
+   "questions": {
+    "fr": [
+     "Comment faire supprimer mes données ?",
+     "droit à l'oubli",
+     "droit d'accès RGPD",
+     "Quels sont mes droits sur mes données ?",
+     "article 17 rgpd",
+     "Comment savoir ce qu'une entreprise sait sur moi ?",
+     "effacer mes infos d'un site",
+     "comment savoir ce qu'une etreprise sait sur moi ?",
+     "faire supprimer donnees",
+     "quels sont mes droits sur mes donnes ?"
+    ],
+    "en": [
+     "How do I get my data deleted?",
+     "right to be forgotten",
+     "GDPR right of access",
+     "What are my rights over my data?",
+     "gdpr article 17",
+     "How do I know what a company knows about me?",
+     "erase my info from a website",
+     "gdpr right of accss",
+     "erase info from",
+     "gdpr right of accses"
+    ],
+    "ar": [
+     "كيف أحذف بياناتي؟",
+     "الحق في النسيان",
+     "حق الاطلاع في RGPD",
+     "ما هي حقوقي على بياناتي؟",
+     "المادة 17 من RGPD",
+     "كيف أعرف ما تعرفه شركة عني؟",
+     "محو معلوماتي من موقع",
+     "حق الاطاع في rgpd",
+     "الحق النسيان",
+     "كيف اعرف ما تعفه شركه عني؟"
+    ]
+   }
+  },
+  {
+   "id": "k48",
+   "source": "CNIL — Mots de passe : recommandations pour maîtriser sa sécurité, https://www.cnil.fr/fr/mots-de-passe-des-recommandations-de-securite-minimales-pour-les-entreprises-et-les-particuliers",
+   "fr": "La CNIL ne fixe pas une longueur unique : elle demande une complexité suffisante. Par exemple, un mot de passe de 12 caractères mêlant majuscules, minuscules, chiffres et caractères spéciaux, ou une phrase de passe d'au moins 7 mots.",
+   "en": "The CNIL does not set a single length: it asks for enough complexity. For example, a 12-character password mixing upper case, lower case, digits and special characters, or a passphrase of at least 7 words.",
+   "ar": "لا تحدد CNIL طولا واحدا: بل تطلب تعقيدا كافيا. مثلا، كلمة سر من 12 حرفا تمزج الأحرف الكبيرة والصغيرة والأرقام والرموز الخاصة، أو عبارة سر من 7 كلمات على الأقل.",
+   "mots": [
+    "mot de passe fort",
+    "sécurisé",
+    "caractères",
+    "phrase de passe",
+    "strong password",
+    "passphrase",
+    "كلمة سر قوية",
+    "رموز"
+   ],
+   "questions": {
+    "fr": [
+     "Comment faire un bon mot de passe ?",
+     "mot de passe sécurisé",
+     "combien de caractères pour un mot de passe",
+     "mot de passe fort exemple",
+     "phrase de passe",
+     "Mon mot de passe est-il assez solide ?",
+     "recommandations cnil mot de passe",
+     "mot de passe fort eexmple",
+     "faire bon mot",
+     "pharse de passe"
+    ],
+    "en": [
+     "How do I make a good password?",
+     "secure password",
+     "how many characters for a password",
+     "strong password example",
+     "passphrase",
+     "Is my password strong enough?",
+     "password recommendations",
+     "how do i make a good psasword?",
+     "many characters for",
+     "strong pasword example"
+    ],
+    "ar": [
+     "كيف أصنع كلمة سر جيدة؟",
+     "كلمة سر آمنة",
+     "كم حرفا لكلمة السر",
+     "مثال على كلمة سر قوية",
+     "عبارة سر",
+     "هل كلمة السر الخاصة بي قوية بما يكفي؟",
+     "توصيات كلمة السر",
+     "كيف اصنع كلمه سر جيه؟",
+     "كم حرفا لكلمه",
+     "عبراه سر"
+    ]
+   }
+  },
+  {
+   "id": "k49",
+   "source": "Cybermalveillance.gouv.fr — Les 10 mesures essentielles pour votre cybersécurité, https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/10-mesures-essentielles-assurer-securite-numerique",
+   "fr": "Cybermalveillance.gouv.fr recommande d'appliquer les mises à jour de sécurité sur tous vos appareils : ordinateurs, tablettes, téléphones. Ne les repoussez pas.",
+   "en": "Cybermalveillance.gouv.fr recommends applying security updates on all your devices: computers, tablets, phones. Do not postpone them.",
+   "ar": "توصي منصة Cybermalveillance.gouv.fr بتطبيق التحديثات الأمنية على جميع أجهزتك: الحواسيب والأجهزة اللوحية والهواتف. لا تؤجلها.",
+   "mots": [
+    "mise à jour de sécurité",
+    "faille",
+    "système",
+    "security update",
+    "patch",
+    "تحديث أمني",
+    "ثغرة"
+   ],
+   "questions": {
+    "fr": [
+     "Faut-il faire les mises à jour de sécurité ?",
+     "mise à jour de sécurité",
+     "pourquoi mettre à jour mon téléphone",
+     "mises a jour du systeme obligatoires ?",
+     "Mon téléphone n'est pas à jour, c'est grave ?",
+     "les mises à jour de sécurité servent à quoi",
+     "mettre à jour windows",
+     "mise a jour de seucrite",
+     "mettre jour telephone",
+     "faut-il faire les mises a jour de secruite ?"
+    ],
+    "en": [
+     "Should I install security updates?",
+     "security update",
+     "why update my phone",
+     "are system updates mandatory?",
+     "My phone isn't up to date, is it bad?",
+     "what are security updates for",
+     "update windows",
+     "what are scurity updates for",
+     "update phone",
+     "my phne isn't up to date, is it bad?"
+    ],
+    "ar": [
+     "هل يجب تثبيت التحديثات الأمنية؟",
+     "التحديث الأمني",
+     "لماذا أحدث هاتفي",
+     "هل تحديثات النظام إجبارية؟",
+     "هاتفي غير محدث، هل هذا خطير؟",
+     "ما فائدة التحديثات الأمنية",
+     "تحديث ويندوز",
+     "هل يجب تثبيت الحتديثات الامنيه؟",
+     "تحديثات النظام اجباريه؟",
+     "هل يجب تثبيت اتلحديثات الامنيه؟"
+    ]
+   }
+  },
+  {
+   "id": "k50",
+   "source": "Cybermalveillance.gouv.fr — Les 10 mesures essentielles pour votre cybersécurité, https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/10-mesures-essentielles-assurer-securite-numerique",
+   "fr": "Sur un Wi-Fi public, restez prudent. Cybermalveillance.gouv.fr conseille de privilégier la connexion de votre abonnement téléphonique (3G ou 4G) aux réseaux Wi-Fi publics.",
+   "en": "On public Wi-Fi, be careful. Cybermalveillance.gouv.fr advises using your phone plan's connection (3G or 4G) rather than public Wi-Fi networks.",
+   "ar": "كن حذرا على شبكات الواي فاي العامة. تنصح منصة Cybermalveillance.gouv.fr بتفضيل اتصال اشتراك هاتفك (الجيل الثالث أو الرابع) على شبكات الواي فاي العامة.",
+   "mots": [
+    "wifi public",
+    "wi-fi gratuit",
+    "café",
+    "aéroport",
+    "public wifi",
+    "free wifi",
+    "airport",
+    "واي فاي عام",
+    "مقهى",
+    "مطار"
+   ],
+   "questions": {
+    "fr": [
+     "Le wifi public est-il dangereux ?",
+     "wifi gratuit sécurité",
+     "se connecter au wifi d'un café",
+     "wifi de l'aéroport risques",
+     "Puis-je faire ma banque sur le wifi public ?",
+     "wifi public ou 4g",
+     "réseau wifi ouvert danger",
+     "pus-je faire ma banque sur le wifi public ?",
+     "puis-je faire banque",
+     "pis-je faire ma banque sur le wifi public ?"
+    ],
+    "en": [
+     "Is public wifi dangerous?",
+     "free wifi security",
+     "connecting to cafe wifi",
+     "airport wifi risks",
+     "Can I do banking on public wifi?",
+     "public wifi or 4g",
+     "open wifi danger",
+     "is public wifi dangeruos?",
+     "public wifi dangerous",
+     "free wifi seurity"
+    ],
+    "ar": [
+     "هل الواي فاي العام خطير؟",
+     "أمان الواي فاي المجاني",
+     "الاتصال بواي فاي المقهى",
+     "مخاطر واي فاي المطار",
+     "هل يمكنني استعمال البنك على واي فاي عام؟",
+     "واي فاي عام أم 4G",
+     "خطر الشبكة المفتوحة",
+     "امان الواي فاي الجاني",
+     "الاتصال بواي فاي",
+     "هل اواي فاي العام خطير؟"
+    ]
+   }
+  },
+  {
+   "id": "k51",
+   "source": "Cybermalveillance.gouv.fr — Les 10 mesures essentielles pour votre cybersécurité, https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/10-mesures-essentielles-assurer-securite-numerique",
+   "fr": "Sauvegardez régulièrement les données de vos ordinateurs, téléphones et tablettes, et gardez toujours une copie de vos sauvegardes sur un support externe, comme une clé USB ou un disque dur.",
+   "en": "Regularly back up the data on your computers, phones and tablets, and always keep a copy of your backups on an external medium, such as a USB stick or a hard drive.",
+   "ar": "احفظ نسخا احتياطية من بيانات حواسيبك وهواتفك وأجهزتك اللوحية بانتظام، واحتفظ دائما بنسخة من نسخك الاحتياطية على وسيط خارجي، مثل مفتاح USB أو قرص صلب.",
+   "mots": [
+    "sauvegarde",
+    "backup",
+    "copie",
+    "disque externe",
+    "clé usb",
+    "back up",
+    "hard drive",
+    "نسخة احتياطية",
+    "قرص صلب"
+   ],
+   "questions": {
+    "fr": [
+     "Comment sauvegarder mes données ?",
+     "faire une sauvegarde",
+     "backup téléphone",
+     "Pourquoi faire des sauvegardes ?",
+     "je ne veux pas perdre mes photos",
+     "copie de sécurité",
+     "sauvegarde sur disque externe",
+     "suavegarde sur disque externe",
+     "ne veux pas",
+     "faire une suavegarde"
+    ],
+    "en": [
+     "How do I back up my data?",
+     "make a backup",
+     "phone backup",
+     "Why make backups?",
+     "I don't want to lose my photos",
+     "safety copy",
+     "backup on external drive",
+     "backup on etxernal drive",
+     "backup external drive",
+     "sfety copy"
+    ],
+    "ar": [
+     "كيف أحفظ نسخة من بياناتي؟",
+     "عمل نسخة احتياطية",
+     "نسخة احتياطية للهاتف",
+     "لماذا النسخ الاحتياطي؟",
+     "لا أريد أن أفقد صوري",
+     "نسخة أمان",
+     "نسخ احتياطي على قرص خارجي",
+     "نخسه امان",
+     "احفظ نسخه بياناتي؟",
+     "لماذا النسخ الحاتياطي؟"
+    ]
+   }
+  },
+  {
+   "id": "k52",
+   "source": "Cybermalveillance.gouv.fr — Que faire en cas de phishing ou hameçonnage ?, https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing",
+   "fr": "L'hameçonnage (phishing) est une technique qui vise à obtenir vos données personnelles, comme des comptes d'accès et mots de passe, ou vos données bancaires, souvent par un faux message qui imite un organisme de confiance.",
+   "en": "Phishing is a technique that aims to obtain your personal data, such as account logins and passwords, or your bank details, often through a fake message imitating a trusted organisation.",
+   "ar": "التصيد الاحتيالي تقنية تهدف إلى الحصول على بياناتك الشخصية، مثل حسابات الدخول وكلمات السر، أو بياناتك البنكية، غالبا عبر رسالة مزيفة تقلد جهة موثوقة.",
+   "mots": [
+    "phishing",
+    "hameçonnage",
+    "faux message",
+    "faux mail",
+    "fake message",
+    "fake email",
+    "تصيد",
+    "رسالة مزيفة"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi le phishing ?",
+     "hameçonnage définition",
+     "faux message de la banque",
+     "c'est quoi une arnaque par sms",
+     "faux mail",
+     "phishing exemple",
+     "phishing ça veut dire quoi",
+     "c'est quoi une arnque par sms",
+     "phishing ca veut",
+     "haeconnage definition"
+    ],
+    "en": [
+     "What is phishing?",
+     "phishing definition",
+     "fake message from the bank",
+     "what is an sms scam",
+     "fake email",
+     "phishing example",
+     "what does phishing mean",
+     "phsihing example",
+     "fake message from",
+     "fake mesage from the bank"
+    ],
+    "ar": [
+     "ما هو التصيد الاحتيالي؟",
+     "تعريف التصيد",
+     "رسالة مزيفة من البنك",
+     "ما هو الاحتيال عبر الرسائل",
+     "بريد مزيف",
+     "مثال على التصيد",
+     "ماذا يعني التصيد",
+     "ما هو التصيد الحتيالي؟",
+     "يعني التصيد",
+     "ماذا يعني التيصد"
+    ]
+   }
+  },
+  {
+   "id": "k53",
+   "source": "Cybermalveillance.gouv.fr — Que faire en cas de phishing ou hameçonnage ?, https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing",
+   "fr": "Si vous êtes victime d'hameçonnage : au moindre doute, contactez l'organisme concerné, et si vous avez communiqué vos coordonnées bancaires, faites opposition immédiatement auprès de votre banque.",
+   "en": "If you are a victim of phishing: at the slightest doubt, contact the organisation concerned, and if you gave your bank details, block your card with your bank immediately.",
+   "ar": "إذا كنت ضحية تصيد احتيالي: عند أدنى شك، اتصل بالجهة المعنية، وإذا أعطيت بياناتك البنكية، اطلب فورا من بنكك إيقاف بطاقتك.",
+   "mots": [
+    "victime",
+    "arnaqué",
+    "opposition",
+    "carte volée",
+    "victim",
+    "scammed",
+    "block card",
+    "ضحية",
+    "إيقاف البطاقة"
+   ],
+   "questions": {
+    "fr": [
+     "J'ai donné mon code bancaire, que faire ?",
+     "je me suis fait arnaquer",
+     "victime de phishing",
+     "j'ai cliqué sur un faux lien",
+     "J'ai répondu à un faux SMS",
+     "faire opposition carte",
+     "on a piraté mon compte bancaire",
+     "j'ai cique sur un faux lien",
+     "me suis fait",
+     "on a pirate mon compte bacnaire"
+    ],
+    "en": [
+     "I gave my bank code, what should I do?",
+     "I got scammed",
+     "phishing victim",
+     "I clicked on a fake link",
+     "I replied to a fake SMS",
+     "block my card",
+     "my bank account was hacked",
+     "phishnig victim",
+     "replied fake sms",
+     "i rplied to a fake sms"
+    ],
+    "ar": [
+     "أعطيت رمزي البنكي، ماذا أفعل؟",
+     "تعرضت للاحتيال",
+     "ضحية تصيد",
+     "نقرت على رابط مزيف",
+     "رددت على رسالة مزيفة",
+     "إيقاف البطاقة",
+     "تم اختراق حسابي البنكي",
+     "تعرضت للاتحيال",
+     "رددت علي رساله",
+     "اعطيت رمزي البكي، ماذا افعل؟"
+    ]
+   }
+  },
+  {
+   "id": "k54",
+   "source": "La Nuit de l'Info — site officiel, https://www.nuitdelinfo.com/",
+   "fr": "La Nuit de l'Info est une compétition nationale qui réunit étudiants, enseignants et entreprises. Elle a lieu chaque année à partir du premier jeudi de décembre, du coucher au lever du soleil : les équipes ont une nuit pour proposer et réaliser une application web.",
+   "en": "The Nuit de l'Info is a national competition that brings together students, teachers and companies. It takes place every year from the first Thursday of December, from sunset to sunrise: teams have one night to design and build a web application.",
+   "ar": "ليلة المعلوميات (Nuit de l'Info) مسابقة وطنية تجمع الطلاب والأساتذة والشركات. تُقام كل عام ابتداء من أول خميس من ديسمبر، من غروب الشمس إلى شروقها: لدى الفرق ليلة واحدة لاقتراح تطبيق ويب وإنجازه.",
+   "mots": [
+    "nuit de l'info",
+    "compétition",
+    "concours",
+    "défi",
+    "competition",
+    "challenge",
+    "مسابقة",
+    "تحدي"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi la Nuit de l'Info ?",
+     "nuit de l'info",
+     "Quand a lieu la Nuit de l'Info ?",
+     "concours informatique d'une nuit",
+     "Qui participe à la Nuit de l'Info ?",
+     "nuit de linfo c koi",
+     "date de la nuit de l'info",
+     "nuit de l'nifo",
+     "date nuit info",
+     "date de la nuit de l'nifo"
+    ],
+    "en": [
+     "What is the Nuit de l'Info?",
+     "nuit de l'info",
+     "When is the Nuit de l'Info?",
+     "one-night coding competition",
+     "Who takes part in the Nuit de l'Info?",
+     "nuit de linfo what is it",
+     "nuit de l'info date",
+     "what is the nuit de l'ifo?",
+     "nuit info date",
+     "when is the nuit de l'ino?"
+    ],
+    "ar": [
+     "ما هي ليلة المعلوميات؟",
+     "نوي دو لانفو",
+     "متى تقام ليلة المعلوميات؟",
+     "مسابقة برمجة في ليلة واحدة",
+     "من يشارك في ليلة المعلوميات؟",
+     "ما هي نوي دو لانفو",
+     "موعد ليلة المعلوميات",
+     "نوي دو لافو",
+     "مسابقه برمجه ليله",
+     "نوي دو لنفو"
+    ]
+   }
+  },
+  {
+   "id": "k55",
+   "source": "Wikipédia — Hassanya, https://fr.wikipedia.org/wiki/Hassanya",
+   "fr": "Le hassaniya est une variété d'arabe maghrébin parlée en Mauritanie et dans le sud du Maroc, par environ 3,1 millions de personnes selon Wikipédia. L'assistant reconnaît quelques salutations en hassaniya.",
+   "en": "Hassaniya is a variety of Maghrebi Arabic spoken in Mauritania and southern Morocco, by about 3.1 million people according to Wikipedia. The assistant recognises a few greetings in Hassaniya.",
+   "ar": "الحسانية لهجة من العربية المغاربية تُتحدث في موريتانيا وجنوب المغرب، ويتحدثها نحو 3.1 مليون شخص حسب ويكيبيديا. يتعرف المساعد على بعض التحيات بالحسانية.",
+   "mots": [
+    "hassaniya",
+    "hassanya",
+    "hassania",
+    "dialecte",
+    "dialect",
+    "الحسانية",
+    "لهجة"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi le hassaniya ?",
+     "où parle-t-on hassaniya",
+     "combien de personnes parlent hassaniya",
+     "hassania",
+     "le hassaniya c'est de l'arabe ?",
+     "dialecte hassanya",
+     "origine du hassaniya",
+     "ou parle--ton hassaniya",
+     "hassaniya arabe",
+     "dialcte hassanya"
+    ],
+    "en": [
+     "What is Hassaniya?",
+     "where is Hassaniya spoken",
+     "how many people speak Hassaniya",
+     "hassania",
+     "is Hassaniya Arabic?",
+     "hassanya dialect",
+     "origin of Hassaniya",
+     "how many people speak hassanyia",
+     "many people speak",
+     "hassnya dialect"
+    ],
+    "ar": [
+     "ما هي الحسانية؟",
+     "أين يتحدثون الحسانية",
+     "كم شخصا يتكلم الحسانية",
+     "الحسانيه",
+     "هل الحسانية عربية؟",
+     "اللهجة الحسانية",
+     "أصل الحسانية",
+     "اين يتحدثون السانيه",
+     "كم شخصا يتكلم",
+     "اين يتحدثون الحساينه"
+    ]
+   }
+  },
+  {
+   "id": "k56",
+   "source": "Wikipedia — Mauritania, https://en.wikipedia.org/wiki/Mauritania",
+   "fr": "La capitale et plus grande ville de la Mauritanie est Nouakchott. C'est à Nouakchott que se trouve l'université qui propose ce défi.",
+   "en": "The capital and largest city of Mauritania is Nouakchott. The university that proposes this challenge is in Nouakchott.",
+   "ar": "عاصمة موريتانيا وأكبر مدنها هي نواكشوط. في نواكشوط توجد الجامعة التي تقترح هذا التحدي.",
+   "mots": [
+    "mauritanie",
+    "nouakchott",
+    "capitale",
+    "mauritania",
+    "capital",
+    "موريتانيا",
+    "نواكشوط",
+    "عاصمة"
+   ],
+   "questions": {
+    "fr": [
+     "Capitale de la Mauritanie ?",
+     "c'est où Nouakchott",
+     "parle-moi de la Mauritanie",
+     "mauritanie infos",
+     "Quelle est la plus grande ville de Mauritanie ?",
+     "mauritanie capitale",
+     "Nouakchott c'est la capitale ?",
+     "nuakchott c'est la capitale ?",
+     "capitale mauritanie",
+     "capitale de la mauritaine ?"
+    ],
+    "en": [
+     "Capital of Mauritania?",
+     "where is Nouakchott",
+     "tell me about Mauritania",
+     "mauritania facts",
+     "What is the largest city in Mauritania?",
+     "mauritania capital city",
+     "Is Nouakchott the capital?",
+     "what is the largest city in maurtiania?",
+     "largest city in",
+     "is nuakchott the capital?"
+    ],
+    "ar": [
+     "ما هي عاصمة موريتانيا؟",
+     "أين تقع نواكشوط",
+     "حدثني عن موريتانيا",
+     "معلومات عن موريتانيا",
+     "ما هي أكبر مدينة في موريتانيا؟",
+     "عاصمة موريتانيا",
+     "هل نواكشوط هي العاصمة؟",
+     "عاصمه مرويتانيا",
+     "اكبر مدينه موريتانيا؟",
+     "ما هي عاصمه موريتنيا؟"
+    ]
+   }
+  },
+  {
+   "id": "k57",
+   "source": "Frugal AI Challenge 2026 — FST, Université de Nouakchott (Nuit de l'Info 2026)",
+   "fr": "Ce défi est proposé par la Faculté des Sciences et Techniques de l'Université de Nouakchott (FST-UN). Son Département d'Informatique travaille sur le génie logiciel, l'intelligence artificielle, la science des données et la cybersécurité. En 2025, son équipe BiBi a remporté une médaille d'or à la Nuit de l'Info.",
+   "en": "This challenge is proposed by the Faculty of Science and Technology of the University of Nouakchott (FST-UN). Its Computer Science Department works on software engineering, artificial intelligence, data science and cybersecurity. In 2025, its team BiBi won a gold medal at the Nuit de l'Info.",
+   "ar": "تقترح هذا التحدي كلية العلوم والتقنيات بجامعة نواكشوط (FST-UN). يعمل قسم المعلوماتية فيها على هندسة البرمجيات والذكاء الاصطناعي وعلم البيانات والأمن السيبراني. في عام 2025 فاز فريقها BiBi بميدالية ذهبية في ليلة المعلوميات.",
+   "mots": [
+    "fst",
+    "université de nouakchott",
+    "frugal ai challenge",
+    "faculté",
+    "university",
+    "faculty",
+    "جامعة نواكشوط",
+    "كلية العلوم"
+   ],
+   "questions": {
+    "fr": [
+     "Qui organise le défi Frugal AI ?",
+     "C'est quoi la FST ?",
+     "Université de Nouakchott",
+     "Qui propose ce challenge ?",
+     "frugal ai challenge c'est quoi",
+     "FST-UN",
+     "département d'informatique de Nouakchott",
+     "Pourquoi cet assistant a été créé ?",
+     "frugal ai chalenge c'est quoi",
+     "qui propose challenge"
+    ],
+    "en": [
+     "Who organises the Frugal AI challenge?",
+     "What is the FST?",
+     "University of Nouakchott",
+     "Who proposes this challenge?",
+     "what is the frugal ai challenge",
+     "FST-UN",
+     "Nouakchott computer science department",
+     "Why was this assistant created?",
+     "fstu-n",
+     "was assistant created"
+    ],
+    "ar": [
+     "من ينظم تحدي الذكاء الاصطناعي المقتصد؟",
+     "ما هي كلية العلوم والتقنيات؟",
+     "جامعة نواكشوط",
+     "من يقترح هذا التحدي؟",
+     "ما هو تحدي Frugal AI",
+     "FST-UN",
+     "قسم المعلوماتية في نواكشوط",
+     "لماذا تم إنشاء هذا المساعد؟",
+     "fts-un",
+     "قسم المعلوماتيه نواكشوط"
+    ]
+   }
+  },
+  {
+   "id": "k58",
+   "source": "Commission européenne — Règlement sur l'IA, https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai",
+   "fr": "Le règlement européen sur l'IA (AI Act) est présenté comme le tout premier cadre juridique complet sur l'IA au monde. Il définit quatre niveaux de risque : inacceptable, élevé, lié à la transparence, et minimal ou nul.",
+   "en": "The European AI Act is presented as the world's first comprehensive legal framework on AI. It defines four levels of risk: unacceptable, high, transparency risk, and minimal or none.",
+   "ar": "يُقدَّم النظام الأوروبي للذكاء الاصطناعي (AI Act) على أنه أول إطار قانوني شامل للذكاء الاصطناعي في العالم. ويحدد أربعة مستويات من المخاطر: غير مقبول، ومرتفع، ومرتبط بالشفافية، وأدنى أو منعدم.",
+   "mots": [
+    "ai act",
+    "règlement",
+    "loi",
+    "europe",
+    "risque",
+    "law",
+    "regulation",
+    "risk",
+    "قانون",
+    "تنظيم",
+    "مخاطر"
+   ],
+   "questions": {
+    "fr": [
+     "C'est quoi l'AI Act ?",
+     "loi européenne sur l'IA",
+     "règlement IA Europe",
+     "l'IA est-elle réglementée ?",
+     "niveaux de risque de l'IA",
+     "loi sur l'intelligence artificielle",
+     "ai act europe",
+     "ai act euope",
+     "loi europeenne sur",
+     "ai act erope"
+    ],
+    "en": [
+     "What is the AI Act?",
+     "European AI law",
+     "EU AI regulation",
+     "Is AI regulated?",
+     "AI risk levels",
+     "law on artificial intelligence",
+     "ai act eu",
+     "law on artificial intellgience",
+     "ai act",
+     "euroepan ai law"
+    ],
+    "ar": [
+     "ما هو قانون الذكاء الاصطناعي الأوروبي؟",
+     "القانون الأوروبي للذكاء الاصطناعي",
+     "تنظيم الذكاء الاصطناعي في أوروبا",
+     "هل الذكاء الاصطناعي منظم؟",
+     "مستويات مخاطر الذكاء الاصطناعي",
+     "قانون الذكاء الاصطناعي",
+     "AI Act",
+     "ما هو قانون الذكاء الاطناعي الاوروبي؟",
+     "تنظيم الذكاء الاصطناعي",
+     "ما هو قانون الذكاء الاصطنعاي الاوروبي؟"
+    ]
+   }
+  },
+  {
+   "id": "k59",
+   "source": "UNESCO — Éthique de l'intelligence artificielle, https://www.unesco.org/fr/artificial-intelligence/recommendation-ethics",
+   "fr": "La Recommandation de l'UNESCO sur l'éthique de l'intelligence artificielle s'applique depuis novembre 2021 à ses 194 États membres. Elle définit onze domaines d'action stratégique pour guider les politiques publiques.",
+   "en": "UNESCO's Recommendation on the Ethics of Artificial Intelligence has applied since November 2021 to its 194 Member States. It defines eleven strategic policy areas to guide public policies.",
+   "ar": "تنطبق توصية اليونسكو بشأن أخلاقيات الذكاء الاصطناعي منذ نوفمبر 2021 على الدول الأعضاء الـ194. وتحدد أحد عشر مجالا للعمل الاستراتيجي لتوجيه السياسات العامة.",
+   "mots": [
+    "éthique",
+    "unesco",
+    "responsable",
+    "principes",
+    "ethics",
+    "responsible",
+    "principles",
+    "أخلاقيات",
+    "اليونسكو",
+    "مسؤول"
+   ],
+   "questions": {
+    "fr": [
+     "Éthique de l'IA",
+     "UNESCO intelligence artificielle",
+     "Y a-t-il des règles éthiques pour l'IA ?",
+     "recommandation unesco ia",
+     "IA responsable",
+     "principes éthiques de l'IA",
+     "ia et ethique",
+     "recommanadtion unesco ia",
+     "y a-t-il regles",
+     "y a-t-il des regles ethiqes pour l'ia ?"
+    ],
+    "en": [
+     "AI ethics",
+     "UNESCO artificial intelligence",
+     "Are there ethical rules for AI?",
+     "unesco ai recommendation",
+     "responsible AI",
+     "ethical principles of AI",
+     "ai and ethics",
+     "ai and ehtics",
+     "ethical principles ai",
+     "unesco ai recommndation"
+    ],
+    "ar": [
+     "أخلاقيات الذكاء الاصطناعي",
+     "اليونسكو والذكاء الاصطناعي",
+     "هل توجد قواعد أخلاقية للذكاء الاصطناعي؟",
+     "توصية اليونسكو حول الذكاء الاصطناعي",
+     "الذكاء الاصطناعي المسؤول",
+     "المبادئ الأخلاقية للذكاء الاصطناعي",
+     "الذكاء الاصطناعي والأخلاق",
+     "المبادي الخلاقيه للذكاء الاصطناعي",
+     "توجد قواعد اخلاقيه",
+     "هل توجد قواعد اخلاقيه للذكاء الاصطنايع؟"
+    ]
+   }
+  },
+  {
+   "id": "k60",
+   "source": "Mesures de ce projet — mesures.md (dépôt de l'assistant)",
+   "fr": "L'assistant tient en moins de 200 Ko, téléchargés une seule fois. Il n'utilise ni serveur ni carte graphique : chaque réponse est calculée sur votre appareil en quelques millisecondes.",
+   "en": "The assistant fits in less than 200 KB, downloaded only once. It uses no server and no graphics card: each answer is computed on your device in a few milliseconds.",
+   "ar": "حجم المساعد أقل من 200 كيلوبايت، يُحمَّل مرة واحدة فقط. لا يستخدم خادما ولا بطاقة رسومات: تُحسب كل إجابة على جهازك في بضع أجزاء من الثانية.",
+   "mots": [
+    "performance",
+    "mémoire",
+    "rapide",
+    "puissant",
+    "processeur",
+    "speed",
+    "memory",
+    "fast",
+    "powerful",
+    "سرعة",
+    "ذاكرة",
+    "قوي"
+   ],
+   "questions": {
+    "fr": [
+     "Tu as besoin d'un ordinateur puissant ?",
+     "consommation mémoire",
+     "Tu utilises un serveur ?",
+     "Il faut une carte graphique ?",
+     "rapidité des réponses",
+     "Tu es rapide ?",
+     "combien de ressources tu utilises",
+     "rapdiite des reponses",
+     "faut carte graphique",
+     "tu uilises un serveur ?"
+    ],
+    "en": [
+     "Do you need a powerful computer?",
+     "memory usage",
+     "Do you use a server?",
+     "Do I need a graphics card?",
+     "response speed",
+     "Are you fast?",
+     "how many resources do you use",
+     "do you need a powerful cmputer?",
+     "use server",
+     "do you need a powerful computre?"
+    ],
+    "ar": [
+     "هل تحتاج حاسوبا قويا؟",
+     "استهلاك الذاكرة",
+     "هل تستخدم خادما؟",
+     "هل أحتاج بطاقة رسومات؟",
+     "سرعة الإجابات",
+     "هل أنت سريع؟",
+     "كم من الموارد تستخدم",
+     "سرعه الاجاات",
+     "تحتاج حاسوبا قويا؟",
+     "كم من الوارد تستخدم"
+    ]
+   }
+  }
+ ]
+}
