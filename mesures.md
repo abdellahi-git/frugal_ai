@@ -155,11 +155,40 @@ Les 5 autres questions ont reçu `JE_NE_SAIS_PAS`, un refus libre ou une répons
 | ar | بدون فأرة كيف أتنقل | k09 | k09 ✓ | k09 : reprise presque mot pour mot de la fiche (5,4 s) |
 | ar | الكتابة صغيرة جدا | k10 | k10 ✓ | **k28 ✗**, avec une phrase inventée sur les couleurs (5,1 s) |
 
+### Deuxième passage (même commande, même PC)
+
+Le modèle n'est pas déterministe (température 0,2) : d'un passage à l'autre, les réponses rédigées et les refus changent.
+
+| Langue | Question | Attendu | Classifieur + BM25 | Temps | IA locale (Ollama) | Temps |
+| --- | --- | --- | --- | --- | --- | --- |
+| fr | ça tourne sans wifi ? | k02 | k02 ✓ | 23 ms ¹ | refus → réponse locale | 3 245 ms |
+| fr | t'es qui toi ? | k01 | k01 ✓ | 0,66 ms | k01 : « Je suis un assistant virtuel conçu pour répondre à vos questions de manière simple et directe. Je ne stocke aucune information personnelle… » | 3 161 ms |
+| fr | comment je fais pour te demander un truc | k03 | Pas sûr + 3 suggestions | 6,1 ms | k03 ✓ : « Appuyez sur Entrée ou sur Envoyer dans le champ de votre question. » | 3 056 ms |
+| fr | je veux l'anglais | k04 | k04 ✓ | 1,5 ms | k04 : « Je vais choisir l'anglais en utilisant les boutons EN. » (mal tourné) | 3 177 ms |
+| en | read it out loud please | k05 | k05 ✓ | 2,1 ms | k05 : « …The voice originates from your device, **except** when a local voice is installed… » (**sens inversé**) | 4 024 ms |
+| en | why did you say you don't know | k06 | k06 ✓ | 1,5 ms | k06 ✓ : « …it defaults to "I'm not sure" rather than generating a fabricated answer. » | 3 175 ms |
+| en | do you keep my chats | k07 | k19 ✗ | 0,74 ms | refus → réponse locale | 2 703 ms |
+| ar | كيف أضعه على هاتفي | k08 | k08 ✓ | 11,9 ms | k08 ✓ : reprise fidèle de la fiche | 8 365 ms |
+| ar | بدون فأرة كيف أتنقل | k09 | k09 ✓ | 2,3 ms | k09 ✓ : reprise fidèle de la fiche | 5 144 ms |
+| ar | الكتابة صغيرة جدا | k10 | k10 ✓ | 0,82 ms | refus → réponse locale | 4 710 ms |
+
+¹ Première question du passage : le temps inclut la compilation à la volée du moteur JavaScript.
+
+| Mesure | Classifieur + BM25 | IA locale (Ollama) |
+| --- | --- | --- |
+| Bonne fiche | 8/10 | 7 réponses rédigées sur 10, toutes avec la bonne fiche citée ; 3 refus → réponse locale |
+| Réponse vraiment correcte | 8/10 | 5/7 : une phrase au sens inversé (k05), une mal tournée (k04) |
+| Temps moyen | 5,1 ms | 4,1 s (médiane 3,2 s, max 8,4 s) |
+| 1re réponse | 23 ms | 3,2 s après préchauffage (3,4 s) ; 6,1 s sans préchauffage |
+| Mémoire | 2,6 Mo | 1,2 Go |
+
+Sur les deux passages, l'IA locale a rédigé 12 réponses sur 20. Deux étaient fausses alors que la fiche citée était la bonne (k28 au 1er passage, k05 au 2e) : **citer la bonne fiche ne garantit pas une phrase juste**.
+
 ### Ce qu'il faut en retenir
 
 - **Le mode IA locale est 1 000 fois plus lent et 500 fois plus gourmand en mémoire**, pour une précision plus faible sur ces 10 questions. Il reformule les fiches de façon plus naturelle, mais un modèle de 1,5 milliard de paramètres invente encore : sur l'exemple k10, il cite une mauvaise fiche avec une phrase fausse.
 - **Les garde-fous de `server.js` limitent les dégâts** : le modèle ne voit que 3 fiches relues côté serveur, il doit citer l'une d'elles, ses refus sont détectés et le délai est de 15 s. Dans tous les autres cas, c'est la réponse classifieur + BM25 qui s'affiche.
-- **Il reste une erreur que les garde-fous ne voient pas** : une mauvaise fiche citée parmi les 3 passages fournis (k28 ci-dessus).
+- **Il reste des erreurs que les garde-fous ne voient pas** : une mauvaise fiche citée parmi les 3 passages fournis (k28, 1er passage), ou la bonne fiche citée avec une phrase au sens inversé (k05, 2e passage).
 - **Sous pression mémoire, le temps explose** : une question en arabe a pris 286 s quand il ne restait que 0,5 Go de RAM libre. Dans l'application, elle aurait été coupée à 15 s, puis remplacée par la réponse locale.
 - **Le mode par défaut reste donc classifieur + BM25.** Le mode IA locale est un bonus pour un PC qui a de la mémoire libre ; il n'est jamais nécessaire.
 - **Wi-Fi coupé** : Ollama tourne sur 127.0.0.1 et n'ouvre aucune connexion vers l'extérieur pendant une réponse (vérifié avec `Get-NetTCPConnection`). Le test en vrai, Wi-Fi coupé, est décrit dans le README. Il n'a pas été fait ici, car couper le Wi-Fi aurait coupé la session de travail.
