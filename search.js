@@ -15,7 +15,8 @@
   // « Hors sujet » coupe court à la recherche : on l'exige un peu plus sûr (sinon « font is too small » s'y perd).
   var SEUIL_HORS_SUJET = 0.4;
   // Si le modèle connaît moins de 35 % des n-grammes de la question (« xyz »), on n'écoute que BM25.
-  var COUVERTURE_CLASSIFIEUR = 0.35;
+  // … sauf si le classifieur est déjà très sûr (« مرحبا », « bjr » : mots courts, peu de n-grammes gardés).
+  var COUVERTURE_CLASSIFIEUR = 0.35, CONFIANCE_SANS_COUVERTURE = 0.75;
   var K1 = 1.2, B = 0.75;  // paramètres classiques de BM25
   var LANGUES = ['fr', 'en', 'ar'];
   var ARABE = /[\u0600-\u06ff]/;
@@ -170,6 +171,12 @@
     if (index.df.has(t.terme)) return t.terme;
     if (t.syn) return null;
     var mot = t.mot;
+    // « ل » seul en début de mot pour « ال » (لسلام → السلام), si le mot ainsi corrigé est connu.
+    // Pas en règle générale : « لغة » deviendrait « الغة » et « لماذا » « الماذا ».
+    if (ARABE.test(mot) && mot.length > 2 && mot[0] === 'ل' && mot[1] !== 'ل') {
+      var avecAl = versSynonyme(racine('ا' + mot));
+      if (index.df.has(avecAl)) return avecAl;
+    }
     if (ARABE.test(mot) && mot.length > 3 && LETTRES_AR.indexOf(mot[0]) >= 0) {
       var sansPrefixe = versSynonyme(racine(mot.slice(1)));
       if (index.df.has(sansPrefixe)) return sansPrefixe;
@@ -300,10 +307,20 @@
   function repondre(question, langue) {
     var l = detecterLangue(question, langue);
     var vide = !mots(question).length && !String(question).trim();
+    // 1. Classifieur d'abord ; 2. BM25 (seul, ou fusionné avec le classifieur).
     var classes = !vide && avecClassifieur ? Classifieur.predire(question, Infinity) : null;
-    var d = vide ? { r: null, proches: [], score: 0 }
-      : classes && classes.couverture >= COUVERTURE_CLASSIFIEUR ? parFusion(question, l, classes) : parBM25(question, l);
-    if (d.r) return d.r;
+    var fusion = classes && (classes.couverture >= COUVERTURE_CLASSIFIEUR || classes[0].p >= CONFIANCE_SANS_COUVERTURE);
+    var d = vide ? { r: null, proches: [], score: 0 } : fusion ? parFusion(question, l, classes) : parBM25(question, l);
+    var bm = vide ? null : chercher(question, l, 1)[0];
+    // Diagnostic (affiché dans la console par app.js ; la question elle-même n'y figure pas).
+    var diagnostic = {
+      chemin: vide ? 'vide' : fusion ? 'classifieur + BM25' : 'BM25 seul',
+      classe: classes ? classes[0].classe : null,
+      confiance: classes ? Math.round(classes[0].p * 1000) / 1000 : null,
+      couverture: classes ? Math.round(classes.couverture * 100) / 100 : null,
+      bm25: bm ? { id: bm.fiche.id, score: Math.round(bm.score * 100) / 100 } : null
+    };
+    if (d.r) { d.r.diagnostic = diagnostic; return d.r; }
     // Fiches proches : celles de la fusion ou de BM25, sinon celles du classifieur, sinon les premières.
     var proches = [];
     d.proches.concat((classes || []).map(function (c) { return c.classe; }), Array.from(parId.keys())).forEach(function (id) {
@@ -311,6 +328,7 @@
       if (f && f.source && proches.length < 3 && proches.indexOf(f) < 0) proches.push(f);
     });
     return { texte: INCERTAIN[l], source: null, mode: 'incertain', score: Math.round(d.score * 100) / 100, langue: l,
+      diagnostic: diagnostic,
       suggestions: proches.map(function (f) {
         return { id: f.id, texte: (f.questions && f.questions[l] && f.questions[l][0]) || f[l] };
       }) };

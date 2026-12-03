@@ -176,3 +176,13 @@ test('classifieur : mêmes prédictions que Python (tests/parite.json)', () => {
     assert.ok(Math.abs(r.p - c.confiance) < 1e-3, `${c.q} : ${r.p} ≠ ${c.confiance}`);
   }
 });
+
+test('salutations courtes ou avec fautes', () => {
+  for (const q of ['hello', 'helo', 'hi', 'bonjour', 'bjr', 'slt', 'salam', 'slm', 'salam alikoum',
+    'السلام عليكم', 'لسلام عليكم', 'سلام', 'سلام عليكم', 'مرحبا']) {
+    const r = IA.repondre(q, 'fr');
+    assert.strictEqual(r.id, 'salutation', `« ${q} » → ${r.id || r.mode}`);
+    assert.strictEqual(r.diagnostic.classe, 'salutation');
+  }
+  assert.strictEqual(IA.repondre('zzz', 'fr').mode, 'incertain'); // le charabia reste « pas sûr »
+});

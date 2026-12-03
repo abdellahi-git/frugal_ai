@@ -189,7 +189,14 @@
     } catch (e) {
       r = { texte: T().erreur, source: null, mode: 'incertain', score: 0 };
     }
-    messageAssistant(r, performance.now() - debut);
+    var duree = performance.now() - debut, dg = r.diagnostic;
+    // Diagnostic dans la console du navigateur, sans le texte de la question (rien n'est enregistré).
+    if (dg) {
+      console.info('[Frugal AI] ' + dg.chemin + ' · classifieur : ' + (dg.classe || '—') + ' (confiance ' + dg.confiance +
+        ', n-grammes connus ' + dg.couverture + ') · BM25 : ' + (dg.bm25 ? dg.bm25.id + ' ' + dg.bm25.score : '—') +
+        ' → ' + r.mode + (r.id ? ' ' + r.id : '') + ' en ' + duree.toFixed(1) + ' ms');
+    }
+    messageAssistant(r, duree);
     champ.value = '';
     champ.focus();
   }

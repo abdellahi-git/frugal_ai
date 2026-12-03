@@ -77,6 +77,19 @@ async function demander(question) {
       source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.meta span:nth-child(2)').textContent };
   })()`);
 }
+// Saisie réelle : focus sur le champ, texte tapé par le clavier du navigateur, puis Entrée.
+async function taper(question) {
+  await js(`(() => { const c = document.getElementById('question'); c.focus(); c.select(); })()`);
+  await cdp('Input.insertText', { text: question });
+  const avant = await js(`document.querySelectorAll('.message-assistant').length`);
+  await touche('Enter');
+  await jusqua(`document.querySelectorAll('.message-assistant').length > ${avant}`);
+  return js(`(() => {
+    const m = [...document.querySelectorAll('.message-assistant')].pop();
+    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.badge').textContent,
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.meta span:nth-child(2)').textContent };
+  })()`);
+}
 async function touche(key, shift = false) {
   const p = { key, code: key, windowsVirtualKeyCode: key === 'Tab' ? 9 : 13, modifiers: shift ? 8 : 0 };
   if (key === 'Enter') p.text = String.fromCharCode(13);
@@ -84,7 +97,7 @@ async function touche(key, shift = false) {
   await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...p });
 }
 
-const requetes = [], violations = [];
+const requetes = [], violations = [], consoleInfos = [];
 let csp = null;
 try {
   await connecter();
@@ -92,6 +105,7 @@ try {
   ecouteurs.push(m => {
     if (m.method === 'Network.responseReceived') requetes.push({ url: m.params.response.url, sw: m.params.response.fromServiceWorker });
     if (m.method === 'Network.loadingFailed') requetes.push({ url: '(échec)', sw: false });
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'info') consoleInfos.push(m.params.args.map(a => a.value).join(' '));
     if (m.method === 'Log.entryAdded' && /Content Security Policy/i.test(m.params.entry.text)) violations.push(m.params.entry.text);
     if (m.method === 'Network.responseReceived' && m.params.type === 'Document') csp = Object.entries(m.params.response.headers).find(([k]) => k.toLowerCase() === 'content-security-policy')?.[1] || csp;
   });
@@ -188,12 +202,18 @@ try {
   verifier(await jusqua(`document.getElementById('reseau').textContent.includes('coupé')`), 'statut « Réseau : coupé »');
   r = await demander('asistant hors lign');
   verifier(/^Oui/.test(r.texte), `réponse hors ligne malgré les fautes (${r.duree})`);
-  // Conversation, hors ligne, interface en français : la réponse suit la langue de la phrase.
-  for (const [q, debut, badge] of [['hello', 'Hello!', 'Hors ligne'], ['bonjour', 'Bonjour !', 'Hors ligne'],
-    ['السلام عليكم', 'مرحبا!', 'Hors ligne'], ['merci', 'Avec plaisir', 'Hors ligne'],
-    ['quel temps fait-il ?', 'Je ne peux répondre', 'Hors sujet']]) {
-    r = await demander(q);
-    console.log(`    « ${q} » → [${r.badge}] ${r.texte} (${r.duree})`);
+  // Salutations tapées dans le vrai champ, hors ligne, interface en français.
+  const SALUT = { fr: 'Bonjour !', en: 'Hello!', ar: 'مرحبا!' };
+  for (const q of ['hello', 'helo', 'bonjour', 'bjr', 'السلام عليكم', 'لسلام عليكم', 'سلام', 'مرحبا']) {
+    consoleInfos.length = 0;
+    r = await taper(q);
+    await attendre(50);
+    console.log(`    « ${q} » → [${r.badge}] ${r.texte.slice(0, 60)}… (${r.duree})`);
+    console.log(`      console : ${consoleInfos.join(' | ') || '(rien)'}`);
+    verifier(Object.values(SALUT).some(d => r.texte.startsWith(d)) && !r.source, `« ${q} » → salutation`);
+  }
+  for (const [q, debut, badge] of [['merci', 'Avec plaisir', 'Hors ligne'], ['quel temps fait-il ?', 'Je ne peux répondre', 'Hors sujet']]) {
+    r = await taper(q);
     verifier(r.texte.startsWith(debut) && r.badge === badge && !r.source, `« ${q} » → « ${debut}… »`);
   }
   await capture('4-conversation.png');

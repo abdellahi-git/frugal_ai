@@ -101,7 +101,10 @@
         "صباح الخير يا مساعد",
         "كيف أنت",
         "السلام عليكم يا مساعد",
-        "مرحبا كيف حالك"
+        "مرحبا كيف حالك",
+        "لسلام عليكم",
+        "لسلام",
+        "السلام"
       ],
       "hassaniya": [
         "شحالك",
@@ -111,7 +114,12 @@
         "السلام عليكم شحالك",
         "chi ella labass",
         "labass",
-        "salam chi ella labass"
+        "salam chi ella labass",
+        "salam",
+        "slm",
+        "salam alikoum",
+        "salam aleykoum",
+        "salamou alaykoum"
       ]
     }
   },
