@@ -120,25 +120,43 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 # État du projet
 
-> Mis à jour le 3 décembre 2026, vers 21 h. Lire aussi PLAN.md avant toute tâche.
+> Mis à jour le 3 décembre 2026, vers 22 h. Lire aussi PLAN.md avant toute tâche.
 
 **Sujet national : pas encore connu.** L'assistant est un module à brancher dans l'application du sujet national. Pour l'adapter, seul `knowledge.json` change (30 fiches sourcées). Le module est composé de la section `#assistant-frugal` de index.html, de search.js, app.js et knowledge.json.
 
 ## Fait
 
-- **search.js** : BM25 en FR/EN/AR. Normalisation arabe : diacritiques retirés, آ إ أ ٱ → ا, ى → ي, ة → ه. Racines légères, tolérance d'une faute (deux si le mot est long).
-- **repondre(question, langue)** renvoie `{ texte, source, mode, score, id }`. Si la question est écrite dans une autre langue que l'interface, la recherche essaie les autres langues.
-- **Seuil** : `SEUIL = 1.5` et couverture ≥ 0,5. En dessous : « Je ne suis pas sûr », mode `incertain`, sans source.
-- **knowledge.json** : 15 fiches provisoires en fr, en et ar. Les sources de k11 (UIT), k12 (AFNOR SPEC 2314) et k15 (cybermalveillance.gouv.fr) ont été vérifiées sur les pages elles-mêmes, et leur texte a été aligné sur ce que disent ces pages.
+- **search.js** : BM25 sur 3 index (fr, en, ar). Pour chaque fiche, le meilleur des 3 scores.
+  - Texte indexé : texte de la fiche + champ `questions` (variantes) + `mots`.
+  - Normalisation : minuscules, sans accents, mots vides retirés. FR/EN : un suffixe retiré (-ation, -ment, -er, -ing, -s…). AR : diacritiques et tatweel retirés, آ إ أ ٱ → ا, ى → ي, ة → ه, ال et groupes (وال، بال…) retirés. Les préfixes d'une lettre و ف ب ل ك ne sont retirés que si le mot raccourci existe dans l'index.
+  - Synonymes (`synonymes.json`, 4,5 Ko, 24 groupes par langue) : expressions ramenées à un même terme, dans les fiches comme dans la question.
+  - Fautes : distance d'édition ≤ 1 (≤ 2 pour 8 lettres et plus), inversion de lettres comprise, **seulement dans la langue de la question**.
+- **Langue** : `detecterLangue()`. Écriture arabe → ar ; sinon on compte les mots courants EN/FR ; à égalité, langue de l'interface (en) ou fr. La réponse est donnée dans la langue de la question (`r.langue`), et l'interface l'affiche et la lit dans cette langue.
+- **repondre(question, langue)** renvoie `{ texte, source, mode, score, id, langue }`.
+- **Seuil à deux paliers** : on répond si couverture ≥ 0,5 et score ≥ 1,5, ou si couverture ≥ 0,3 et score ≥ 3,5. Sinon : « Je ne suis pas sûr », mode `incertain`, sans source.
+- **Évaluation** (`node tests/eval.mjs --details`) : 60 questions reformulées (20 par langue) + 6 hors sujet, dans `tests/eval.json`. **Ne jamais recopier ces questions dans les fiches ou les synonymes.**
+
+  | Étape | Top-1 | Top-3 | Interface croisée | Hors sujet |
+  | --- | --- | --- | --- | --- |
+  | Départ | 42 % | 63 % | 0 % | 5/6 |
+  | + questions variantes | 52 % | 72 % | 0 % | 5/6 |
+  | + détection de langue | 52 % | 72 % | 50 % | 5/6 |
+  | + normalisation | 52 % | 72 % | 50 % | 5/6 |
+  | + synonymes | 77 % | 88 % | 75 % | 5/6 |
+  | + fautes (dans la langue) | 78 % | 88 % | 77 % | 6/6 |
+  | + seuil à deux paliers | **85 %** | **88 %** | **83 %** | **6/6** |
+
+  Par langue à la fin : fr 90 %, en 85 %, ar 80 % (top-1). Temps de `repondre()` : médiane 0,05 ms, max 0,33 ms.
+- **knowledge.json** : 15 fiches provisoires en fr, en et ar, chacune avec 4 à 5 questions variantes par langue. Les sources de k11 (UIT), k12 (AFNOR SPEC 2314) et k15 (cybermalveillance.gouv.fr) ont été vérifiées sur les pages elles-mêmes, et leur texte a été aligné sur ce que disent ces pages.
 - **Interface (index.html, style.css, app.js)** : FR/EN/AR (choix gardé dans localStorage), `dir="rtl"` en arabe, badge « Hors ligne », source sous chaque réponse, temps de réponse, clavier complet, labels ARIA.
 - **Lecture vocale** : uniquement avec une voix `localService` de la langue (accepte `fr_FR`). Sans voix locale, le bouton Écouter est caché, puis réévalué à `voiceschanged`.
 - **PWA (sw.js, manifest.json, icon.svg, icon-192.png, icon-512.png)** : installable, selon la vérification faite par le navigateur lui-même. Icône 512 px aussi en « maskable ». Tout est en cache au premier chargement ; `/api/` passe toujours par le réseau.
 - **Version du cache automatique** : `VERSION` dans sw.js est une empreinte SHA-256 des fichiers servis, calculée par `scripts/version.js`. Elle est recalculée par le hook `.githooks/pre-commit` et par le build Netlify.
 - **server.js** : Node sans dépendance, fichiers en liste blanche, aucun journal. Il envoie la même CSP qu'en ligne, lue dans netlify.toml.
 - **Netlify** : `netlify.toml` lance `scripts/construire.js`, qui publie uniquement `dist/` (les 10 fichiers servis). CSP stricte et `sw.js` en no-cache. **Pas encore mis en ligne.**
-- **Taille du frontend** : 61,6 Ko, dont 15 Ko d'icônes PNG (limite 100 Ko).
+- **Taille du frontend** : 79,8 Ko (dist/), dont 15 Ko d'icônes PNG (limite 100 Ko). Il reste environ 20 Ko pour les 30 vraies fiches : prévoir 3 questions variantes par langue au lieu de 4 à 5 si la place manque.
 - **Tests** :
-  - `node --test` : 8 tests, dont la recherche sur 30 questions et le script de version.
+  - `node --test` : 13 tests (recherche, langue, racines, synonymes, fautes, script de version).
   - `node tests/navigateur.mjs` : 24 vérifications dans Edge ou Chrome headless : installabilité, CSP sans violation, arabe RTL, clavier, voix (réelles et simulées), puis rechargement avec serveur et réseau coupés.
 
 ## Règles techniques à retenir
@@ -147,7 +165,9 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js). La version et `dist/` suivent toutes seules.
 - **Si icon.svg change** : `node scripts/icones.mjs` régénère les PNG.
 - **La CSP** se modifie uniquement dans netlify.toml (server.js la lit).
-- **Après une modification** de search.js ou knowledge.json : `node --test`, et ajouter les questions types dans `tests/search.test.js`.
+- **Après une modification** de search.js, knowledge.json ou synonymes.json : lancer `node --test` et `node tests/eval.mjs`. Ne pas faire baisser le top-1, et garder tous les hors sujet en « incertain ».
+- **Pour les vraies fiches du sujet national** : réécrire `tests/eval.json` avec des questions reformulées **avant** d'écrire les variantes, puis refixer les seuils (`SEUIL`, `SEUIL_FORT`, `COUVERTURE`, `COUVERTURE_MIN`).
+- **Un groupe de synonymes n'aide que** s'il contient au moins un mot présent dans une fiche.
 - **Aucune question ne doit être enregistrée** : pas de localStorage, pas de journal serveur.
 
 ## À faire
@@ -161,7 +181,11 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 ## Bugs et limites connus
 
-- **Fichiers au-dessus des cibles de PLAN.md (section 3)** : app.js fait 12,2 Ko (cible 10 Ko) et search.js 7,8 Ko (cible 5 Ko). Le total reste sous la limite.
+- **Fichiers au-dessus des cibles de PLAN.md (section 3)** : app.js fait 12,7 Ko (cible 10 Ko) et search.js 13,5 Ko (cible 5 Ko). Le total reste sous la limite.
+- **Score optimiste** : l'évaluation, les variantes et les synonymes ont été écrits par la même personne (Claude). Le vrai score sur des questions inconnues sera plus bas : faire un test à l'aveugle avec des questions d'autres personnes.
+- **5 réponses fausses sur 60 données avec assurance** : « demander un truc » → k14, « tu sais pas » → k02, « من تكون » → k05, « فائدة هذا البرنامج » → k08, « كهرباء » → k14. C'est plus grave qu'un « pas sûr ».
+- **Questions faites uniquement de mots vides** (« what are you ») : score 0, donc « pas sûr ».
+- **Synonymes ambigus écartés** : « s'enregistrer » (confondu avec « enregistrer mes questions ») et « sms » (fiche k15 contre k07).
 - **Pas encore vérifié sur un vrai téléphone** : le mode avion et l'installation sur Android (vérifiés seulement dans Edge sur PC).
 - **Icône iOS** : `apple-touch-icon` a des coins transparents ; iOS peut les remplir en noir. C'est mineur.
 - **Vérification du service worker** : en ligne, le navigateur revérifie sw.js (1,4 Ko) à chaque ouverture. C'est le comportement normal. Hors ligne : 0 requête.
