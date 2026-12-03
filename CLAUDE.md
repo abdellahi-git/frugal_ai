@@ -136,16 +136,18 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - Il vérifie qu'aucune question d'évaluation n'est dans `data/`, puis il lance `tests/eval.mjs`.
 - **classifier.js** : lit model.json et prédit la classe et sa probabilité, plus `.couverture` (la part des n-grammes connus). Le calcul est identique à Python, vérifié sur `tests/parite.json`. Une prédiction prend 0,05 ms.
 - **search.js, `repondre()`** :
-  1. Si moins de 35 % des n-grammes sont connus (« xyz »), BM25 seul.
+  1. Si moins de 35 % des n-grammes sont connus (« xyz ») et que le classifieur est sûr à moins de 75 %, BM25 seul. Sans ce garde-fou, « مرحبا » et « bjr » étaient écartés.
   2. Une intention est retenue si sa probabilité est ≥ 0,3 (≥ 0,4 pour hors_sujet).
   3. Sinon, fusion : `log p + 0,5 × BM25`, normalisée. Réponse si elle est ≥ 0,4, ou si BM25 dépasse son propre seuil et désigne la même fiche.
   4. Sinon « Je ne suis pas sûr », plus 3 questions suggérées.
   - Modes renvoyés : `hors-ligne` (fiche avec source), `conversation`, `hors-sujet` (réponse polie, sans source), `incertain` (avec `suggestions`).
+  - Chaque réponse porte un `diagnostic` : chemin, classe, confiance, n-grammes connus, meilleur score BM25. app.js l'affiche dans la console (`[Frugal AI] …`), sans le texte de la question.
 - **BM25**, toujours utilisé dans la fusion :
   - 3 index (fr, en, ar) ;
   - normalisation et racines FR/EN/AR ;
   - synonymes (synonymes.json) ;
-  - fautes corrigées par distance d'édition, seulement dans la langue de la question.
+  - fautes corrigées par distance d'édition, seulement dans la langue de la question ;
+  - « ل » en début de mot essayé comme « ال » si le mot obtenu est connu (لسلام → السلام).
 - **Langue** : `detecterLangue()` reconnaît aussi les salutations (hello, hi, thanks, bye → en ; bonjour, salut, merci → fr). La réponse est dans la langue de la question.
 - **Interface** :
   - badges « Hors ligne », « Hors sujet » et « Pas sûr » ;
@@ -171,8 +173,8 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - CSP stricte ;
   - **pas encore mis en ligne**.
 - **Tests** :
-  - `node --test` : 16 tests, dont intentions, suggestions et parité Python/JS ;
-  - `node tests/navigateur.mjs` : environ 30 vérifications, dont « hello », « bonjour », « السلام عليكم », « merci » et « quel temps fait-il ? » hors ligne.
+  - `node --test` : 17 tests, dont intentions, salutations avec fautes, suggestions et parité Python/JS ;
+  - `node tests/navigateur.mjs` : environ 35 vérifications. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? ».
 
 ## Règles techniques à retenir
 
