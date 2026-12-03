@@ -124,6 +124,9 @@ test('découpage FR/EN : accents, apostrophes, mots vides', () => {
 test('distance de Levenshtein bornée', () => {
   assert.strictEqual(IA.distance('asistant', 'assistant', 2), 1);
   assert.strictEqual(IA.distance('chat', 'chien', 1), 2);
+  assert.strictEqual(IA.distance('tetxe', 'texte', 1), 1);     // deux lettres inversées = 1 faute
+  assert.strictEqual(IA.repondre('clavire', 'fr').id, 'k09');
+  assert.strictEqual(IA.repondre('quelle heure est-il ?', 'fr').mode, 'incertain'); // pas corrigé en « here »
 });
 
 test('erreurs claires', () => {

@@ -72,18 +72,21 @@
     });
   }
 
-  // Distance d'édition (Levenshtein), arrêtée dès qu'elle dépasse max.
+  // Distance d'édition (Levenshtein + inversion de deux lettres voisines), arrêtée dès qu'elle dépasse max.
   function distance(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
-    var avant = [], i, j;
+    var avantAvant = null, avant = [], i, j;
     for (j = 0; j <= b.length; j++) avant[j] = j;
     for (i = 1; i <= a.length; i++) {
       var ligne = [i], mini = i;
       for (j = 1; j <= b.length; j++) {
-        ligne[j] = Math.min(avant[j] + 1, ligne[j - 1] + 1, avant[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-        if (ligne[j] < mini) mini = ligne[j];
+        var d = Math.min(avant[j] + 1, ligne[j - 1] + 1, avant[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, avantAvant[j - 2] + 1);
+        ligne[j] = d;
+        if (d < mini) mini = d;
       }
       if (mini > max) return max + 1;
+      avantAvant = avant;
       avant = ligne;
     }
     return avant[b.length];
@@ -151,8 +154,8 @@
   }
 
   // Ramène un terme de la question à un terme connu de l'index : tel quel, puis sans préfixe
-  // arabe d'une lettre, puis le mot le plus proche (1 faute, 2 si le mot est long).
-  function resoudre(index, t) {
+  // arabe d'une lettre, puis le mot le plus proche (1 faute, 2 si le mot est long) si corriger est vrai.
+  function resoudre(index, t, corriger) {
     if (index.df.has(t.terme)) return t.terme;
     if (t.syn) return null;
     var mot = t.mot;
@@ -160,7 +163,7 @@
       var sansPrefixe = versSynonyme(racine(mot.slice(1)));
       if (index.df.has(sansPrefixe)) return sansPrefixe;
     }
-    if (mot.length < 4) return null;
+    if (!corriger || mot.length < 4) return null;
     var max = mot.length >= 8 ? 2 : 1, meilleur = null, meilleure = max + 1;
     index.surfaces.forEach(function (terme, surface) {
       var d = distance(mot, surface, max);
@@ -199,12 +202,13 @@
   }
 
   // Scores BM25 de toutes les fiches dans l'index d'une langue.
-  function scorer(question, langue) {
+  // Les fautes ne sont corrigées que dans la langue de la question (« heure » ne doit pas devenir « here »).
+  function scorer(question, langue, corriger) {
     var idx = index[langue], N = idx.docs.length;
     var vus = new Set(), bruts = termes(mots(question)).filter(function (t) {
       return !vus.has(t.terme) && vus.add(t.terme);
     });
-    var cherches = Array.from(new Set(bruts.map(function (t) { return resoudre(idx, t); }).filter(Boolean)));
+    var cherches = Array.from(new Set(bruts.map(function (t) { return resoudre(idx, t, corriger); }).filter(Boolean)));
     return idx.docs.map(function (d) {
       var score = 0, trouves = 0;
       cherches.forEach(function (t) {
@@ -222,9 +226,10 @@
   // Les n meilleures fiches, cherchées dans les 3 langues : pour chaque fiche, le meilleur des 3 scores.
   function chercher(question, langue, n) {
     if (!index) throw new Error('Base de connaissances non chargée');
-    var meilleurs = scorer(question, LANGUES[0]);
-    LANGUES.slice(1).forEach(function (l) {
-      scorer(question, l).forEach(function (r, i) { if (r.score > meilleurs[i].score) meilleurs[i] = r; });
+    var l = LANGUES.indexOf(langue) < 0 ? detecterLangue(question, 'fr') : langue;
+    var meilleurs = scorer(question, LANGUES[0], LANGUES[0] === l);
+    LANGUES.slice(1).forEach(function (autre) {
+      scorer(question, autre, autre === l).forEach(function (r, i) { if (r.score > meilleurs[i].score) meilleurs[i] = r; });
     });
     return meilleurs.filter(function (r) { return r.score > 0; })
       .sort(function (a, b) { return b.score - a.score; })
