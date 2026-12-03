@@ -142,11 +142,15 @@
     li.lang = langue;
     li.dir = langue === 'ar' ? 'rtl' : 'ltr'; // garde son sens si l'on change de langue ensuite
     li.appendChild(element('span', 'visuel-cache', T().assistant + ' : '));
-    li.appendChild(element('p', 'texte', r.texte));
+    // La réponse est dans la langue de la question, qui peut différer de l'interface.
+    var lr = r.langue || langue, texte = element('p', 'texte', r.texte);
+    texte.lang = lr;
+    texte.dir = lr === 'ar' ? 'rtl' : 'ltr';
+    li.appendChild(texte);
     var meta = element('div', 'meta');
     meta.appendChild(element('span', 'badge badge-' + r.mode, T().modes[r.mode]));
     meta.appendChild(element('span', '', T().duree.replace('{ms}', duree.toFixed(1))));
-    if (synthese) meta.appendChild(boutonEcouter(r.texte, langue));
+    if (synthese) meta.appendChild(boutonEcouter(r.texte, lr));
     if (r.source) meta.appendChild(ligneSource(r.source));
     li.appendChild(meta);
     fil.appendChild(li);

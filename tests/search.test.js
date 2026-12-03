@@ -57,10 +57,23 @@ test('chaque question trouve la bonne fiche, ou répond « pas sûr »', () => {
   }
 });
 
-test('la réponse est dans la langue choisie', () => {
-  assert.match(IA.repondre('Does it work without internet?', 'ar').texte, /[؀-ۿ]/);
-  assert.match(IA.repondre('sans internet', 'en').texte, /^Yes/);
+test('la réponse est dans la langue de la question', () => {
+  const en = IA.repondre('Does it work without internet?', 'ar');
+  assert.strictEqual(en.langue, 'en');
+  assert.match(en.texte, /^Yes/);
+  const ar = IA.repondre('هل يعمل بدون إنترنت؟', 'fr');
+  assert.strictEqual(ar.langue, 'ar');
+  assert.match(ar.texte, /[؀-ۿ]/);
+  assert.strictEqual(IA.repondre('Est-ce que ça marche sans internet ?', 'en').langue, 'fr');
   assert.match(IA.repondre('xyz', 'fr').texte, /^Je ne suis pas sûr/);
+});
+
+test("détection de langue : arabe, anglais, français, sinon langue de l'interface", () => {
+  assert.strictEqual(IA.detecterLangue('ما هذا؟', 'fr'), 'ar');
+  assert.strictEqual(IA.detecterLangue('how does it work', 'fr'), 'en');
+  assert.strictEqual(IA.detecterLangue('comment ça marche', 'en'), 'fr');
+  assert.strictEqual(IA.detecterLangue('wifi', 'en'), 'en');
+  assert.strictEqual(IA.detecterLangue('wifi', 'ar'), 'fr');
 });
 
 test('arabe : diacritiques retirés, آ إ أ ramenés à ا', () => {

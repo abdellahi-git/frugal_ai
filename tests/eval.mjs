@@ -36,12 +36,21 @@ const horsOk = horsSujet.filter(c => {
   return r.mode === 'incertain';
 }).length;
 
+// Interface dans une autre langue que la question : il faut la bonne fiche, dans la langue de la question.
+const fiches = Object.fromEntries(lire('knowledge.json').map(f => [f.id, f]));
+const AUTRE = { fr: 'ar', en: 'fr', ar: 'en' };
+const croisees = questions.filter(c => {
+  const r = IA.repondre(c.q, AUTRE[c.langue]);
+  return r.mode !== 'incertain' && r.id === c.id && r.texte === fiches[c.id][c.langue];
+}).length;
+
 const pc = (a, b) => `${Math.round(100 * a / b)} %`.padStart(6);
 const total = Object.values(stats).reduce((t, s) => ({ n: t.n + s.n, top1: t.top1 + s.top1, top3: t.top3 + s.top3 }), { n: 0, top1: 0, top3: 0 });
 console.log('| Langue | Top-1 | Top-3 |\n| --- | --- | --- |');
 for (const [l, s] of Object.entries(stats)) console.log(`| ${l} (${s.n}) | ${pc(s.top1, s.n)} | ${pc(s.top3, s.n)} |`);
 console.log(`| Total (${total.n}) | ${pc(total.top1, total.n)} | ${pc(total.top3, total.n)} |`);
-console.log(`\nHors sujet → « incertain » : ${horsOk}/${horsSujet.length}`);
+console.log(`\nInterface dans une autre langue → bonne fiche, dans la langue de la question : ${pc(croisees, questions.length).trim()}`);
+console.log(`Hors sujet → « incertain » : ${horsOk}/${horsSujet.length}`);
 temps.sort((a, b) => a - b);
 console.log(`Temps de repondre() : médiane ${temps[temps.length >> 1].toFixed(2)} ms, max ${temps[temps.length - 1].toFixed(2)} ms`);
 if (details && rates.length) console.log('\nRatés :\n' + rates.join('\n'));

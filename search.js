@@ -119,10 +119,26 @@
     return valides.length;
   }
 
-  // Les n meilleures fiches pour la question, avec score BM25 et couverture.
-  function chercher(question, langue, n) {
-    if (!index) throw new Error('Base de connaissances non chargée');
-    var idx = index[langue] || index.fr, N = idx.docs.length;
+  // Langue de la question : écriture arabe → ar ; sinon on compte les mots courants anglais et français.
+  // À égalité (ex. « wifi ? »), on garde la langue de l'interface si c'est l'anglais, sinon le français.
+  var MARQUEURS = {
+    en: new Set('the is are am do does did can could how what why who where when my your you it this that with without will i me to of'.split(' ')),
+    fr: new Set(normaliser('le la les est sont je tu il que quoi comment pourquoi qui où quand mon ma mes ton ta tes avec sans pas ça un une des du de vous nous').split(' '))
+  };
+  function detecterLangue(question, defaut) {
+    if (ARABE.test(question)) return 'ar';
+    var en = 0, fr = 0;
+    normaliser(question).split(/[^\p{L}\p{N}]+/u).forEach(function (m) {
+      if (MARQUEURS.en.has(m)) en++;
+      if (MARQUEURS.fr.has(m)) fr++;
+    });
+    if (en !== fr) return en > fr ? 'en' : 'fr';
+    return defaut === 'en' ? 'en' : 'fr';
+  }
+
+  // Scores BM25 de toutes les fiches dans l'index d'une langue.
+  function scorer(question, langue) {
+    var idx = index[langue], N = idx.docs.length;
     var bruts = Array.from(new Set(mots(question)));
     var termes = Array.from(new Set(bruts.map(function (m) { return resoudre(idx, m); }).filter(Boolean)));
     return idx.docs.map(function (d) {
@@ -136,7 +152,17 @@
         trouves++;
       });
       return { fiche: d.fiche, score: score, couverture: bruts.length ? trouves / bruts.length : 0 };
-    }).filter(function (r) { return r.score > 0; })
+    });
+  }
+
+  // Les n meilleures fiches, cherchées dans les 3 langues : pour chaque fiche, le meilleur des 3 scores.
+  function chercher(question, langue, n) {
+    if (!index) throw new Error('Base de connaissances non chargée');
+    var meilleurs = scorer(question, LANGUES[0]);
+    LANGUES.slice(1).forEach(function (l) {
+      scorer(question, l).forEach(function (r, i) { if (r.score > meilleurs[i].score) meilleurs[i] = r; });
+    });
+    return meilleurs.filter(function (r) { return r.score > 0; })
       .sort(function (a, b) { return b.score - a.score; })
       .slice(0, n || 3);
   }
@@ -144,24 +170,18 @@
   function suffisant(r) { return !!r && r.score >= SEUIL && r.couverture >= COUVERTURE; }
 
   // Point d'entrée unique de l'assistant (voir PLAN.md, section 2).
+  // langue = langue de l'interface ; la réponse est donnée dans la langue de la question.
   function repondre(question, langue) {
-    if (LANGUES.indexOf(langue) < 0) langue = 'fr';
-    var meilleur = chercher(question, langue, 1)[0];
-    if (!suffisant(meilleur)) {
-      // La question est peut-être écrite dans une autre langue que celle de l'interface.
-      LANGUES.forEach(function (l) {
-        var r = l === langue ? null : chercher(question, l, 1)[0];
-        if (suffisant(r) && (!suffisant(meilleur) || r.score > meilleur.score)) meilleur = r;
-      });
-    }
+    var l = detecterLangue(question, langue);
+    var meilleur = chercher(question, l, 1)[0];
     var score = meilleur ? Math.round(meilleur.score * 100) / 100 : 0;
-    if (!suffisant(meilleur)) return { texte: INCERTAIN[langue], source: null, mode: 'incertain', score: score };
+    if (!suffisant(meilleur)) return { texte: INCERTAIN[l], source: null, mode: 'incertain', score: score, langue: l };
     var f = meilleur.fiche;
-    return { texte: f[langue] || f.fr, source: f.source, mode: 'hors-ligne', score: score, id: f.id };
+    return { texte: f[l] || f.fr, source: f.source, mode: 'hors-ligne', score: score, id: f.id, langue: l };
   }
 
-  var api = { charger: charger, chercher: chercher, repondre: repondre, normaliser: normaliser,
-    mots: mots, racine: racine, distance: distance, SEUIL: SEUIL };
+  var api = { charger: charger, chercher: chercher, repondre: repondre, detecterLangue: detecterLangue,
+    normaliser: normaliser, mots: mots, racine: racine, distance: distance, SEUIL: SEUIL };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.FrugalAI = api;
 })(typeof self !== 'undefined' ? self : this);
