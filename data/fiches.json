@@ -75,7 +75,9 @@
      "Ça marche hors ligne ?",
      "utiliser sans connexion internet",
      "je n'ai pas internet, je peux l'utliiser ?",
-     "utiliser sans connexion"
+     "utiliser sans connexion",
+     "sans wifi ni 4G ça marche ?",
+     "plus de connexion du tout, il répond encore ?"
     ],
     "en": [
      "Does it work offline?",
@@ -87,7 +89,9 @@
      "offline mode",
      "offilne mode",
      "use without connection",
-     "what if the ntwork is down?"
+     "what if the ntwork is down?",
+     "no wifi and no data, does it run?",
+     "will it still answer with zero connection?"
     ],
     "ar": [
      "هل يعمل بدون اتصال؟",
@@ -99,7 +103,9 @@
      "العمل بدون اتصال",
      "هل احتاج الي الانرنت؟",
      "يشتغل بلا انترنت؟",
-     "هل احتاج الي الانتنرت؟"
+     "هل احتاج الي الانتنرت؟",
+     "بدون واي فاي ولا بيانات هل يشتغل؟",
+     "إذا انقطع الاتصال تماما هل يجيب؟"
     ]
    },
    "mots": [
@@ -138,7 +144,8 @@
      "mode d'emploi de l'assistant",
      "Comment envoyer ma question ?",
      "mode d'emploi de l'assitant",
-     "envoyer question"
+     "envoyer question",
+     "comment on s'en sert ?"
     ],
     "en": [
      "How do I ask a question?",
@@ -150,7 +157,8 @@
      "user guide",
      "How do I chat with you?",
      "user giude",
-     "ask question"
+     "ask question",
+     "how do I use this?"
     ],
     "ar": [
      "كيف أطرح سؤالا؟",
@@ -162,7 +170,9 @@
      "طريقة الاستعمال",
      "كيف أتكلم معك؟",
      "اين اكتب سولاي؟",
-     "اتكلم معك؟"
+     "اتكلم معك؟",
+     "كيف أطرح عليك سؤالا؟",
+     "طريقة سؤالك"
     ]
    },
    "mots": [
@@ -273,7 +283,8 @@
      "Je veux entendre la réponse",
      "je veux entenrde la reponse",
      "peux-tu lire reponse",
-     "lecure a voix haute"
+     "lecure a voix haute",
+     "lis la réponse pour moi"
     ],
     "en": [
      "Can you read the answer aloud?",
@@ -285,7 +296,8 @@
      "I want to hear the answer",
      "is there adio?",
      "want hear answer",
-     "can you read the asnwer aloud?"
+     "can you read the asnwer aloud?",
+     "say the answer out loud"
     ],
     "ar": [
      "هل يمكنك قراءة الإجابة بصوت عال؟",
@@ -297,7 +309,10 @@
      "أريد سماع الإجابة",
      "قاءه بصوت عال",
      "لا استطيع القراءه",
-     "هل يمكنك الكام؟"
+     "هل يمكنك الكام؟",
+     "اقرأها لي بصوتك",
+     "حوّل الإجابة إلى صوت",
+     "أسمعني الرد"
     ]
    },
    "mots": [
@@ -335,7 +350,9 @@
      "Tu t'es trompé",
      "tu ne conais pas la reponse ?",
      "ne comprends pas",
-     "poruquoi tu n'es pas sur ?"
+     "poruquoi tu n'es pas sur ?",
+     "tu dis toujours que tu sais pas",
+     "pourquoi tu ne réponds jamais ?"
     ],
     "en": [
      "Why do you say you're not sure?",
@@ -347,7 +364,9 @@
      "You got it wrong",
      "you do't know?",
      "don t know",
-     "your ansewr is wrong"
+     "your ansewr is wrong",
+     "you keep saying you're not sure",
+     "why won't you answer?"
     ],
     "ar": [
      "لماذا تقول إنك غير متأكد؟",
@@ -359,7 +378,9 @@
      "أخطأت",
      "انت لا تعف؟",
      "تقول انك غير",
-     "لم تفهم سالي"
+     "لم تفهم سالي",
+     "دائما تقول لا أعرف",
+     "لماذا لا تجيب؟"
     ]
    },
    "mots": [
@@ -396,7 +417,10 @@
      "Tu envoies mes questions sur internet ?",
      "vous enregisterz mes questions ?",
      "envoies questions sur",
-     "qui peut lire ce que j'ecis ?"
+     "qui peut lire ce que j'ecis ?",
+     "Tu m'espionnes ?",
+     "Quelqu'un regarde ce que j'écris ?",
+     "Vous gardez les conversations ?"
     ],
     "en": [
      "Is my data safe?",
@@ -408,7 +432,10 @@
      "Do you send my questions online?",
      "is my data sfae?",
      "questions kept",
-     "who can see what i tpye?"
+     "who can see what i tpye?",
+     "Do you spy on me?",
+     "Is anyone watching what I write?",
+     "Do you save conversations?"
     ],
     "ar": [
      "هل بياناتي محمية؟",
@@ -420,7 +447,10 @@
      "هل ترسل أسئلتي عبر الإنترنت؟",
      "هل تحفظون ايسلتي؟",
      "ترسل اسيلتي عبر",
-     "من يتطيع رويه ما اكتب؟"
+     "من يتطيع رويه ما اكتب؟",
+     "هل تراقبني؟",
+     "هل يتم التجسس على ما أكتب؟",
+     "هل تحتفظون بالمحادثات؟"
     ]
    },
    "mots": [
@@ -459,7 +489,8 @@
      "télécharger l'appli",
      "comment installer l'applicaion ?",
      "ca s installe",
-     "peut-on le telecahrger sur android ?"
+     "peut-on le telecahrger sur android ?",
+     "récupérer l'appli sur mon téléphone"
     ],
     "en": [
      "How do I install the app?",
@@ -471,7 +502,8 @@
      "download the app",
      "how do i istall the app?",
      "download app",
-     "install the assistnat on my phone"
+     "install the assistnat on my phone",
+     "get the app on my phone"
     ],
     "ar": [
      "كيف أثبت التطبيق؟",
@@ -483,7 +515,9 @@
      "تحميل التطبيق",
      "اضافته الي الشاشه ارلييسيه",
      "يعمل علي ايفون؟",
-     "هل يمكن تحميله علي اندويد؟"
+     "هل يمكن تحميله علي اندويد؟",
+     "تنزيل المساعد على الهاتف",
+     "كيف أنزل التطبيق؟"
     ]
    },
    "mots": [
@@ -584,7 +618,8 @@
      "écriture plus grande",
      "je narrive pas a lire, c'est trop petit",
      "zoomer sur texte",
-     "je vois mal, que fare ?"
+     "je vois mal, que fare ?",
+     "je n'arrive pas à lire les lettres"
     ],
     "en": [
      "How do I make the text bigger?",
@@ -596,7 +631,8 @@
      "larger writing",
      "is the cnotrast good enough?",
      "t see well",
-     "i ca'nt see well"
+     "i ca'nt see well",
+     "the letters are hard to read"
     ],
     "ar": [
      "كيف أكبر النص؟",
@@ -608,7 +644,9 @@
      "كتابة أكبر",
      "زياده حجم احروف",
      "لا استطيع القراءه،",
-     "تكبير الاششه"
+     "تكبير الاششه",
+     "الخط صغير لا أراه",
+     "كيف أكبر الكتابة؟"
     ]
    },
    "mots": [
@@ -709,7 +747,11 @@
      "Pourquoi pas ChatGPT ?",
      "ia frugale defintiion",
      "ne pas utiliser",
-     "pourqoui pas chatgpt ?"
+     "pourqoui pas chatgpt ?",
+     "Est-ce que cet assistant est écologique ?",
+     "Ton fonctionnement pollue ?",
+     "Ce programme use beaucoup d'énergie ?",
+     "L'assistant est-il sobre en énergie ?"
     ],
     "en": [
      "What is frugal AI?",
@@ -721,7 +763,11 @@
      "Why not ChatGPT?",
      "ai fruglity",
      "not chatgpt",
-     "what is frgal ai?"
+     "what is frgal ai?",
+     "Is this assistant green?",
+     "Does this app use much power?",
+     "How energy efficient are you?",
+     "Is your AI good for the planet?"
     ],
     "ar": [
      "ما هو الذكاء الاصطناعي المقتصد؟",
@@ -733,7 +779,11 @@
      "لماذا لا تستعمل شات جي بي تي؟",
      "ما هو الذكاء الاصطنعاي المقتصد؟",
      "الاقتصاد الذكاء الاصطناعي",
-     "ما الاثر البييي للذكاء االصطناعي؟"
+     "ما الاثر البييي للذكاء االصطناعي؟",
+     "هل هذا المساعد صديق للبيئة؟",
+     "هل يستهلك هذا التطبيق طاقة كثيرة؟",
+     "هل أنت مقتصد في الطاقة؟",
+     "هل يلوث هذا المساعد البيئة؟"
     ]
    },
    "mots": [
@@ -831,7 +881,8 @@
      "C'est payant ?",
      "ca prend beaucup de mega ?",
      "combien pese application",
-     "ca coute du creit ?"
+     "ca coute du creit ?",
+     "ça vide mon forfait internet ?"
     ],
     "en": [
      "Does it use a lot of mobile data?",
@@ -843,7 +894,8 @@
      "Do I have to pay?",
      "do i hvae to pay?",
      "use many megabytes",
-     "does it use many megabtyes?"
+     "does it use many megabtyes?",
+     "does it drain my mobile plan?"
     ],
     "ar": [
      "هل يستهلك الكثير من البيانات؟",
@@ -855,7 +907,9 @@
      "هل هو مدفوع؟",
      "هل هو مفوع؟",
      "ياخذ ميغابايت كثيره؟",
-     "هل هو مدوفع؟"
+     "هل هو مدوفع؟",
+     "هل ينقص من باقة الإنترنت؟",
+     "هل يستهلك الميغا؟"
     ]
    },
    "mots": [
@@ -971,7 +1025,8 @@
      "les reponses sont verifiees ?",
      "les reponses sont vreifiees ?",
      "ou viennent reponses",
-     "purquoi tu donnes une source ?"
+     "purquoi tu donnes une source ?",
+     "à quoi sert la source affichée ?"
     ],
     "en": [
      "Why do you show a source?",
@@ -983,7 +1038,8 @@
      "are the answers verified?",
      "how can i check your asnwer?",
      "link under answer",
-     "why do you show a sorce?"
+     "why do you show a sorce?",
+     "what is the source line for?"
     ],
     "ar": [
      "لماذا تعرض المصدر؟",
@@ -995,7 +1051,9 @@
      "هل الإجابات مؤكدة؟",
      "هل الاجبات موكده؟",
      "الاجابات موكده؟",
-     "كيف اتحقق من اابتك؟"
+     "كيف اتحقق من اابتك؟",
+     "ما هذا الرابط أسفل الرد؟",
+     "لماذا تذكر المصدر؟"
     ]
    }
   },
@@ -1081,7 +1139,9 @@
      "Comment supprimer l'app et ses données ?",
      "supprmer l'appli",
      "supprimer app et",
-     "je veux enlever l'asistant de mon ordi"
+     "je veux enlever l'asistant de mon ordi",
+     "enlever l'application de l'ordinateur",
+     "supprimer l'app du PC"
     ],
     "en": [
      "How do I uninstall the app?",
@@ -1093,7 +1153,8 @@
      "How do I delete the app and its data?",
      "how to reomve the app",
      "remove icon from",
-     "how do i deltee the app and its data?"
+     "how do i deltee the app and its data?",
+     "get rid of the app on my laptop"
     ],
     "ar": [
      "كيف ألغي تثبيت التطبيق؟",
@@ -1105,7 +1166,8 @@
      "كيف أحذف التطبيق وبياناته؟",
      "كيف الغي تثبيت التبطيق؟",
      "اريد ازاله المساعد",
-     "كيف امسح التبيق"
+     "كيف امسح التبيق",
+     "إزالة التطبيق من الحاسوب"
     ]
    }
   },
@@ -1302,7 +1364,9 @@
      "intelligence artificiel definition",
      "c'est quoi l'inteligence artificielle ?",
      "intelligence artificielle",
-     "c'est quoi l'itnelligence artificielle ?"
+     "c'est quoi l'itnelligence artificielle ?",
+     "explique l'IA simplement",
+     "c'est quoi l'IA en résumé"
     ],
     "en": [
      "What is artificial intelligence?",
@@ -1314,7 +1378,9 @@
      "artifical intelligence meaning",
      "what is artificial inelligence?",
      "define ai",
-     "what is artificial intleligence?"
+     "what is artificial intleligence?",
+     "explain AI simply",
+     "AI in a nutshell"
     ],
     "ar": [
      "ما هو الذكاء الاصطناعي؟",
@@ -1326,7 +1392,9 @@
      "شرح الذكاء الاصطناعي",
      "ما هو الذكاء الاصطاعي؟",
      "الذكاء الاصطناعي؟",
-     "كيف نعرف الذكاء الاصطنعي؟"
+     "كيف نعرف الذكاء الاصطنعي؟",
+     "اشرح الذكاء الاصطناعي باختصار",
+     "الذكاء الاصطناعي ببساطة"
     ]
    }
   },
@@ -1468,7 +1536,9 @@
      "ia qui invente des faits",
      "confbaulation c'est quoi",
      "hallucination ia",
-     "c'est quoi une halulcination d'ia ?"
+     "c'est quoi une halulcination d'ia ?",
+     "pourquoi l'IA invente des réponses fausses ?",
+     "une IA sûre d'elle mais fausse"
     ],
     "en": [
      "What is an AI hallucination?",
@@ -1480,7 +1550,8 @@
      "AI inventing facts",
      "ai halucination meaning",
      "ais make things",
-     "ai inevnting facts"
+     "ai inevnting facts",
+     "why does AI confidently make things up?"
     ],
     "ar": [
      "ما هي هلوسة الذكاء الاصطناعي؟",
@@ -1492,7 +1563,8 @@
      "ذكاء اصطناعي يخترع الحقائق",
      "هل يمكن للذكاء الاصنطاعي ان يكذب؟",
      "يمكن للذكاء الاصطناعي",
-     "ما هو الترخيف"
+     "ما هو الترخيف",
+     "لماذا يخترع الذكاء الاصطناعي إجابات خاطئة؟"
     ]
    }
   },
@@ -1580,7 +1652,9 @@
      "Quelle méthode de recherche ?",
      "alorithme de recherche utilise",
      "trouves reponse",
-     "tu chercehs comment dans tes fiches ?"
+     "tu chercehs comment dans tes fiches ?",
+     "quel algorithme tu utilises pour chercher ?",
+     "tu cherches comment la bonne fiche ?"
     ],
     "en": [
      "How do you find the answer?",
@@ -1592,7 +1666,8 @@
      "Which search method?",
      "what is b25?",
      "search work",
-     "what is bm5?"
+     "what is bm5?",
+     "which algorithm do you use to search?"
     ],
     "ar": [
      "كيف تجد الإجابة؟",
@@ -1604,7 +1679,8 @@
      "ما طريقة البحث؟",
      "كيف تجد الجاابه؟",
      "تجد الاجابه؟",
-     "كيف تجد الااجبه؟"
+     "كيف تجد الااجبه؟",
+     "ما الخوارزمية التي تستعملها للبحث؟"
     ]
    }
   },
@@ -2483,7 +2559,8 @@
      "zones sans réseau",
      "zones sans reeau",
      "y a-t-il 3g",
-     "covuerture 4g monde"
+     "covuerture 4g monde",
+     "combien de gens captent la 3G ?"
     ],
     "en": [
      "What share of the world has 4G?",
@@ -2495,7 +2572,8 @@
      "areas without network",
      "mobile network covergae",
      "share world has",
-     "what shrae of the world has 4g?"
+     "what shrae of the world has 4g?",
+     "how many people can get a 3G signal?"
     ],
     "ar": [
      "ما نسبة العالم التي لديها الجيل الرابع؟",
@@ -2507,7 +2585,8 @@
      "مناطق بدون شبكة",
      "كم شخصا تطيهم شبكه الجيل الرابع",
      "نسبه العالم التي",
-     "ما نسبه العالم التي لديها الجيل ارابع؟"
+     "ما نسبه العالم التي لديها الجيل ارابع؟",
+     "كم شخصا يلتقط إشارة الجيل الثالث؟"
     ]
    }
   },
@@ -2651,7 +2730,8 @@
      "mon nom c'est une donnée personnelle ?",
      "mon nom c'est une donnee personelle ?",
      "exemples donnees personnelles",
-     "mon numero est une donnee persnnelle ?"
+     "mon numero est une donnee persnnelle ?",
+     "définition légale des données personnelles"
     ],
     "en": [
      "What is personal data?",
@@ -2663,7 +2743,8 @@
      "is my name personal data?",
      "is my name perosnal data?",
      "name personal data",
-     "personal data deifnition"
+     "personal data deifnition",
+     "legal definition of personal data"
     ],
     "ar": [
      "ما هي المعطيات الشخصية؟",
@@ -2675,7 +2756,8 @@
      "هل اسمي معطى شخصي؟",
      "ما هي امعطيات الشخصيه؟",
      "رقم هاتفي معطي",
-     "بيناات شخصيه"
+     "بيناات شخصيه",
+     "التعريف القانوني للمعطيات الشخصية"
     ]
    }
   },
@@ -2708,7 +2790,8 @@
      "effacer mes infos d'un site",
      "comment savoir ce qu'une etreprise sait sur moi ?",
      "faire supprimer donnees",
-     "quels sont mes droits sur mes donnes ?"
+     "quels sont mes droits sur mes donnes ?",
+     "demander à une entreprise d'effacer mes données"
     ],
     "en": [
      "How do I get my data deleted?",
@@ -2720,7 +2803,8 @@
      "erase my info from a website",
      "gdpr right of accss",
      "erase info from",
-     "gdpr right of accses"
+     "gdpr right of accses",
+     "ask a company to delete what it knows about me"
     ],
     "ar": [
      "كيف أحذف بياناتي؟",
@@ -2732,7 +2816,8 @@
      "محو معلوماتي من موقع",
      "حق الاطاع في rgpd",
      "الحق النسيان",
-     "كيف اعرف ما تعفه شركه عني؟"
+     "كيف اعرف ما تعفه شركه عني؟",
+     "أطلب من شركة حذف معلوماتي"
     ]
    }
   },
@@ -2874,7 +2959,8 @@
      "réseau wifi ouvert danger",
      "pus-je faire ma banque sur le wifi public ?",
      "puis-je faire banque",
-     "pis-je faire ma banque sur le wifi public ?"
+     "pis-je faire ma banque sur le wifi public ?",
+     "wifi public d'un café, je risque quoi ?"
     ],
     "en": [
      "Is public wifi dangerous?",
@@ -2886,7 +2972,8 @@
      "open wifi danger",
      "is public wifi dangeruos?",
      "public wifi dangerous",
-     "free wifi seurity"
+     "free wifi seurity",
+     "risks of the free wifi in a cafe"
     ],
     "ar": [
      "هل الواي فاي العام خطير؟",
@@ -2898,7 +2985,8 @@
      "خطر الشبكة المفتوحة",
      "امان الواي فاي الجاني",
      "الاتصال بواي فاي",
-     "هل اواي فاي العام خطير؟"
+     "هل اواي فاي العام خطير؟",
+     "ما خطر شبكة الواي فاي المجانية في مكان عام؟"
     ]
    }
   },
@@ -3434,7 +3522,8 @@
      "combien de ressources tu utilises",
      "rapdiite des reponses",
      "faut carte graphique",
-     "tu uilises un serveur ?"
+     "tu uilises un serveur ?",
+     "ça tourne sur un vieux téléphone ?"
     ],
     "en": [
      "Do you need a powerful computer?",
@@ -3446,7 +3535,8 @@
      "how many resources do you use",
      "do you need a powerful cmputer?",
      "use server",
-     "do you need a powerful computre?"
+     "do you need a powerful computre?",
+     "does it run on an old phone?"
     ],
     "ar": [
      "هل تحتاج حاسوبا قويا؟",
@@ -3458,7 +3548,9 @@
      "كم من الموارد تستخدم",
      "سرعه الاجاات",
      "تحتاج حاسوبا قويا؟",
-     "كم من الوارد تستخدم"
+     "كم من الوارد تستخدم",
+     "هل يحتاج حاسوبا متطورا؟",
+     "هل يعمل على هاتف ضعيف؟"
     ]
    }
   }

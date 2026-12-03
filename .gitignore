@@ -3,3 +3,4 @@ tests/captures/
 node_modules/
 .impeccable/
 dist/
+__pycache__/
