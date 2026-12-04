@@ -89,45 +89,61 @@ Format d'une fiche dans `knowledge.json` :
 
 ## 4. Couleurs et design
 
-Palette inspirée de la Mauritanie (vert du drapeau, sable, or), avec des contrastes lisibles.
+Style sobre et épuré, proche des assistants conversationnels actuels : fond neutre, une seule couleur d'accent, discrète. Thème sombre automatique (`prefers-color-scheme: dark`).
 
-| Rôle | Couleur | Code |
+| Rôle | Clair | Sombre |
 | --- | --- | --- |
-| Principale (boutons, en-tête) | Vert profond | `#0B6B3A` |
-| Fond | Sable clair | `#FAF6EE` |
-| Cartes et bulles de chat | Blanc | `#FFFFFF` |
-| Texte | Presque noir | `#1C1917` |
-| Texte secondaire | Gris chaud | `#57534E` |
-| Accent (décoration seulement, jamais du texte) | Or | `#E0A800` |
-| Badge « en ligne » | Vert | `#15803D` |
-| Badge « hors ligne » | Orange brûlé | `#B45309` |
-| Erreur / « pas sûr » | Rouge | `#B91C1C` |
-| Badge « IA locale » (Ollama) | Violet | `#6D28D9` |
+| Fond | `#FFFFFF` | `#212121` |
+| Barre de saisie, bulles de l'utilisateur, langue choisie | `#F4F4F4` | `#2F2F2F` |
+| Survol des boutons à icône | `#ECECEC` | `#3A3A3A` |
+| Texte | `#0D0D0D` | `#ECECEC` |
+| Texte secondaire (ligne sous les réponses, statut, aide) | `#5D5D5D` | `#B4B4B4` |
+| Bordures (pastilles, avatar) | `#E5E5E5` | `#3A3A3A` |
+| **Accent** (points d'état, curseur, barre de progression ; jamais du texte) | `#10A37F` | `#10A37F` |
+| Focus (contours, bord de la barre de saisie) | `#0D8A6B` (même vert, plus foncé : 3:1 sur `#F4F4F4`) | `#10A37F` |
+| Bouton Envoyer (flèche) | `#0D0D0D` (flèche blanche) | `#ECECEC` (flèche `#0D0D0D`) |
+| Envoyer désactivé | `#D7D7D7` | `#4A4A4A` |
+| Micro pendant l'écoute | `#DC2626` (icône blanche) | `#DC2626` |
+| Point « hors ligne » (réponse calculée sur l'appareil) | `#10A37F` | `#10A37F` |
+| Point « IA locale » (Ollama) | `#7C3AED` | `#A78BFA` |
+| Point « pas sûr » / statut « réseau coupé » | `#D97706` | `#F59E0B` |
+| Point « hors sujet » / statut « chargement » | `#8E8E8E` | `#8E8E8E` |
 
-Variables CSS à utiliser :
+Les variables CSS sont dans style.css (`--fond`, `--surface`, `--survol`, `--texte`, `--texte-2`, `--bord`, `--accent`, `--focus`, `--bouton`, `--bouton-texte`, `--inactif`, `--ecoute`, `--mode-*`).
 
-```css
-:root {
-  --principale: #0B6B3A;
-  --fond: #FAF6EE;
-  --carte: #FFFFFF;
-  --texte: #1C1917;
-  --texte-2: #57534E;
-  --accent: #E0A800;
-  --en-ligne: #15803D;
-  --hors-ligne: #B45309;
-  --erreur: #B91C1C;
-  --ia-locale: #6D28D9;
-}
-```
+Contrastes (WCAG 2.1) :
+
+| Couple | Clair | Sombre |
+| --- | --- | --- |
+| Texte / fond | 19,4:1 | 13,6:1 |
+| Texte / barre de saisie et bulles | 17,7:1 | 11,3:1 |
+| Texte secondaire / fond | 6,6:1 | 7,8:1 |
+| Texte secondaire / barre de saisie | 6,0:1 | 6,5:1 |
+| Flèche du bouton Envoyer | 19,4:1 | 16,5:1 |
+| Icône blanche du micro en écoute | 4,8:1 | 4,8:1 |
+| Focus / fond (3:1 demandé) | 4,3:1 | 5,0:1 |
+| Focus / barre de saisie (3:1 demandé) | 3,9:1 | 4,2:1 |
+| Points d'état / fond (3:1 demandé, et toujours suivis d'un texte) | 3,2 à 5,7:1 | 4,9 à 7,5:1 |
+
+Le vert `#10A37F` ne fait que 2,9:1 sur `#F4F4F4` : en clair, le focus utilise donc `#0D8A6B`.
+
+Mise en page :
+
+- Conversation centrée, 768 px de large au plus.
+- Utilisateur : bulle arrondie `#F4F4F4`, à droite (à gauche en arabe). Assistant : sans bulle, petit avatar rond à côté.
+- Sous chaque réponse, une ligne discrète en gris : 🔊 (icône), source, temps de réponse, point coloré + mode.
+- Suggestions : pastilles arrondies à bordure fine.
+- En-tête minimal, collé en haut : nom à gauche ; point d'état + texte, puis FR/EN/AR à droite. Sous 576 px, seul le point reste visible ; le texte est toujours lu par les lecteurs d'écran.
+- Barre de saisie collée en bas, arrondie (26 px), qui grandit avec le texte (12 rem au plus). Entrée envoie, Maj+Entrée va à la ligne. Deux boutons ronds à icône SVG seule : micro (rouge et pulsation pendant l'écoute) et Envoyer (inactif quand le champ est vide).
 
 Règles de design :
 
-- Police système, sans Google Fonts, pour fonctionner hors ligne.
-- Mobile d'abord ; boutons d'au moins 44 px ; contraste WCAG AA.
-- Arabe : `dir="rtl"` sur la page quand la langue est AR.
-- Navigation complète au clavier, label ARIA sur chaque bouton.
-- Images en SVG uniquement.
+- Police système (`system-ui`), sans police externe, pour fonctionner hors ligne.
+- Mobile d'abord (360 px) ; zones cliquables d'au moins 40 px ; contraste WCAG AA.
+- Boutons à icône seule : `aria-label` et `title` dans les 3 langues, focus visible.
+- Arabe : `dir="rtl"` sur la page, propriétés CSS logiques (`inline-start`…).
+- Animations coupées sous `prefers-reduced-motion`.
+- Images et icônes en SVG uniquement.
 
 ## 5. Plan de la nuit (seul)
 

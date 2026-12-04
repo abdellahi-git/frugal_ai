@@ -2,10 +2,12 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
   <title>Assistant Frugal AI</title>
   <meta name="description" content="Assistant léger qui répond en français, anglais et arabe, même sans Internet.">
-  <meta name="theme-color" content="#0B6B3A">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -15,23 +17,22 @@
   <a class="saut" href="#question" data-t="aller">Aller à la question</a>
 
   <header class="entete">
-    <div class="marque">
-      <img src="icon.svg" alt="" width="36" height="36">
-      <h1 data-t="titre">Assistant Frugal AI</h1>
-    </div>
-    <div class="langues" role="group" data-ta="choixLangue" aria-label="Choisir la langue">
-      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
-      <button type="button" data-lang="ar" lang="ar" aria-label="العربية">AR</button>
+    <h1 class="marque" data-t="titre">Assistant Frugal AI</h1>
+    <div class="entete-droite">
+      <p class="statut" data-tt="badgeTitre" title="Les réponses sont calculées sur votre appareil, sans Internet.">
+        <span class="point" aria-hidden="true"></span>
+        <span id="reseau" class="reseau" role="status"></span>
+      </p>
+      <div class="langues" role="group" data-ta="choixLangue" aria-label="Choisir la langue">
+        <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="ar" lang="ar" aria-label="العربية">AR</button>
+      </div>
     </div>
   </header>
 
   <!-- Module à brancher dans l'application du sujet national : cette section + search.js + app.js + knowledge.json -->
   <main id="assistant-frugal" class="assistant">
-    <div class="etat">
-      <span class="badge badge-hors-ligne" data-t="badge" data-tt="badgeTitre">Hors ligne</span>
-      <span id="reseau" class="reseau" role="status"></span>
-    </div>
     <p class="intro" data-t="intro">Posez une question. La réponse est calculée sur votre appareil, même sans Internet.</p>
 
     <ol id="fil" class="fil" role="log" aria-live="polite" data-ta="conversation" aria-label="Conversation"></ol>
@@ -45,23 +46,29 @@
       </ul>
     </details>
 
-    <p id="voix-etat" class="voix-etat" role="status" aria-live="polite" hidden></p>
-    <p id="voix-telechargement" class="voix-telechargement" role="status" hidden>
-      <span id="voix-telechargement-texte"></span>
-      <progress id="voix-progression" class="voix-progression"></progress>
-    </p>
-    <form id="formulaire" class="formulaire" autocomplete="off">
-      <label for="question" class="visuel-cache" data-t="label">Votre question</label>
-      <input id="question" name="question" type="text" maxlength="300" required disabled
-             autocomplete="off" spellcheck="false" data-tp="exemple">
-      <button type="button" id="parler" class="parler" data-t="parler" data-ta="parlerLabel" aria-label="Parler : dicter votre question (Ctrl+Espace)" aria-pressed="false" aria-keyshortcuts="Control+Space" disabled>🎤 Parler</button>
-      <button type="submit" id="envoyer" data-t="envoyer" disabled>Envoyer</button>
-    </form>
+    <div class="saisie">
+      <p id="voix-etat" class="voix-etat" role="status" aria-live="polite" hidden></p>
+      <p id="voix-telechargement" class="voix-telechargement" role="status" hidden>
+        <span id="voix-telechargement-texte"></span>
+        <progress id="voix-progression" class="voix-progression"></progress>
+      </p>
+      <form id="formulaire" class="formulaire" autocomplete="off">
+        <label for="question" class="visuel-cache" data-t="label">Votre question</label>
+        <textarea id="question" name="question" rows="1" maxlength="300" required disabled
+                  autocomplete="off" spellcheck="false" dir="auto" data-tp="exemple"></textarea>
+        <button type="button" id="parler" class="icone parler" data-ta="parlerLabel" data-tt="parlerTitre"
+                aria-label="Parler : dicter votre question (Ctrl+Espace)" title="Parler (Ctrl+Espace)"
+                aria-pressed="false" aria-keyshortcuts="Control+Space" disabled>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/></svg>
+        </button>
+        <button type="submit" id="envoyer" class="icone envoyer" data-ta="envoyer" data-tt="envoyer"
+                aria-label="Envoyer" title="Envoyer" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </button>
+      </form>
+      <p class="pied" data-t="pied">Réponses calculées sur votre appareil. Aucune question n'est enregistrée.</p>
+    </div>
   </main>
-
-  <footer class="pied">
-    <p data-t="pied">Réponses calculées sur votre appareil. Aucune question n'est enregistrée.</p>
-  </footer>
 
   <script src="classifier.js" defer></script>
   <script src="search.js" defer></script>

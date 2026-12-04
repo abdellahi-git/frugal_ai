@@ -136,8 +136,8 @@ let s;
 try {
   console.log('1. En ligne, français, Whisper forcé (?voix=local), au clic');
   s = await session('question-fr.wav', `http://localhost:${PORT}/?lang=fr&voix=local`, { horsLigne: false });
-  verifier(await s.js(`document.getElementById('parler').textContent === '🎤 Parler' && document.getElementById('parler').getAttribute('aria-label').startsWith('Parler')`),
-    'bouton « 🎤 Parler », avec aria-label');
+  verifier(await s.js(`!document.getElementById('parler').textContent.trim() && document.getElementById('parler').getAttribute('aria-label').startsWith('Parler')`),
+    'bouton 🎤 (icône seule), avec aria-label « Parler… »');
   const avantVoix = await s.js(`performance.getEntriesByType('resource').filter(r => r.name.includes('/voix/')).length`);
   verifier(avantVoix === 0, 'Whisper n’est pas chargé au démarrage (aucune requête vers voix/)');
   mesures.memoireAvant = memoire();
@@ -164,7 +164,7 @@ try {
   serveur.kill(); await attendre(300);
   s = await session('question-ar.wav', `http://localhost:${PORT}/?lang=ar`, { horsLigne: true });
   verifier(await s.js(`!navigator.onLine && FrugalVoix.moteur() === 'whisper'`), 'hors ligne : moteur Whisper choisi tout seul');
-  verifier(await s.js(`document.getElementById('parler').textContent === '🎤 تكلم'`), 'bouton « 🎤 تكلم »');
+  verifier(await s.js(`document.getElementById('parler').getAttribute('aria-label').startsWith('تكلم')`), 'bouton 🎤 avec aria-label « تكلم… »');
   r = await parler(s, { clavier: true });
   console.log('    états vus :', [...vus(r)].join(' | '));
   console.log(`    champ : « ${r.champ} » → question envoyée : « ${r.question} »`);

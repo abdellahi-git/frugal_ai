@@ -6,7 +6,7 @@
   var TEXTES = {
     fr: {
       titre: 'Assistant Frugal AI', aller: 'Aller à la question', choixLangue: 'Choisir la langue',
-      badge: 'Hors ligne', badgeTitre: 'Les réponses sont calculées sur votre appareil, sans Internet.',
+      badgeTitre: 'Les réponses sont calculées sur votre appareil, sans Internet.',
       intro: 'Posez une question. La réponse est calculée sur votre appareil, même sans Internet.',
       conversation: 'Conversation', suggestionsLabel: 'Questions proposées',
       label: 'Votre question', exemple: 'Ex. : Ça marche sans Internet ?', envoyer: 'Envoyer',
@@ -15,8 +15,8 @@
       modes: { 'hors-ligne': 'Hors ligne', 'conversation': 'Hors ligne', 'hors-sujet': 'Hors sujet', 'incertain': 'Pas sûr', 'ia-locale': 'IA locale' },
       reflechit: "L'IA réfléchit…", iaPrete: 'IA locale prête',
       proposer: 'Vous vouliez peut-être demander :', exemples: 'Par exemple :',
-      ecouter: '🔊 Lire', arreter: '⏹ Arrêter', ecouterLabel: 'Lire la réponse à voix haute',
-      parler: '🎤 Parler', parlerLabel: 'Parler : dicter votre question (Ctrl+Espace)',
+      ecouter: 'Lire', arreter: 'Arrêter la lecture', ecouterLabel: 'Lire la réponse à voix haute',
+      parlerLabel: 'Parler : dicter votre question (Ctrl+Espace)', parlerTitre: 'Parler (Ctrl+Espace)',
       aideVoix: 'Lire et parler : comment ça marche ?',
       aideVoix1: '🔊 Lire : la réponse est lue par une voix installée sur votre appareil, sans Internet.',
       aideVoix2: "🎤 Parler (ou Ctrl+Espace) : dites votre question. L'écoute s'arrête après 2 secondes de silence, ou quand vous appuyez de nouveau. Le texte s'affiche dans le champ, puis la question part.",
@@ -30,7 +30,7 @@
     },
     en: {
       titre: 'Frugal AI Assistant', aller: 'Skip to the question', choixLangue: 'Choose the language',
-      badge: 'Offline', badgeTitre: 'Answers are computed on your device, without Internet.',
+      badgeTitre: 'Answers are computed on your device, without Internet.',
       intro: 'Ask a question. The answer is computed on your device, even without Internet.',
       conversation: 'Conversation', suggestionsLabel: 'Suggested questions',
       label: 'Your question', exemple: 'E.g. Does it work without Internet?', envoyer: 'Send',
@@ -39,8 +39,8 @@
       modes: { 'hors-ligne': 'Offline', 'conversation': 'Offline', 'hors-sujet': 'Off topic', 'incertain': 'Not sure', 'ia-locale': 'Local AI' },
       reflechit: 'The AI is thinking…', iaPrete: 'Local AI ready',
       proposer: 'Did you mean:', exemples: 'For example:',
-      ecouter: '🔊 Read aloud', arreter: '⏹ Stop', ecouterLabel: 'Read aloud the answer',
-      parler: '🎤 Speak', parlerLabel: 'Speak: dictate your question (Ctrl+Space)',
+      ecouter: 'Read aloud', arreter: 'Stop reading', ecouterLabel: 'Read aloud the answer',
+      parlerLabel: 'Speak: dictate your question (Ctrl+Space)', parlerTitre: 'Speak (Ctrl+Space)',
       aideVoix: 'Read aloud and speak: how does it work?',
       aideVoix1: '🔊 Read aloud: the answer is read by a voice installed on your device, without Internet.',
       aideVoix2: '🎤 Speak (or Ctrl+Space): say your question. Listening stops after 2 seconds of silence, or when you press again. The text appears in the field, then the question is sent.',
@@ -54,7 +54,7 @@
     },
     ar: {
       titre: 'مساعد الذكاء الاصطناعي المقتصد', aller: 'انتقل إلى السؤال', choixLangue: 'اختر اللغة',
-      badge: 'بدون إنترنت', badgeTitre: 'تُحسب الإجابات على جهازك، بدون إنترنت.',
+      badgeTitre: 'تُحسب الإجابات على جهازك، بدون إنترنت.',
       intro: 'اطرح سؤالا. تُحسب الإجابة على جهازك، حتى بدون إنترنت.',
       conversation: 'المحادثة', suggestionsLabel: 'أسئلة مقترحة',
       label: 'سؤالك', exemple: 'مثال: هل يعمل بدون إنترنت؟', envoyer: 'إرسال',
@@ -63,8 +63,8 @@
       modes: { 'hors-ligne': 'بدون إنترنت', 'conversation': 'بدون إنترنت', 'hors-sujet': 'خارج الموضوع', 'incertain': 'غير متأكد', 'ia-locale': 'ذكاء اصطناعي محلي' },
       reflechit: 'الذكاء الاصطناعي يفكر…', iaPrete: 'الذكاء الاصطناعي المحلي جاهز',
       proposer: 'ربما تقصد:', exemples: 'مثلا:',
-      ecouter: '🔊 اقرأ', arreter: '⏹ إيقاف', ecouterLabel: 'اقرأ الإجابة بصوت عال',
-      parler: '🎤 تكلم', parlerLabel: 'تكلم: أمل سؤالك (Ctrl+Space)',
+      ecouter: 'اقرأ', arreter: 'إيقاف القراءة', ecouterLabel: 'اقرأ الإجابة بصوت عال',
+      parlerLabel: 'تكلم: أمل سؤالك (Ctrl+Space)', parlerTitre: 'تكلم (Ctrl+Space)',
       aideVoix: 'القراءة والكلام: كيف يعملان؟',
       aideVoix1: '🔊 اقرأ: تُقرأ الإجابة بصوت مثبت على جهازك، بدون إنترنت.',
       aideVoix2: '🎤 تكلم (أو Ctrl+Space): قل سؤالك. يتوقف الاستماع بعد ثانيتين من الصمت، أو عند الضغط مرة أخرى. يظهر النص في الخانة ثم يُرسل السؤال.',
@@ -78,6 +78,26 @@
     }
   };
   var VOIX = { fr: 'fr-FR', en: 'en-US', ar: 'ar-SA' };
+  // Icônes SVG (constantes du code, jamais de texte venu de l'utilisateur).
+  var ICONES = {
+    avatar: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1"/><circle cx="12" cy="12" r="2.2"/>',
+    lire: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+    arreter: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>'
+  };
+  function icone(nom) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.innerHTML = ICONES[nom];
+    return svg;
+  }
+  function avatar() {
+    var a = element('span', 'avatar');
+    a.setAttribute('aria-hidden', 'true');
+    a.appendChild(icone('avatar'));
+    return a;
+  }
   var CLE_LANGUE = 'frugal-ai-langue'; // seule donnée gardée : le choix de langue
 
   var racine = document.documentElement;
@@ -142,6 +162,10 @@
     else if (horsLignePret) morceaux.push(T().pret);
     if (ia.dispo) morceaux.push(T().iaPrete);
     reseau.textContent = morceaux.join(' · ');
+    var statut = reseau.parentNode;
+    statut.classList.toggle('statut-erreur', etatChargement === 'erreur');
+    statut.classList.toggle('statut-coupe', etatChargement !== 'erreur' && !navigator.onLine);
+    statut.classList.toggle('statut-pret', etatChargement === 'pret' && navigator.onLine);
   }
 
   // Sépare « Titre — https://… » pour faire de l'URL un lien.
@@ -170,23 +194,27 @@
     var li = element('li', 'message message-assistant' + (r.mode === 'incertain' ? ' message-incertain' : ''));
     li.lang = langue;
     li.dir = langue === 'ar' ? 'rtl' : 'ltr'; // garde son sens si l'on change de langue ensuite
-    li.appendChild(element('span', 'visuel-cache', T().assistant + ' : '));
+    li.appendChild(avatar());
+    var corps = li.appendChild(element('div', 'corps'));
+    corps.appendChild(element('span', 'visuel-cache', T().assistant + ' : '));
     // La réponse est dans la langue de la question, qui peut différer de l'interface.
     var lr = r.langue || langue, texte = element('p', 'texte', r.texte);
     texte.lang = lr;
     texte.dir = lr === 'ar' ? 'rtl' : 'ltr';
-    li.appendChild(texte);
+    corps.appendChild(texte);
     var meta = element('div', 'meta');
-    meta.appendChild(element('span', 'badge badge-' + r.mode, T().modes[r.mode]));
-    meta.appendChild(element('span', '', T().duree.replace('{ms}', duree < 100 ? duree.toFixed(1) : Math.round(duree))));
     if (synthese) meta.appendChild(boutonEcouter(r.texte, lr));
     if (r.source) meta.appendChild(ligneSource(r.source));
-    li.appendChild(meta);
+    meta.appendChild(element('span', 'duree', T().duree.replace('{ms}', duree < 100 ? duree.toFixed(1) : Math.round(duree))));
+    meta.appendChild(element('span', 'mode mode-' + r.mode, T().modes[r.mode]));
+    corps.appendChild(meta);
     // Pas sûr : 3 questions proches à essayer, dans la langue de la question.
     if (r.suggestions && r.suggestions.length) {
       var titre = element('p', 'proposer', TEXTES[lr][r.exemples ? 'exemples' : 'proposer']);
       titre.id = 'proposer-' + (++compteur);
-      li.appendChild(titre);
+      titre.lang = lr;
+      titre.dir = lr === 'ar' ? 'rtl' : 'ltr';
+      corps.appendChild(titre);
       var zone = element('div', 'suggestions');
       zone.setAttribute('role', 'group');
       zone.setAttribute('aria-labelledby', titre.id);
@@ -198,7 +226,7 @@
         b.addEventListener('click', function () { envoyer(s.texte); });
         zone.appendChild(b);
       });
-      li.appendChild(zone);
+      corps.appendChild(zone);
     }
     fil.appendChild(li);
     li.scrollIntoView({ block: 'nearest' });
@@ -236,7 +264,8 @@
   function messageAttente() {
     var li = element('li', 'message message-attente');
     li.setAttribute('aria-busy', 'true');
-    li.appendChild(element('p', '', T().reflechit));
+    li.appendChild(avatar());
+    li.appendChild(element('div', 'corps')).appendChild(element('p', '', T().reflechit));
     fil.appendChild(li);
     li.scrollIntoView({ block: 'nearest' });
     return li;
@@ -252,6 +281,14 @@
   }
 
   var occupe = false;
+  // La barre de saisie grandit avec le texte (12 rem au plus), et Envoyer s'active quand il y a du texte.
+  function majChamp() {
+    bouton.disabled = !pret || occupe || !champ.value.trim();
+    if (!CSS.supports || !CSS.supports('field-sizing', 'content')) {
+      champ.style.height = 'auto';
+      champ.style.height = champ.scrollHeight + 'px';
+    }
+  }
   function envoyer(question) {
     question = String(question || '').trim();
     if (!question || !pret || occupe) return;
@@ -264,6 +301,7 @@
     }
     journal(r, performance.now() - debut);
     champ.value = '';
+    majChamp();
     champ.focus();
     // Intentions (salutation, merci, aide…) et hors sujet : jamais envoyées au modèle.
     var ids = ia.dispo && r.diagnostic ? window.FrugalAI.passages(question, r) : [];
@@ -272,7 +310,8 @@
       verifierIA(false);
       return;
     }
-    occupe = bouton.disabled = true;
+    occupe = true;
+    majChamp();
     var attente = messageAttente();
     demanderIA(question, r.langue, ids).then(function (g) {
       if (g.statut !== 'ok') { console.info('[Frugal AI] IA locale : pas de réponse sûre → classifieur + BM25'); return r; }
@@ -288,7 +327,7 @@
     }).then(function (rep) {
       fil.removeChild(attente);
       occupe = false;
-      bouton.disabled = false;
+      majChamp();
       messageAssistant(rep, performance.now() - debut);
     });
   }
@@ -313,13 +352,16 @@
   function finLecture() {
     if (!lectureEnCours) return;
     lectureEnCours.setAttribute('aria-pressed', 'false');
-    lectureEnCours.textContent = TEXTES[lectureEnCours.dataset.langue].ecouter;
+    lectureEnCours.title = TEXTES[lectureEnCours.dataset.langue].ecouter;
+    lectureEnCours.replaceChildren(icone('lire'));
     lectureEnCours = null;
   }
 
   function boutonEcouter(texte, l) {
-    var b = element('button', 'ecouter', T().ecouter);
+    var b = element('button', 'icone ecouter');
     b.type = 'button';
+    b.title = T().ecouter;
+    b.appendChild(icone('lire'));
     b.dataset.langue = l;
     b.setAttribute('aria-pressed', 'false');
     b.setAttribute('aria-label', T().ecouterLabel);
@@ -336,7 +378,8 @@
       u.onend = u.onerror = function () { if (lectureEnCours === b) finLecture(); };
       lectureEnCours = b;
       b.setAttribute('aria-pressed', 'true');
-      b.textContent = TEXTES[l].arreter;
+      b.title = TEXTES[l].arreter;
+      b.replaceChildren(icone('arreter'));
       synthese.speak(u);
     });
     return b;
@@ -349,6 +392,10 @@
   document.getElementById('formulaire').addEventListener('submit', function (e) {
     e.preventDefault();
     envoyer(champ.value);
+  });
+  champ.addEventListener('input', majChamp);
+  champ.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); envoyer(champ.value); }
   });
   window.addEventListener('online', function () { afficherReseau(); verifierIA(true); });
   window.addEventListener('offline', afficherReseau);
@@ -373,6 +420,7 @@
       langue: function () { return langue; },
       quandTexte: function (texte) {
         champ.value = texte;
+        majChamp();
         setTimeout(function () { envoyer(texte); }, 600); // le temps de voir le texte reconnu
       },
       // Mesures dans la console, sans le texte dicté.
@@ -397,7 +445,8 @@
       window.FrugalAI.charger(donnees[0], donnees[1], donnees[2]);
       pret = true;
       etatChargement = 'pret';
-      champ.disabled = bouton.disabled = false;
+      champ.disabled = false;
+      majChamp();
       brancherVoix();
       afficherSuggestions();
       afficherReseau();

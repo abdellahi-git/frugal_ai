@@ -88,8 +88,8 @@ async function demander(question) {
     champ.value = ${JSON.stringify(question)};
     document.getElementById('formulaire').requestSubmit();
     const m = [...document.querySelectorAll('.message-assistant')].pop();
-    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.badge').textContent,
-      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.meta span:nth-child(2)').textContent };
+    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.mode').textContent,
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent };
   })()`);
 }
 // Saisie réelle : focus sur le champ, texte tapé par le clavier du navigateur, puis Entrée.
@@ -101,8 +101,8 @@ async function taper(question) {
   await jusqua(`document.querySelectorAll('.message-assistant').length > ${avant}`);
   return js(`(() => {
     const m = [...document.querySelectorAll('.message-assistant')].pop();
-    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.badge').textContent,
-      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.meta span:nth-child(2)').textContent };
+    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.mode').textContent,
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent };
   })()`);
 }
 // Envoie une question et attend la réponse (l'IA locale répond de façon asynchrone).
@@ -114,8 +114,8 @@ async function demanderEtAttendre(question) {
   await jusqua(`document.querySelectorAll('.message-assistant').length > ${avant}`, 20000);
   const r = await js(`(() => {
     const m = [...document.querySelectorAll('.message-assistant')].pop();
-    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.badge').textContent,
-      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.meta span:nth-child(2)').textContent };
+    return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.mode').textContent,
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent };
   })()`);
   return { ...r, attente };
 }
@@ -176,25 +176,47 @@ try {
     ordre.push(await js(`(e => e.id || e.dataset.lang || e.className || e.textContent.slice(0, 20))(document.activeElement)`));
   }
   verifier(ordre[0] === 'saut' && ordre.slice(1, 4).join() === 'fr,en,ar' && ordre.includes('question'), 'ordre clavier : ' + ordre.join(' → '));
-  verifier(await js(`getComputedStyle(document.activeElement).outlineStyle !== 'none'`), 'focus visible');
+  // Champ : le focus est montré par le bord de la barre de saisie (vert) ; boutons : contour vert.
+  verifier(await js(`document.activeElement.id === 'question' && ['rgb(13, 138, 107)', 'rgb(16, 163, 127)'].includes(getComputedStyle(document.getElementById('formulaire')).borderTopColor)`),
+    'focus visible sur le champ : bord vert de la barre de saisie (#0D8A6B en clair, #10A37F en sombre)');
+  await touche('Tab');
+  verifier(await js(`document.activeElement.id === 'parler' && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), 'focus visible sur le bouton 🎤 (contour)');
   await js(`document.querySelector('#suggestions button').focus()`);
   const avant = await js(`document.querySelectorAll('.message-assistant').length`);
   await touche('Enter');
   verifier(await jusqua(`document.querySelectorAll('.message-assistant').length === ${avant + 1}`), 'Entrée sur une suggestion → réponse');
-  verifier(await js(`!!document.querySelector('.ecouter[aria-label]')`), 'bouton « 🔊 Lire » présent, avec label ARIA');
+  verifier(await js(`!!document.querySelector('.ecouter[aria-label="Lire la réponse à voix haute"][title="Lire"] svg')`), 'bouton 🔊 (icône) avec aria-label « Lire la réponse à voix haute » et title');
+
+  // Boutons à icône seule : aria-label et title dans les 3 langues, 40 px au moins, Envoyer inactif si le champ est vide.
+  const libelles = {};
+  for (const l of ['fr', 'en', 'ar']) {
+    await js(`document.querySelector('[data-lang=${l}]').click()`);
+    libelles[l] = await js(`['parler', 'envoyer'].map(id => document.getElementById(id).getAttribute('aria-label') + ' | ' + document.getElementById(id).title).join(' ; ')`);
+  }
+  await js(`document.querySelector('[data-lang=fr]').click()`);
+  verifier(libelles.fr === 'Parler : dicter votre question (Ctrl+Espace) | Parler (Ctrl+Espace) ; Envoyer | Envoyer' &&
+    libelles.en.startsWith('Speak: dictate') && libelles.en.endsWith('Send | Send') &&
+    libelles.ar.startsWith('تكلم: أمل سؤالك') && libelles.ar.endsWith('إرسال | إرسال'), 'aria-label et title des icônes 🎤 / Envoyer en FR, EN, AR');
+  verifier(await js(`['parler', 'envoyer'].every(id => { const r = document.getElementById(id).getBoundingClientRect(); return r.width >= 40 && r.height >= 40 && !document.getElementById(id).textContent.trim(); })`),
+    'boutons 🎤 et Envoyer : icône seule, 40 × 40 px au moins');
+  const envoyerEtat = await js(`(() => { const c = document.getElementById('question'), b = document.getElementById('envoyer');
+    c.value = ''; c.dispatchEvent(new Event('input')); const vide = b.disabled;
+    c.value = 'test'; c.dispatchEvent(new Event('input')); const plein = b.disabled;
+    c.value = ''; c.dispatchEvent(new Event('input')); return vide + '/' + plein; })()`);
+  verifier(envoyerEtat === 'true/false', 'Envoyer désactivé quand le champ est vide, actif dès qu’il y a du texte');
 
   // Lecture vocale : on espionne speechSynthesis.speak (le navigateur headless n'a pas de haut-parleur)
   const lecture = await js(`(() => {
     const lu = [];
     speechSynthesis.speak = u => lu.push({ texte: u.text, langue: u.lang });
     const b = [...document.querySelectorAll('.ecouter')].pop();
-    b.click(); const pendant = b.getAttribute('aria-pressed') + '/' + b.textContent;
-    b.click(); const apres = b.getAttribute('aria-pressed') + '/' + b.textContent;
+    b.click(); const pendant = b.getAttribute('aria-pressed') + '/' + b.title;
+    b.click(); const apres = b.getAttribute('aria-pressed') + '/' + b.title;
     return { lu, pendant, apres, voix: speechSynthesis.getVoices().filter(v => v.localService).map(v => v.lang) };
   })()`);
   verifier(lecture.lu.length === 1 && lecture.lu[0].langue === 'fr-FR' && lecture.lu[0].texte.length > 20,
     '« 🔊 Lire » lit la réponse en fr-FR');
-  verifier(lecture.pendant === 'true/⏹ Arrêter' && lecture.apres === 'false/🔊 Lire', 'deuxième appui : arrêt');
+  verifier(lecture.pendant === 'true/Arrêter la lecture' && lecture.apres === 'false/Lire', 'deuxième appui : arrêt');
   console.log('    voix locales (hors ligne) :', lecture.voix.join(', ') || 'aucune');
 
   // Voix simulées : FR locale (écrite fr_FR comme sur Android) + FR distante, EN distante seulement, aucune AR.
@@ -247,7 +269,9 @@ try {
   await attendre(5200);
   r = await demanderEtAttendre('Ça fonctionne en mode avion ?');
   verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte), 'Ollama arrêté en cours de route → réponse BM25, sans erreur visible');
-  verifier(await js(`!document.querySelector('.message-attente') && !document.getElementById('envoyer').disabled`), "plus d'indicateur, bouton Envoyer actif");
+  verifier(await js(`(() => { const c = document.getElementById('question'); c.value = 'test'; c.dispatchEvent(new Event('input'));
+    const ok = !document.querySelector('.message-attente') && !document.getElementById('envoyer').disabled;
+    c.value = ''; c.dispatchEvent(new Event('input')); return ok; })()`), "plus d'indicateur, bouton Envoyer de nouveau actif");
 
   verifier(/default-src 'self'/.test(csp || ''), 'en-tête Content-Security-Policy envoyé');
   verifier(violations.length === 0, 'aucune violation de CSP' + (violations.length ? ' : ' + violations[0] : ''));

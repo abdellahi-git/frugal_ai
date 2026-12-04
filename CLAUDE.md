@@ -149,9 +149,16 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - fautes corrigées par distance d'édition, seulement dans la langue de la question ;
   - « ل » en début de mot essayé comme « ال » si le mot obtenu est connu (لسلام → السلام).
 - **Langue** : `detecterLangue()` reconnaît aussi les salutations (hello, hi, thanks, bye → en ; bonjour, salut, merci → fr). La réponse est dans la langue de la question.
-- **Interface** :
-  - badges « Hors ligne », « Hors sujet » et « Pas sûr » ;
+- **Interface** (refaite le 4 décembre, style sobre ; palette et contrastes dans PLAN.md, section 4) :
+  - **Palette** : clair `#FFFFFF` / `#F4F4F4` (saisie, bulles) / texte `#0D0D0D` / secondaire `#5D5D5D` / bordures `#E5E5E5` ; sombre automatique `#212121` / `#2F2F2F` / `#ECECEC` / `#B4B4B4` / `#3A3A3A`. Accent unique `#10A37F` (points d'état, curseur, progression) ; focus `#0D8A6B` en clair (3,9:1 sur `#F4F4F4`), `#10A37F` en sombre. Tous les couples sont AA.
+  - Conversation centrée (768 px au plus). Bulle grise à droite pour l'utilisateur (à gauche en arabe). L'assistant n'a pas de bulle ; un petit avatar rond est à côté (`.avatar` + `.corps`).
+  - Sous chaque réponse, une ligne discrète : icône 🔊 (`.ecouter`, aria-label + title), `.source`, `.duree`, `.mode` (point coloré + texte). Les gros badges ont disparu.
+  - En-tête collé en haut : nom ; point d'état (`.statut-pret`, `-coupe`, `-erreur`) + `#reseau` ; FR/EN/AR. Sous 576 px, seul le point est visible.
+  - Barre de saisie collée en bas, arrondie, `<textarea>` qui grandit (`field-sizing: content`, ou `majChamp()` dans app.js). Entrée envoie, Maj+Entrée va à la ligne. Deux boutons ronds à **icône SVG seule** : `#parler` (rouge et pulsation pendant l'écoute) et `#envoyer` (rond noir, flèche blanche ; gris et désactivé si le champ est vide). Libellés par `data-ta` (aria-label) et `data-tt` (title). **Ne jamais remettre `data-t` sur ces boutons** : il remplacerait l'icône par du texte.
+  - « L'IA réfléchit… », avec avatar ; « IA locale » devient un point violet `#7C3AED`.
+  - Captures avant/après : `node tests/captures-design.mjs <préfixe>` → `tests/captures/<préfixe>-<bureau|mobile>-<fr|ar>-<clair|sombre>.png`.
   - les 3 suggestions apparaissent en boutons sous « Vous vouliez peut-être demander : » ;
+  - « Hors sujet » et « Pas sûr » sont des points (gris, orange) dans la ligne sous la réponse ;
   - FR/EN/AR, RTL, clavier, ARIA ;
   - voix locale uniquement.
 - **Intentions de conversation** (sans Ollama) :
@@ -190,8 +197,8 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - Mesures (mesures.md) : 3,7 s par réponse contre 3 ms ; 1,2 Go de mémoire ; 5 réponses rédigées sur 10, dont 4 avec la bonne fiche, contre 8/10 pour classifieur + BM25. **Le mode par défaut reste classifieur + BM25.**
   - README.md créé, avec la section « Mode IA générative locale (optionnel) ».
 - **Voix** :
-  - Le bouton de lecture s'appelle « 🔊 Lire » / « 🔊 Read aloud » / « 🔊 اقرأ » (« ⏹ Arrêter » pendant la lecture).
-  - Bouton **« 🎤 Parler » / « 🎤 Speak » / « 🎤 تكلم »** (voix.js), à côté du champ. Raccourci Ctrl+Espace, `aria-pressed`, `aria-keyshortcuts`. Indicateur « J'écoute… », animé sauf sous prefers-reduced-motion. Arrêt sur un nouvel appui ou après 2 s de silence (6 s sans parole, 20 s au plus). Le texte s'affiche dans le champ, puis la question part après 600 ms. La langue reconnue est celle de l'interface (fr-FR, en-US, ar-SA).
+  - Le bouton de lecture est une icône haut-parleur : aria-label « Lire la réponse à voix haute », title « Lire » (« Arrêter la lecture » et icône carrée pendant la lecture), en fr/en/ar.
+  - Bouton micro (icône seule ; aria-label « Parler : dicter votre question (Ctrl+Espace) » / « Speak: … » / « تكلم: … ») (voix.js), dans la barre de saisie. Raccourci Ctrl+Espace, `aria-pressed`, `aria-keyshortcuts`. Indicateur « J'écoute… », animé sauf sous prefers-reduced-motion. Arrêt sur un nouvel appui ou après 2 s de silence (6 s sans parole, 20 s au plus). Le texte s'affiche dans le champ, puis la question part après 600 ms. La langue reconnue est celle de l'interface (fr-FR, en-US, ar-SA).
   - **En ligne** : Web Speech API. Si elle échoue (réseau, service), on passe à Whisper pour le reste de la visite.
   - **Hors ligne**, ou sans Web Speech : **Whisper tiny q8** (Xenova/whisper-tiny, révision figée) avec Transformers.js 3.7.6, dans un Web Worker (voix-worker.js), sur un seul fil. Chargé **au premier appui sur 🎤 seulement**. Ligne de téléchargement séparée (`#voix-telechargement`), avec la taille réelle ; elle affiche « chargement » au lieu de « téléchargement » si les fichiers sont déjà en cache. Le service worker garde `/voix/` dans le cache `frugal-ai-voix-1`. Le worker est arrêté après 2 min sans usage, ce qui rend environ 700 Mo.
   - L'enregistrement passe par MediaRecorder, branché directement sur le micro (avant, le début de la phrase était perdu). L'AudioContext sert seulement à détecter le silence. L'audio est décodé en 16 kHz, puis **transféré** au worker, qui l'efface après la transcription. Le micro est coupé dès la fin de l'écoute.
@@ -236,6 +243,9 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - Faire relire les phrases en hassaniya et les textes arabes par un locuteur.
 
 ## Bugs et limites connus
+
+- **Ancienne palette encore dans manifest.json et icon.svg** (vert `#0B6B3A`, sable, or). Ils n'ont pas été touchés, car la refonte ne portait que sur index.html, style.css et app.js. L'écran de démarrage de l'application installée garde donc l'ancien vert.
+- **Dans la barre de saisie, Entrée envoie la question, même sur mobile** : on va à la ligne avec Maj+Entrée seulement.
 
 - **Voix : Whisper tiny fait des fautes**, surtout en arabe : « حالي عمل المساعدة وبدون الانترنت » pour « هل يعمل المساعد بدون إنترنت؟ ». La fiche obtenue reste la bonne. Testé seulement avec 2 phrases de synthèse, pas avec de vraies voix. Le hassaniya n'est pas reconnu.
 - **Voix : 63 Mo à télécharger** au premier appui sur 🎤, et +706 Mo de mémoire pendant l'usage. C'est beaucoup pour un téléphone modeste. Sur un tel téléphone, Web Speech (en ligne) reste le moteur par défaut.
