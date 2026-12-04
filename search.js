@@ -349,7 +349,7 @@
     return trouve;
   }
 
-  // Point d'entrée unique de l'assistant (voir PLAN.md, section 2).
+  // Point d'entrée unique de l'assistant (voir docs/PLAN.md, section 2).
   // langue = langue de l'interface ; la réponse est donnée dans la langue de la question.
   // precedente = réponse précédente de l'assistant (mémoire courte pour « oui » / « non »), facultative.
   // Sans réponse assez sûre : « Je ne suis pas sûr » + 3 questions suggérées (les fiches les plus proches).

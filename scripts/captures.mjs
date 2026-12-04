@@ -1,5 +1,5 @@
 // Captures de l'interface : bureau (1280 px) et mobile (360 px), FR et AR, thème clair et sombre.
-// Lancer : node tests/captures-design.mjs [préfixe]   → tests/captures/<préfixe>-<bureau|mobile>-<fr|ar>-<clair|sombre>.png
+// Lancer : node scripts/captures.mjs [préfixe]   → tests/captures/<préfixe>-<bureau|mobile>-<fr|ar>-<clair|sombre>.png
 // Chaque capture montre une conversation : une réponse sourcée, puis une question inconnue (« pas sûr » + suggestions).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const ICI = import.meta.dirname, RACINE = path.resolve(ICI, '..');
 const PORT = 8766, DEBUG = 9335, PREFIXE = process.argv[2] || 'design';
-const CAPTURES = path.join(ICI, 'captures');
+const CAPTURES = path.join(RACINE, 'tests', 'captures');
 const NAV = process.env.NAVIGATEUR || [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Google/Chrome/Application/chrome.exe',

@@ -1,6 +1,6 @@
 // Compare les deux modes sur 10 questions de tests/eval.json (FR/EN/AR) avec le VRAI Ollama de cette machine :
 // classifieur + BM25 (dans Node) contre IA générative locale (server.js → Ollama).
-// Lancer : node tests/comparer-ollama.mjs        (Ollama lancé, modèle installé : ollama pull qwen2.5:1.5b)
+// Lancer : node scripts/mesurer-ollama.mjs        (Ollama lancé, modèle installé : ollama pull qwen2.5:1.5b)
 // Option : --froid  décharge d'abord le modèle pour mesurer aussi une 1re réponse sans préchauffage.
 import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const RACINE = path.resolve(import.meta.dirname, '..');
 const IA = require('../search.js');
 IA.charger(require('../knowledge.json'), require('../synonymes.json'), require('../model.json'));
-const EVAL = require('./eval.json');
+const EVAL = require('../tests/eval.json');
 const MODELE = process.env.OLLAMA_MODEL || 'qwen2.5:1.5b', PORT = 8097;
 
 // 4 FR, 3 EN, 3 AR : les premières questions de chaque langue sur 10 fiches différentes.

@@ -104,7 +104,7 @@ Tailles des fichiers de `dist/`, c'est-à-dire ce qui est publié et mis en cach
 | style.css, index.html, synonymes.json, classifier.js, sw.js, manifest.json, icon.svg | 19,0 Ko | 7,3 Ko |
 | **Total** (1 Ko = 1 024 octets) | **237,5 Ko** | **114 Ko** |
 
-**Ce total dépasse de 19 % la limite de 200 Ko de PLAN.md** (214 Ko avant les nouvelles intentions et le mode IA locale). Les solutions possibles coûtent toutes en précision :
+**Ce total dépasse de 19 % la limite de 200 Ko de docs/PLAN.md** (214 Ko avant les nouvelles intentions et le mode IA locale). Les solutions possibles coûtent toutes en précision :
 
 | Option | Gain de taille | Top-1 |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ Mesuré par `node tests/navigateur.mjs`. Le serveur est arrêté et le réseau e
 
 Mesures du 3 décembre 2026, sur le même PC (i5-1235U, 7,7 Go de RAM, sans carte graphique), avec Ollama 0.40.19 et `qwen2.5:1.5b`. Pendant les mesures, VS Code et Edge étaient ouverts : il restait entre 0,5 et 1,6 Go de RAM libre.
 
-Commande : `node tests/comparer-ollama.mjs --froid`. Les 10 questions viennent de `tests/eval.json` (4 FR, 3 EN, 3 AR), donc absentes des données d'entraînement.
+Commande : `node scripts/mesurer-ollama.mjs --froid`. Les 10 questions viennent de `tests/eval.json` (4 FR, 3 EN, 3 AR), donc absentes des données d'entraînement.
 
 ### Comparaison
 
@@ -271,7 +271,7 @@ L'interface affiche 62,2 Mo : c'est la somme mesurée pendant le chargement, san
 
 ## Mode en ligne (Gemini)
 
-Un seul essai réel, le 4 décembre 2026, avec `node tests/gemini-reel.mjs` : modèle `gemini-3.5-flash-lite`, serveur local (même PC), connexion Internet domestique. Les 3 fiches envoyées sont choisies par `search.js`, comme dans le navigateur.
+Un seul essai réel, le 4 décembre 2026, avec `node scripts/essai-gemini.mjs` : modèle `gemini-3.5-flash-lite`, serveur local (même PC), connexion Internet domestique. Les 3 fiches envoyées sont choisies par `search.js`, comme dans le navigateur.
 
 | Langue | Question | Fiches envoyées | Fiche citée | Temps (Gemini) |
 | --- | --- | --- | --- | --- |

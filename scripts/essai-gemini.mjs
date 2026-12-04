@@ -1,5 +1,5 @@
 // Test UNIQUE avec la vraie clé (lue par server.js dans .env, jamais affichée) : 3 questions, FR, EN, AR.
-// Lancer : node tests/gemini-reel.mjs   (3 requêtes de votre quota) ; ou : node tests/gemini-reel.mjs en "What is frugal AI?" (1 requête)
+// Lancer : node scripts/essai-gemini.mjs   (3 requêtes de votre quota) ; ou : node scripts/essai-gemini.mjs en "What is frugal AI?" (1 requête)
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';

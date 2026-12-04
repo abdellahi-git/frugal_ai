@@ -120,13 +120,13 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 # État du projet
 
-> Mis à jour le 4 décembre 2026, dans la nuit. Lire aussi PLAN.md avant toute tâche.
+> Mis à jour le 4 décembre 2026, dans la nuit. Lire aussi docs/PLAN.md avant toute tâche.
 
-**Sujet national : pas encore connu.** L'assistant est un module à brancher dans l'application du sujet national. Il est composé de la section `#assistant-frugal` de index.html et des fichiers classifier.js, search.js, app.js, voix.js, voix-worker.js, knowledge.json, model.json et synonymes.json (plus le dossier `voix/`, généré). Pour l'adapter au sujet national, modifier `data/` puis relancer `python training/entrainer.py`.
+**Sujet national : pas encore connu.** L'assistant est un module à brancher dans l'application du sujet national. Il est composé de la section `#assistant-frugal` de index.html et des fichiers classifier.js, search.js, app.js, voix.js, voix-worker.js, knowledge.json, model.json et synonymes.json (plus le dossier `voix/`, généré). Pour l'adapter au sujet national, modifier `training/data/` puis relancer `python training/entrainer.py`.
 
 ## Fait
 
-- **Données d'entraînement** (`data/`, non servies) :
+- **Données d'entraînement** (`training/data/`, non servies) :
   - `fiches.json` : 61 fiches sourcées en fr, en et ar, avec au moins 10 formulations de questions par langue. Les sources ont été vérifiées sur les pages elles-mêmes. Thèmes : utilisation de l'assistant, IA, environnement, accessibilité, inclusion, données et sécurité, Mauritanie et défi, éthique et loi.
   - **k12 / k61 (4 décembre)** : k12 mélangeait la définition AFNOR et la description du projet, si bien que Gemini attribuait nos chiffres (BM25, 200 Ko) à AFNOR.
     - **k12** ne dit plus que ce que dit la page AFNOR SPEC 2314 (vérifiée) : redéfinir les besoins ; démontrer qu'une solution moins consommatrice ne suffisait pas ; bonnes pratiques ; limites planétaires ; cycle de vie ; 31 fiches de bonnes pratiques.
@@ -139,7 +139,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - Méthode : TF-IDF sur n-grammes de caractères (2 à 5), puis régression logistique (scikit-learn, C=20).
   - Le script garde les 4 000 n-grammes les plus utiles et réentraîne. Il exporte les 25 000 plus grands poids, codés sur un caractère.
   - Il produit `model.json` (88 Ko, 69 classes, 30 000 poids) et `knowledge.json` (72 Ko : une seule question variante par langue).
-  - Il vérifie qu'aucune question d'évaluation n'est dans `data/`, puis il lance `tests/eval.mjs`.
+  - Il vérifie qu'aucune question d'évaluation n'est dans `training/data/`, puis il lance `tests/eval.mjs`.
 - **classifier.js** : lit model.json et prédit la classe et sa probabilité, plus `.couverture` (la part des n-grammes connus). Le calcul est identique à Python, vérifié sur `tests/parite.json`. Une prédiction prend 0,05 ms.
 - **search.js, `repondre()`** :
   1. Si moins de 35 % des n-grammes sont connus (« xyz ») et que le classifieur est sûr à moins de 75 %, BM25 seul. Sans ce garde-fou, « مرحبا » et « bjr » étaient écartés.
@@ -159,7 +159,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
     - ordre : `?lang=`, puis le choix manuel gardé, puis la langue du navigateur, puis le français ;
     - sans choix manuel, `suivreLangue()` fait passer l'interface dans la langue de la question si elle est nette (écriture arabe, au moins 2 mots, ou conversation). « xyz » ne change rien ;
     - un choix dans ⚙️ est gardé (`frugal-ai-langue`) et passe avant tout le reste (`choixManuel`).
-- **Interface** (refaite le 4 décembre, style sobre ; palette et contrastes dans PLAN.md, section 4) :
+- **Interface** (refaite le 4 décembre, style sobre ; palette et contrastes dans docs/PLAN.md, section 4) :
   - **Palette** : clair `#FFFFFF` / `#F4F4F4` (saisie, bulles) / texte `#0D0D0D` / secondaire `#5D5D5D` / bordures `#E5E5E5` ; sombre automatique `#212121` / `#2F2F2F` / `#ECECEC` / `#B4B4B4` / `#3A3A3A`. Accent unique `#10A37F` (points d'état, curseur, progression) ; focus `#0D8A6B` en clair (3,9:1 sur `#F4F4F4`), `#10A37F` en sombre. Tous les couples sont AA.
   - Conversation centrée (768 px au plus). Bulle grise à droite pour l'utilisateur (à gauche en arabe). L'assistant n'a pas de bulle ; un petit avatar rond est à côté (`.avatar` + `.corps`).
   - Sous chaque réponse, une ligne discrète : icône 🔊 (`.ecouter`, aria-label + title), `.source`, `.duree`, **`.memoire`**, `.mode` (point coloré + texte).
@@ -185,8 +185,8 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
     - **theme.js** est chargé dans `<head>` **sans defer**, car la CSP interdit le script inline : `data-theme="clair|sombre"` est posé sur `<html>` avant le premier affichage, donc sans flash. Il met aussi à jour les meta `theme-color` et expose `FrugalTheme` (`actuel`, `preference`, `choisir`, `quandAppareilChange`).
     - style.css contient deux blocs sombres identiques (media query `:root:not([data-theme="clair"])` et `:root[data-theme="sombre"]`) : **les modifier ensemble**. `light-dark()` n'a pas été utilisé, car il est trop récent pour les vieux téléphones.
   - **Icônes et manifest aux nouvelles couleurs** : icon.svg est un carré plein `#0D0D0D` (plus de coins transparents), avec une bulle blanche et un point `#10A37F`. PNG régénérés avec `node scripts/icones.mjs`. manifest.json : `theme_color` et `background_color` à `#FFFFFF`.
-  - **docs/captures/** (versionné) : bureau-fr-clair, bureau-ar-sombre, mobile-fr-clair, mobile-ar-clair et bureau-fr-reglages (menu ⚙️ ouvert), affichés en haut du README. Pour les refaire : `node tests/captures-design.mjs apres`, puis les copier. Le script échoue si la page déborde à l'horizontale.
-  - Captures avant/après : `node tests/captures-design.mjs <préfixe>` → `tests/captures/<préfixe>-<bureau|mobile>-<fr|ar>-<clair|sombre>.png`.
+  - **docs/captures/** (versionné) : bureau-fr-clair, bureau-ar-sombre, mobile-fr-clair, mobile-ar-clair et bureau-fr-reglages (menu ⚙️ ouvert), affichés en haut du README. Pour les refaire : `node scripts/captures.mjs apres`, puis les copier. Le script échoue si la page déborde à l'horizontale.
+  - Captures avant/après : `node scripts/captures.mjs <préfixe>` → `tests/captures/<préfixe>-<bureau|mobile>-<fr|ar>-<clair|sombre>.png`.
   - les 3 suggestions apparaissent en boutons sous « Vous vouliez peut-être demander : » ;
   - « Hors sujet » et « Pas sûr » sont des points (gris, orange) dans la ligne sous la réponse ;
   - fr/en/ar (menu ⚙️ ou automatique), RTL, clavier, ARIA ;
@@ -243,14 +243,14 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
     - la fiche k07 a été corrigée (« ni envoyées » n'était plus vrai), ainsi que k60 (« ni serveur »).
   - Réentraîné : top-1 89 %, top-3 99 %, hors sujet 20/20, insultes 28/30, 0 salutation, 10 mauvaises fiches (9 avant), 7 « pas sûr » (8 avant). Une première version plus longue de k07 faisait tomber le top-1 à 87 %, d'où le texte court.
   - **Réentraîné le 4 décembre** (k12/k61 et vie_privee « réglages ⚙️ ») : top-1 88 % sur 153 (134/150 sur les anciennes questions, comme avant), top-3 99 %, hors sujet 20/20, insultes 28/30, 0 salutation, 11 mauvaises fiches, 8 « pas sûr ».
-  - **Un seul vrai essai** (`node tests/gemini-reel.mjs`, mesures.md) : 3/3 bonnes fiches citées (fr k02, en k07, ar k12) ; 5,8 s, 0,5 s et 4,0 s.
+  - **Un seul vrai essai** (`node scripts/essai-gemini.mjs`, mesures.md) : 3/3 bonnes fiches citées (fr k02, en k07, ar k12) ; 5,8 s, 0,5 s et 4,0 s.
 - **Mode IA générative locale (Ollama, facultatif)** :
   - server.js : `POST /api/ask` et `GET /api/etat`. Variables `OLLAMA_MODEL` (par défaut qwen2.5:1.5b), `OLLAMA_URL` (locale seulement) et `OLLAMA_DELAI` (15 s). Préchauffage du modèle au démarrage.
   - Le navigateur n'envoie que la question et les **ids** de 3 fiches (search.js, `passages()`). Le serveur relit le texte des fiches et vérifie que la fiche citée en fait partie.
   - Le prompt système est celui demandé. Un rappel du format suit la question, car sans lui le modèle oubliait `[id]`.
   - `JE_NE_SAIS_PAS`, les refus libres (« Je ne sais pas »), une réponse sans fiche citée, une erreur ou un délai dépassé → réponse classifieur + BM25, sans message d'erreur.
   - app.js : `/api/etat` revérifié toutes les 30 s au plus ; `navigator.onLine` n'est pas consulté (Wi-Fi coupé, localhost répond). Intentions et hors sujet ne vont jamais au modèle.
-  - Interface : indicateur « L'IA réfléchit… », badge violet « IA locale » (`--ia-locale: #6D28D9`, ajouté dans PLAN.md), « IA locale prête » au survol de l'état.
+  - Interface : indicateur « L'IA réfléchit… », badge violet « IA locale » (`--ia-locale: #6D28D9`, ajouté dans docs/PLAN.md), « IA locale prête » au survol de l'état.
   - Mesures (mesures.md) : 3,7 s par réponse contre 3 ms ; 1,2 Go de mémoire ; 5 réponses rédigées sur 10, dont 4 avec la bonne fiche, contre 8/10 pour classifieur + BM25. **Le mode par défaut reste classifieur + BM25.**
   - README.md créé, avec la section « Mode IA générative locale (optionnel) ».
 - **Voix** :
@@ -267,7 +267,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - **Tests** :
   - `node --test` : 23 tests (35 sous-tests), dont insultes jamais saluées, vie privée, comment vas-tu, inconnu, oui/non, dont intentions, salutations avec fautes, suggestions, parité Python/JS, `/api/ask` et `/api/etat` avec un faux Ollama (refus, délai, Ollama arrêté, adresse distante refusée), `passages()` ;
   - `node tests/navigateur.mjs` : environ 45 vérifications, avec un faux Ollama (port 11499). Partie 1 : Ollama arrêté. Hors ligne, les 6 phrases « تبا لك », « t'es nul », « you are stupid », « oui » après « هل لديك سؤال آخر؟ », « انت تعرفني », « how are you » sont tapées dans le vrai champ. Partie 1 b : badge IA locale, indicateur, salutation et hors sujet sans appel au modèle, JE_NE_SAIS_PAS, délai de 15 s, Ollama arrêté en cours de route. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? » ;
-  - `node tests/comparer-ollama.mjs --froid` : 10 questions de tests/eval.json, avec le vrai Ollama.
+  - `node scripts/mesurer-ollama.mjs --froid` : 10 questions de tests/eval.json, avec le vrai Ollama.
   - tests/navigateur.mjs (**101 vérifications**, tout vert le 4 décembre) vérifie aussi :
     - l'en-tête : seulement le nom, l'état et ⚙️ ;
     - les états « Gemini indisponible » (orange), « Gemini prêt » (vert) et « IA en ligne désactivée », et « Hors ligne » sur les événements offline / online ;
@@ -291,21 +291,29 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 ## Règles techniques à retenir
 
+- **Structure du dépôt** (rangée le 4 décembre, tableau en haut du README) :
+  - racine : l'application publiée, plus server.js, ia-commune.cjs, netlify.toml, README.md, mesures.md, CLAUDE.md et FICHE-TECHNIQUE ;
+  - `training/` : entrainer.py et `training/data/` (fiches.json, intentions.json, dont 40 phrases en hassaniya utilisées par le modèle) ;
+  - `tests/` : tests automatiques seulement ;
+  - `scripts/` : construire.js, version.js, telecharger-voix.mjs, icones.mjs, **captures.mjs**, **mesurer-ollama.mjs** et **essai-gemini.mjs** (la vraie clé ; à lancer à la main seulement) ;
+  - `docs/` : captures/ et PLAN.md.
+  - dist/ contient uniquement les 16 fichiers de FICHIERS (sw.js), plus voix/.
+
 - **Une fois par clone** : `git config core.hooksPath .githooks`, pour que VERSION se recalcule à chaque commit.
 - **Données gardées dans localStorage** : la langue (`frugal-ai-langue`), le thème (`frugal-ai-theme`) et le refus de l'IA en ligne (`frugal-ai-en-ligne`), rien d'autre.
-- **Clé Gemini** : seulement dans `.env` (ignoré par Git) ou dans les variables d'environnement de Netlify. Jamais dans le navigateur, un commit, la console ou un test. Les tests utilisent `FICHIER_ENV=aucun` et une fausse clé ; seul `tests/gemini-reel.mjs` utilise la vraie clé, et il est lancé à la main.
+- **Clé Gemini** : seulement dans `.env` (ignoré par Git) ou dans les variables d'environnement de Netlify. Jamais dans le navigateur, un commit, la console ou un test. Les tests utilisent `FICHIER_ENV=aucun` et une fausse clé ; seul `scripts/essai-gemini.mjs` utilise la vraie clé, et il est lancé à la main.
 - **Modifier le prompt ou les contrôles** dans ia-commune.cjs : ils valent pour Gemini, Ollama et Netlify.
 - **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js). Exception : les fichiers de `voix/`, qui sont servis par `fichierVoix()` et mis en cache seulement au premier appui sur 🎤.
 - **Whisper** : la liste et les versions sont figées dans `scripts/telecharger-voix.mjs`. Ne jamais charger Whisper au démarrage. Ne jamais garder l'audio (pas de Blob gardé, pas de cache, pas de journal).
 - **Si icon.svg change** : `node scripts/icones.mjs`.
 - **La CSP** se modifie uniquement dans netlify.toml.
-- **knowledge.json et model.json sont générés** : ne jamais les modifier à la main. Modifier `data/`, puis lancer `python training/entrainer.py`, puis `node --test`.
-- **Ne jamais recopier** une question de `tests/eval.json` dans `data/`. Le script s'arrête s'il en trouve une, à la normalisation près.
+- **knowledge.json et model.json sont générés** : ne jamais les modifier à la main. Modifier `training/data/`, puis lancer `python training/entrainer.py`, puis `node --test`.
+- **Ne jamais recopier** une question de `tests/eval.json` dans `training/data/`. Le script s'arrête s'il en trouve une, à la normalisation près.
 - **Seuils** : ils sont dans search.js (`SEUIL_INTENTION`, `SEUIL_HORS_SUJET`, `BETA`, `SEUIL_FUSION`, `COUVERTURE_CLASSIFIEUR`). Après un changement, le top-1 ne doit pas baisser, et hors sujet doit rester à 20/20.
 - **Pour le sujet national** :
   1. Écrire de nouvelles questions d'évaluation **avant** les formulations.
-  2. Remplacer les fiches dans `data/fiches.json` et mettre à jour `THEMES` dans entrainer.py.
-  3. Adapter les réponses « aide » et « hors_sujet » de `data/intentions.json`, qui citent les thèmes actuels.
+  2. Remplacer les fiches dans `training/data/fiches.json` et mettre à jour `THEMES` dans entrainer.py.
+  3. Adapter les réponses « aide » et « hors_sujet » de `training/data/intentions.json`, qui citent les thèmes actuels.
 - **Aucune question ne doit être enregistrée** : pas de localStorage, pas de journal serveur.
 - **Mode IA locale** : il doit rester facultatif. Toute réponse du modèle passe par les contrôles de `demander()` dans server.js. Sans Ollama, rien ne doit changer pour l'utilisateur (vérifié par tests/navigateur.mjs).
 
@@ -334,7 +342,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - **Voix : Web Speech pas testé en vrai** (il demande un vrai navigateur avec son service). Le basculement vers Whisper en cas d'erreur réseau n'est vérifié que par la lecture du code.
 - **Voix : pas encore testée sur téléphone** (micro réel, mode avion, iOS Safari sans Web Speech hors ligne).
 
-- **Taille : 237,5 Ko bruts, au-dessus de la limite de 200 Ko de PLAN.md** (114 Ko en gzip). Le modèle pèse 88 Ko et knowledge.json 72 Ko. Revenir à 25 000 poids (`MAX_POIDS=25000`) gagne 10 Ko mais fait perdre 2 points (voir mesures.md).
+- **Taille : 237,5 Ko bruts, au-dessus de la limite de 200 Ko de docs/PLAN.md** (114 Ko en gzip). Le modèle pèse 88 Ko et knowledge.json 72 Ko. Revenir à 25 000 poids (`MAX_POIDS=25000`) gagne 10 Ko mais fait perdre 2 points (voir mesures.md).
 - **Score optimiste.** La même personne (Claude) a écrit les données et l'évaluation. Les ajouts des tours 1 et 2, et les seuils, ont été choisis en regardant les erreurs de l'évaluation. Faire un test à l'aveugle avec des questions d'autres personnes.
 - **9 mauvaises fiches données avec assurance** sur 150. Elles viennent surtout de fiches voisines :
   - « IA frugale » (k12) confondue avec « centres de données » (k30) ou « consommation de données » (k14) ;
@@ -345,7 +353,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - **Liste d'insultes** : un mot comme « nul » ou « con » peut apparaître dans une vraie question. Une vraie fiche est alors gardée, mais une phrase de conversation devient « insulte ».
 - **L'arabe est le plus faible** : 84 % en top-1.
 - **« bonne nuit et merci »** est compris comme un remerciement, et non comme un au revoir.
-- **Fichiers au-dessus des cibles de PLAN.md** : search.js fait 25 Ko (cible 5 Ko), app.js 18 Ko (cible 10 Ko) et server.js 9 Ko (cible 4 Ko).
+- **Fichiers au-dessus des cibles de docs/PLAN.md** : search.js fait 25 Ko (cible 5 Ko), app.js 18 Ko (cible 10 Ko) et server.js 9 Ko (cible 4 Ko).
 - **IA locale peu fiable avec qwen2.5:1.5b** : elle a cité une mauvaise fiche parmi les 3 passages (k28 au lieu de k10), avec une phrase inventée. Les contrôles ne détectent pas ce cas. Elle refuse aussi souvent : 5 refus sur 10.
 - **IA locale lente quand la RAM manque** : une question a pris 286 s avec 0,5 Go libre. Dans l'application, elle est coupée à 15 s.
 - **Test Wi-Fi coupé avec Ollama pas fait en vrai.** Seule l'absence de connexion d'Ollama hors de 127.0.0.1 a été vérifiée. À faire à la main (README).

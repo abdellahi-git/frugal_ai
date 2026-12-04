@@ -1,6 +1,6 @@
 /* sw.js — Toute l'application en cache au premier chargement, puis plus aucun appel réseau.
    VERSION est calculée par scripts/version.js (avant chaque commit et à chaque déploiement) : ne pas l'écrire à la main. */
-var VERSION = 'frugal-ai-6155c23824';
+var VERSION = 'frugal-ai-32e4d18640';
 var FICHIERS = ['./', 'index.html', 'style.css', 'theme.js', 'app.js', 'voix.js', 'voix-worker.js', 'classifier.js', 'search.js', 'knowledge.json', 'model.json', 'synonymes.json', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 // Reconnaissance vocale hors ligne (voix/, environ 63 Mo) : jamais à l'installation. Gardée dans un cache à part

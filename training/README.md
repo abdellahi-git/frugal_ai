@@ -12,7 +12,7 @@ Cette commande demande Python 3.10 ou plus récent, avec scikit-learn et numpy :
 
 Elle fait les étapes suivantes :
 
-1. Elle lit les données d'entraînement : `data/fiches.json` et `data/intentions.json`.
+1. Elle lit les données d'entraînement : `training/data/fiches.json` et `training/data/intentions.json`.
 2. Elle vérifie qu'aucune question de `tests/eval.json` ne s'y trouve. Si c'est le cas, elle s'arrête.
 3. Elle entraîne le classifieur : TF-IDF sur les n-grammes de caractères (2 à 5), puis une régression logistique.
 4. Elle garde les 4 000 n-grammes les plus utiles et réentraîne le modèle sur eux.
@@ -28,7 +28,7 @@ Après l'entraînement, lancez aussi `node --test`, puis commitez. Le hook pre-c
 
 ## Ajouter une fiche
 
-Ajoutez une entrée dans `data/fiches.json`, puis relancez la commande :
+Ajoutez une entrée dans `training/data/fiches.json`, puis relancez la commande :
 
 ```json
 {
@@ -50,12 +50,12 @@ Quelques règles :
 
 - **Source** : une page réelle, relue. Le texte de la fiche ne dit rien de plus que cette page.
 - **Questions** : environ 10 par langue. Mélangez des formulations familières, courtes, sans accents ou avec des fautes, comme les poseraient de vrais utilisateurs. La première question de chaque langue est aussi proposée quand l'assistant n'est « pas sûr ».
-- **Évaluation séparée** : n'écrivez jamais une question de `tests/eval.json` dans `data/`. Pour évaluer la nouvelle fiche, ajoutez dans `tests/eval.json` 1 ou 2 questions par langue, formulées autrement.
+- **Évaluation séparée** : n'écrivez jamais une question de `tests/eval.json` dans `training/data/`. Pour évaluer la nouvelle fiche, ajoutez dans `tests/eval.json` 1 ou 2 questions par langue, formulées autrement.
 - **Thème** : ajoutez l'identifiant de la fiche dans `THEMES`, en haut de `entrainer.py`.
 
 ## Ajouter une intention
 
-Les intentions sont les phrases de conversation, comme « merci » ou « au revoir ». Pour en ajouter une, complétez `data/intentions.json` :
+Les intentions sont les phrases de conversation, comme « merci » ou « au revoir ». Pour en ajouter une, complétez `training/data/intentions.json` :
 
 - donnez environ 30 exemples par langue, dans `exemples` ;
 - donnez une réponse par langue, dans `reponse` ;

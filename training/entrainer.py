@@ -1,7 +1,7 @@
 """Entraîne le classifieur de l'assistant et produit les fichiers servis.
 
 Lancer depuis la racine du projet :  python training/entrainer.py
-Entrées  : data/fiches.json, data/intentions.json (entraînement), tests/eval.json (évaluation seulement).
+Entrées  : training/data/fiches.json, training/data/intentions.json (entraînement), tests/eval.json (évaluation seulement).
 Sorties  : knowledge.json (fiches servies, compactes), model.json (classifieur), tests/parite.json,
            puis l'évaluation de l'assistant complet (node tests/eval.mjs).
 
@@ -92,8 +92,8 @@ def ngrammes(t):
 
 # --- Données ---
 def charger_donnees():
-    fiches = lire('data/fiches.json')['fiches']
-    intentions = {k: v for k, v in lire('data/intentions.json').items() if not k.startswith('_')}
+    fiches = lire('training/data/fiches.json')['fiches']
+    intentions = {k: v for k, v in lire('training/data/intentions.json').items() if not k.startswith('_')}
     X, y, langue = [], [], []
     for f in fiches:
         for l in LANGUES:

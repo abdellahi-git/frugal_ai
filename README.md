@@ -1,5 +1,18 @@
 # Assistant Frugal AI
 
+## Structure du dépôt
+
+| Dossier | Rôle |
+| --- | --- |
+| `/` (racine) | L'application publiée (index.html, app.js, search.js, classifier.js, voix.js, sw.js, knowledge.json, model.json…), plus le serveur local (server.js, ia-commune.cjs), [mesures.md](mesures.md) et la [fiche technique](FICHE-TECHNIQUE.md) |
+| `training/` | Entraînement du classifieur (`entrainer.py`) et ses données (`training/data/` : fiches et intentions) → produit model.json et knowledge.json |
+| `tests/` | Tests automatiques (`node --test`, navigateur, micro), évaluation (`eval.json`) |
+| `scripts/` | Build Netlify (`construire.js`), VERSION, téléchargement de Whisper, icônes, captures, mesures Ollama, essai réel de Gemini |
+| `netlify/` | Functions `/api/ask` et `/api/etat` (mode en ligne) |
+| `docs/` | Captures d'écran, plan de travail (PLAN.md) |
+
+Seul `dist/`, construit par `node scripts/construire.js`, est publié : il contient uniquement les fichiers de l'application.
+
 | Bureau, français, thème clair | Bureau, arabe, thème sombre |
 | --- | --- |
 | ![Conversation en français sur ordinateur, thème clair : réponse sourcée, puis « Je ne suis pas sûr » avec 3 questions proposées](docs/captures/bureau-fr-clair.png) | ![La même conversation en arabe, de droite à gauche, en thème sombre](docs/captures/bureau-ar-sombre.png) |
@@ -144,7 +157,7 @@ Lancer ensuite `node server.js`. Le serveur affiche `Gemini : gemini-3.5-flash-l
 ### Tester
 
 - Tests automatiques, avec un **faux** Gemini et une fausse clé (jamais la vraie) : `node --test` et `node tests/navigateur.mjs`.
-- Un seul vrai essai, avec la clé du `.env` (3 questions, FR, EN et AR) : `node tests/gemini-reel.mjs`. Il consomme 3 requêtes de votre quota.
+- Un seul vrai essai, avec la clé du `.env` (3 questions, FR, EN et AR) : `node scripts/essai-gemini.mjs`. Il consomme 3 requêtes de votre quota.
 
 ## Mode IA générative locale (optionnel)
 
@@ -197,7 +210,7 @@ Exemple sous PowerShell : `$env:OLLAMA_MODEL="gemma3:1b"; node server.js`.
 2. Couper le Wi-Fi.
 3. Poser une question, par exemple « Est-ce que ça marche sans Internet ? ». La réponse porte le badge **IA locale** : le modèle tourne sur la machine.
 
-Pour comparer les deux modes sur 10 questions : `node tests/comparer-ollama.mjs --froid`.
+Pour comparer les deux modes sur 10 questions : `node scripts/mesurer-ollama.mjs --froid`.
 
 ### Coût de ce mode
 
