@@ -8,13 +8,21 @@ const path = require('node:path');
 
 const RACINE = __dirname;
 const PORT = Number(process.env.PORT) || 8080;
-const PUBLICS = new Set(['index.html', 'style.css', 'app.js', 'classifier.js', 'search.js', 'knowledge.json', 'model.json', 'synonymes.json',
+const PUBLICS = new Set(['index.html', 'style.css', 'app.js', 'voix.js', 'voix-worker.js', 'classifier.js', 'search.js', 'knowledge.json', 'model.json', 'synonymes.json',
   'sw.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png']);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png'
+  '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.mjs': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream'
 };
+// Reconnaissance vocale hors ligne : fichiers de voix/ (scripts/telecharger-voix.mjs), servis seulement s'ils existent.
+const VOIX = path.join(RACINE, 'voix');
+function fichierVoix(nom) {
+  if (!nom.startsWith('voix/')) return null;
+  const chemin = path.resolve(RACINE, nom);
+  return chemin.startsWith(VOIX + path.sep) && TYPES[path.extname(chemin)] && fs.existsSync(chemin) && fs.statSync(chemin).isFile() ? chemin : null;
+}
 
 // Même politique de sécurité qu'en ligne : lue dans netlify.toml pour n'en tenir qu'une.
 const CSP = (fs.readFileSync(path.join(RACINE, 'netlify.toml'), 'utf8')
@@ -159,6 +167,13 @@ const serveur = http.createServer((req, res) => {
   if (nom.startsWith('api/')) { api(req, res, nom).catch(() => json(res, 500, { statut: 'erreur' })); return; }
   // Liste blanche : seuls les fichiers de l'application sont servis (pas de .env, pas de .git).
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
+  const voix = fichierVoix(nom);
+  if (voix) {
+    // Gros fichiers (jusqu'à 30 Mo) : envoyés en flux, avec leur taille pour la barre de progression.
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(voix)], 'Content-Length': fs.statSync(voix).size, 'Cache-Control': 'no-cache', ...ENTETES });
+    if (req.method === 'HEAD') res.end(); else fs.createReadStream(voix).pipe(res);
+    return;
+  }
   if (!PUBLICS.has(nom)) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Introuvable'); return; }
   fs.readFile(path.join(RACINE, nom), (err, contenu) => {
     if (err) { res.writeHead(500).end('Erreur de lecture'); return; }

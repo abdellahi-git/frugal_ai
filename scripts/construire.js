@@ -25,3 +25,16 @@ for (const f of fichiers) {
   total += fs.statSync(path.join(DIST, f)).size;
 }
 console.log(`dist/ : ${fichiers.length} fichiers, ${(total / 1024).toFixed(1)} Ko`);
+
+// Reconnaissance vocale hors ligne : voix/ (téléchargé par scripts/telecharger-voix.mjs), copié s'il existe.
+// Jamais mis en cache à l'installation : le navigateur ne le télécharge qu'au premier appui sur 🎤.
+const VOIX = path.join(RACINE, 'voix');
+if (fs.existsSync(VOIX)) {
+  fs.cpSync(VOIX, path.join(DIST, 'voix'), { recursive: true });
+  let taille = 0;
+  const compter = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const p = path.join(d, e.name); if (e.isDirectory()) compter(p); else taille += fs.statSync(p).size; });
+  compter(VOIX);
+  console.log(`dist/voix/ : ${(taille / 1048576).toFixed(1)} Mo, téléchargés seulement au premier appui sur 🎤`);
+} else {
+  console.log('voix/ absent : 🎤 marchera en ligne seulement (lancer node scripts/telecharger-voix.mjs)');
+}

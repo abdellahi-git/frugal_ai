@@ -272,9 +272,9 @@
   {
    "id": "k05",
    "source": "MDN — Web Speech API, https://developer.mozilla.org/fr/docs/Web/API/Web_Speech_API",
-   "fr": "Appuyez sur le bouton « Écouter » sous une réponse pour l'entendre à voix haute. La voix est produite par votre appareil, sans Internet quand une voix locale est installée. Appuyez à nouveau pour arrêter.",
-   "en": "Press the “Listen” button under an answer to hear it read aloud. The voice is produced by your device, without Internet when a local voice is installed. Press again to stop.",
-   "ar": "اضغط على زر «استمع» تحت الإجابة لسماعها بصوت عال. يُنتج الصوت جهازك، بدون إنترنت عندما يكون صوت محلي مثبتا. اضغط مرة أخرى للإيقاف.",
+   "fr": "Appuyez sur le bouton « 🔊 Lire » sous une réponse pour l'entendre à voix haute. La voix est produite par votre appareil, sans Internet quand une voix locale est installée. Appuyez à nouveau pour arrêter.",
+   "en": "Press the “🔊 Read aloud” button under an answer to hear it read aloud. The voice is produced by your device, without Internet when a local voice is installed. Press again to stop.",
+   "ar": "اضغط على زر «🔊 اقرأ» تحت الإجابة لسماعها بصوت عال. يُنتج الصوت جهازك، بدون إنترنت عندما يكون صوت محلي مثبتا. اضغط مرة أخرى للإيقاف.",
    "questions": {
     "fr": [
      "Peux-tu lire la réponse à voix haute ?",

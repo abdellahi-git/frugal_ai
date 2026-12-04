@@ -221,6 +221,28 @@ button {
 }
 button:disabled, input:disabled { opacity: 0.6; cursor: not-allowed; }
 
+/* 🎤 Parler */
+.formulaire .parler {
+  padding: 0 0.8rem;
+  background: var(--carte);
+  color: var(--principale);
+  border: 2px solid var(--principale);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.formulaire .parler.en-ecoute { background: var(--erreur); border-color: var(--erreur); color: #fff; animation: pulsation 1.2s ease-in-out infinite; }
+.voix-etat { margin: 0; color: var(--texte-2); font-size: 0.95rem; }
+.voix-etat.voix-active { color: var(--texte); font-weight: 600; }
+.voix-telechargement { margin: 0; display: flex; flex-direction: column; gap: 0.25rem; color: var(--texte-2); font-size: 0.9rem; }
+.voix-progression { width: 100%; height: 0.5rem; accent-color: var(--principale); }
+@media (prefers-reduced-motion: reduce) { .formulaire .parler.en-ecoute { animation: none; } }
+@media (max-width: 26rem) { .formulaire { flex-wrap: wrap; } .formulaire input { flex-basis: 100%; } .formulaire button { flex: 1; } }
+
+.aide-voix { color: var(--texte-2); font-size: 0.95rem; }
+.aide-voix summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--principale); font-weight: 600; }
+.aide-voix ul { margin: 0 0 0.5rem; padding-inline-start: 1.25rem; }
+.aide-voix li { margin-bottom: 0.35rem; }
+
 .pied { padding: 0.5rem 1rem 1rem; text-align: center; color: var(--texte-2); font-size: 0.875rem; }
 .pied p { margin: 0; }
 

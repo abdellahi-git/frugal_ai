@@ -1057,9 +1057,9 @@
       ]
     },
     "reponse": {
-      "fr": "Je ne connais pas votre identité et je n'enregistre rien. Tout reste sur votre appareil.",
-      "en": "I don't know who you are and I don't record anything. Everything stays on your device.",
-      "ar": "لا أعرف هويتك ولا أسجل أي شيء. كل شيء يبقى على جهازك."
+      "fr": "Je ne connais pas votre identité et je n'enregistre rien. Tout reste sur votre appareil. Si vous dictez une question, l'audio est effacé dès qu'il est transcrit ; en ligne, la reconnaissance du navigateur peut l'envoyer à son service.",
+      "en": "I don't know who you are and I don't record anything. Everything stays on your device. If you dictate a question, the audio is deleted as soon as it is transcribed; online, the browser's recognition may send it to its service.",
+      "ar": "لا أعرف هويتك ولا أسجل أي شيء. كل شيء يبقى على جهازك. إذا أمليت سؤالا، يُحذف الصوت فور تحويله إلى نص؛ وعبر الإنترنت قد يرسله التعرف على الصوت في المتصفح إلى خدمته."
     }
   },
   "inconnu": {

@@ -181,7 +181,7 @@ try {
   const avant = await js(`document.querySelectorAll('.message-assistant').length`);
   await touche('Enter');
   verifier(await jusqua(`document.querySelectorAll('.message-assistant').length === ${avant + 1}`), 'Entrée sur une suggestion → réponse');
-  verifier(await js(`!!document.querySelector('.ecouter[aria-label]')`), 'bouton Écouter présent, avec label ARIA');
+  verifier(await js(`!!document.querySelector('.ecouter[aria-label]')`), 'bouton « 🔊 Lire » présent, avec label ARIA');
 
   // Lecture vocale : on espionne speechSynthesis.speak (le navigateur headless n'a pas de haut-parleur)
   const lecture = await js(`(() => {
@@ -193,8 +193,8 @@ try {
     return { lu, pendant, apres, voix: speechSynthesis.getVoices().filter(v => v.localService).map(v => v.lang) };
   })()`);
   verifier(lecture.lu.length === 1 && lecture.lu[0].langue === 'fr-FR' && lecture.lu[0].texte.length > 20,
-    'Écouter lit la réponse en fr-FR');
-  verifier(lecture.pendant === 'true/Arrêter' && lecture.apres === 'false/Écouter', 'deuxième appui : arrêt');
+    '« 🔊 Lire » lit la réponse en fr-FR');
+  verifier(lecture.pendant === 'true/⏹ Arrêter' && lecture.apres === 'false/🔊 Lire', 'deuxième appui : arrêt');
   console.log('    voix locales (hors ligne) :', lecture.voix.join(', ') || 'aucune');
 
   // Voix simulées : FR locale (écrite fr_FR comme sur Android) + FR distante, EN distante seulement, aucune AR.
@@ -211,7 +211,7 @@ try {
     await demander(question);
     return js(`!document.querySelectorAll('.ecouter')[document.querySelectorAll('.ecouter').length - 1].hidden`);
   };
-  verifier(await visible('sans internet', 'fr'), 'voix locale FR → bouton Écouter visible');
+  verifier(await visible('sans internet', 'fr'), 'voix locale FR → bouton « 🔊 Lire » visible');
   await js(`[...document.querySelectorAll('.ecouter')].pop().click()`);
   verifier((await js(`JSON.stringify(window.__lu)`)) === JSON.stringify({ voix: 'FR locale', langue: 'fr-FR' }),
     'la voix locale est choisie avant la voix distante');

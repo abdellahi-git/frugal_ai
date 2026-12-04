@@ -15,7 +15,14 @@
       modes: { 'hors-ligne': 'Hors ligne', 'conversation': 'Hors ligne', 'hors-sujet': 'Hors sujet', 'incertain': 'Pas sûr', 'ia-locale': 'IA locale' },
       reflechit: "L'IA réfléchit…", iaPrete: 'IA locale prête',
       proposer: 'Vous vouliez peut-être demander :', exemples: 'Par exemple :',
-      ecouter: 'Écouter', arreter: 'Arrêter', ecouterLabel: 'Écouter la réponse',
+      ecouter: '🔊 Lire', arreter: '⏹ Arrêter', ecouterLabel: 'Lire la réponse à voix haute',
+      parler: '🎤 Parler', parlerLabel: 'Parler : dicter votre question (Ctrl+Espace)',
+      aideVoix: 'Lire et parler : comment ça marche ?',
+      aideVoix1: '🔊 Lire : la réponse est lue par une voix installée sur votre appareil, sans Internet.',
+      aideVoix2: "🎤 Parler (ou Ctrl+Espace) : dites votre question. L'écoute s'arrête après 2 secondes de silence, ou quand vous appuyez de nouveau. Le texte s'affiche dans le champ, puis la question part.",
+      aideVoix3: "En ligne, la reconnaissance vocale du navigateur est utilisée : elle peut envoyer l'audio au service de reconnaissance de ce navigateur (par exemple Google pour Chrome).",
+      aideVoix4: "Hors ligne, la reconnaissance se fait sur votre appareil avec Whisper tiny, téléchargé une seule fois au premier appui sur 🎤 (environ 63 Mo).",
+      aideVoix5: "L'audio n'est jamais enregistré : il reste en mémoire le temps d'être transcrit, puis il est effacé.",
       reseauOui: 'Réseau : connecté', reseauNon: "Réseau : coupé — l'assistant répond quand même",
       pret: 'Disponible hors ligne', chargement: 'Chargement des fiches…',
       erreur: 'Impossible de charger les fiches. Rechargez la page une fois connecté.',
@@ -32,7 +39,14 @@
       modes: { 'hors-ligne': 'Offline', 'conversation': 'Offline', 'hors-sujet': 'Off topic', 'incertain': 'Not sure', 'ia-locale': 'Local AI' },
       reflechit: 'The AI is thinking…', iaPrete: 'Local AI ready',
       proposer: 'Did you mean:', exemples: 'For example:',
-      ecouter: 'Listen', arreter: 'Stop', ecouterLabel: 'Listen to the answer',
+      ecouter: '🔊 Read aloud', arreter: '⏹ Stop', ecouterLabel: 'Read aloud the answer',
+      parler: '🎤 Speak', parlerLabel: 'Speak: dictate your question (Ctrl+Space)',
+      aideVoix: 'Read aloud and speak: how does it work?',
+      aideVoix1: '🔊 Read aloud: the answer is read by a voice installed on your device, without Internet.',
+      aideVoix2: '🎤 Speak (or Ctrl+Space): say your question. Listening stops after 2 seconds of silence, or when you press again. The text appears in the field, then the question is sent.',
+      aideVoix3: "Online, the browser's speech recognition is used: it may send the audio to that browser's recognition service (for example Google for Chrome).",
+      aideVoix4: 'Offline, recognition runs on your device with Whisper tiny, downloaded once the first time you press 🎤 (about 63 MB).',
+      aideVoix5: 'The audio is never recorded: it stays in memory while it is transcribed, then it is erased.',
       reseauOui: 'Network: connected', reseauNon: 'Network: off — the assistant still answers',
       pret: 'Available offline', chargement: 'Loading cards…',
       erreur: 'Could not load the cards. Reload the page once connected.',
@@ -49,7 +63,14 @@
       modes: { 'hors-ligne': 'بدون إنترنت', 'conversation': 'بدون إنترنت', 'hors-sujet': 'خارج الموضوع', 'incertain': 'غير متأكد', 'ia-locale': 'ذكاء اصطناعي محلي' },
       reflechit: 'الذكاء الاصطناعي يفكر…', iaPrete: 'الذكاء الاصطناعي المحلي جاهز',
       proposer: 'ربما تقصد:', exemples: 'مثلا:',
-      ecouter: 'استمع', arreter: 'إيقاف', ecouterLabel: 'استمع إلى الإجابة',
+      ecouter: '🔊 اقرأ', arreter: '⏹ إيقاف', ecouterLabel: 'اقرأ الإجابة بصوت عال',
+      parler: '🎤 تكلم', parlerLabel: 'تكلم: أمل سؤالك (Ctrl+Space)',
+      aideVoix: 'القراءة والكلام: كيف يعملان؟',
+      aideVoix1: '🔊 اقرأ: تُقرأ الإجابة بصوت مثبت على جهازك، بدون إنترنت.',
+      aideVoix2: '🎤 تكلم (أو Ctrl+Space): قل سؤالك. يتوقف الاستماع بعد ثانيتين من الصمت، أو عند الضغط مرة أخرى. يظهر النص في الخانة ثم يُرسل السؤال.',
+      aideVoix3: 'عبر الإنترنت، يُستخدم التعرف على الصوت في المتصفح: قد يرسل الصوت إلى خدمة التعرف التابعة لهذا المتصفح (مثل Google في Chrome).',
+      aideVoix4: 'بدون إنترنت، يتم التعرف على جهازك بنموذج Whisper tiny، الذي يُنزّل مرة واحدة عند أول ضغط على 🎤 (حوالي 63 ميغابايت).',
+      aideVoix5: 'لا يُحفظ الصوت أبدا: يبقى في الذاكرة حتى يُكتب نصه، ثم يُمحى.',
       reseauOui: 'الشبكة: متصلة', reseauNon: 'الشبكة: مقطوعة — المساعد يجيب رغم ذلك',
       pret: 'متاح بدون إنترنت', chargement: 'جار تحميل البطاقات…',
       erreur: 'تعذر تحميل البطاقات. أعد تحميل الصفحة عند الاتصال.',
@@ -273,7 +294,7 @@
   }
 
   /* Lecture vocale : seulement avec une voix locale de l'appareil (fonctionne hors ligne).
-     Sans voix locale pour la langue, le bouton Écouter est caché. */
+     Sans voix locale pour la langue, le bouton « 🔊 Lire » est caché. */
   function voixLocale(l) {
     return synthese.getVoices().filter(function (v) {
       var code = String(v.lang).toLowerCase().replace('_', '-'); // Android écrit parfois fr_FR
@@ -338,6 +359,30 @@
 
   appliquerLangue(langue);
 
+  // 🎤 Parler (voix.js) : le texte reconnu s'affiche dans le champ, puis la question part toute seule.
+  function brancherVoix() {
+    var micro = document.getElementById('parler');
+    if (!micro || !window.FrugalVoix) return;
+    micro.disabled = false;
+    window.FrugalVoix.brancher({
+      bouton: micro, champ: champ,
+      etat: document.getElementById('voix-etat'),
+      telechargement: document.getElementById('voix-telechargement'),
+      telechargementTexte: document.getElementById('voix-telechargement-texte'),
+      progression: document.getElementById('voix-progression'),
+      langue: function () { return langue; },
+      quandTexte: function (texte) {
+        champ.value = texte;
+        setTimeout(function () { envoyer(texte); }, 600); // le temps de voir le texte reconnu
+      },
+      // Mesures dans la console, sans le texte dicté.
+      mesure: function (m) {
+        console.info('[Frugal AI] voix : ' + (m.type === 'chargement' ? 'Whisper chargé en ' + m.duree + ' ms (' + (m.taille / 1048576).toFixed(1) + ' Mo)'
+          : 'transcription de ' + m.secondes + ' s d\'audio en ' + m.duree + ' ms'));
+      }
+    });
+  }
+
   function lireJSON(fichier) {
     return fetch(fichier).then(function (rep) {
       if (!rep.ok) throw new Error(fichier + ' : HTTP ' + rep.status);
@@ -353,6 +398,7 @@
       pret = true;
       etatChargement = 'pret';
       champ.disabled = bouton.disabled = false;
+      brancherVoix();
       afficherSuggestions();
       afficherReseau();
       verifierIA(true);
