@@ -217,3 +217,54 @@ Sur les deux passages, l'IA locale a rédigé 12 réponses sur 20. Deux étaient
 - **Sous pression mémoire, le temps explose** : une question en arabe a pris 286 s quand il ne restait que 0,5 Go de RAM libre. Dans l'application, elle aurait été coupée à 15 s, puis remplacée par la réponse locale.
 - **Le mode par défaut reste donc classifieur + BM25.** Le mode IA locale est un bonus pour un PC qui a de la mémoire libre ; il n'est jamais nécessaire.
 - **Wi-Fi coupé** : Ollama tourne sur 127.0.0.1 et n'ouvre aucune connexion vers l'extérieur pendant une réponse (vérifié avec `Get-NetTCPConnection`). Le test en vrai, Wi-Fi coupé, est décrit dans le README. Il n'a pas été fait ici, car couper le Wi-Fi aurait coupé la session de travail.
+
+## Reconnaissance vocale hors ligne (bouton 🎤 Parler)
+
+Mesuré par `node tests/micro.mjs` (Edge headless, faux micro qui lit `tests/audio/*.wav`, serveur local), le 4 décembre 2026, sur le même PC. Résultat : tout est vert.
+
+### Taille de Whisper
+
+Rien n'est téléchargé au démarrage. Les fichiers ne le sont qu'au **premier appui sur 🎤**, puis le service worker les garde (cache `frugal-ai-voix-1`).
+
+| Fichier (dossier `voix/`) | Taille |
+| --- | --- |
+| Moteur ONNX Runtime (`ort-wasm-simd-threaded.jsep.wasm` + `.mjs`) | 20,6 Mo |
+| Décodeur Whisper tiny quantifié q8 (`decoder_model_merged_quantized.onnx`) | 29,3 Mo |
+| Encodeur Whisper tiny quantifié q8 (`encoder_model_quantized.onnx`) | 9,7 Mo |
+| Tokenizer et configuration (5 fichiers JSON) | 2,6 Mo |
+| Transformers.js 3.7.6 (`transformers.min.js`) | 0,8 Mo |
+| **Total** | **63,1 Mo** (66,1 millions d'octets) |
+
+L'interface affiche 62,2 Mo : c'est la somme mesurée pendant le chargement, sans les petits fichiers que la barre ne suit pas.
+
+### Temps et mémoire
+
+| Mesure | Résultat |
+| --- | --- |
+| Premier appui sur 🎤 : téléchargement et chargement de Whisper (localhost) | 3,6 s |
+| Appuis suivants, réseau coupé : chargement depuis le cache | 1,7 s |
+| Transcription, français (phrase de 5 s, 6,7 s d'audio enregistré) | **2,8 s** |
+| Transcription, arabe (5 s d'audio enregistré) | **2,1 s** |
+| Mémoire du navigateur de test | 407 Mo avant 🎤, 1 113 Mo après la transcription (**+706 Mo**) |
+
+- Ces temps sont mesurés dans le worker. Ils ne comptent que la transcription, sans le chargement.
+- Whisper tourne sur un seul fil (pas d'isolation cross-origin).
+- **La mémoire est rendue** : le worker est arrêté après 2 minutes sans usage.
+- Sur Internet, il faut compter le temps de téléchargement de 63 Mo. Par exemple, environ 50 s à 10 Mbit/s. Ce n'est fait qu'une fois.
+
+### Qualité (2 phrases seulement)
+
+| Phrase dite | Texte obtenu | Fiche donnée |
+| --- | --- | --- |
+| « Est-ce que l'assistant fonctionne sans connexion internet, même en mode avion ? » | « Est-ce que la système fonctionne son connection internet, même en avion? » | k02 (bonne) |
+| « هل يعمل المساعد بدون إنترنت؟ » | « حالي عمل المساعدة وبدون الانترنت » | k02 (bonne) |
+
+- Whisper tiny fait des fautes, surtout en arabe.
+- Le classifieur + BM25 tolère ces fautes : les deux questions reçoivent la bonne fiche.
+- Les voix de synthèse Windows (Julie, Naayf) sont plus nettes qu'une vraie voix au téléphone. Il faut encore tester avec de vrais locuteurs, et en hassaniya, que Whisper ne connaît pas.
+
+### Problèmes trouvés et corrigés pendant ces tests
+
+- **Test bloqué** pendant la coupure d'Internet. La cause n'était pas le réseau : le test attendait l'ouverture de la connexion au navigateur, alors qu'elle était déjà ouverte. Corrigé. Un garde-fou arrête maintenant le test à 7 min 30 et indique l'étape bloquée.
+- **Début de phrase perdu** (« …son connection » au lieu de « Est-ce que… »). L'enregistrement démarrait trop tard. Il passe maintenant par MediaRecorder, branché directement sur le micro.
+- **Échec après l'enregistrement** : l'audio brut était effacé alors que `decodeAudioData` l'avait déjà libéré. Corrigé. La cause d'un échec s'affiche maintenant dans la console (`[Frugal AI] voix : échec (…)`), sans l'audio ni le texte.

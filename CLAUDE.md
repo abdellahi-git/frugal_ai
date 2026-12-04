@@ -120,9 +120,9 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 # État du projet
 
-> Mis à jour le 3 décembre 2026, dans la nuit. Lire aussi PLAN.md avant toute tâche.
+> Mis à jour le 4 décembre 2026, dans la nuit. Lire aussi PLAN.md avant toute tâche.
 
-**Sujet national : pas encore connu.** L'assistant est un module à brancher dans l'application du sujet national. Il est composé de la section `#assistant-frugal` de index.html et des fichiers classifier.js, search.js, app.js, knowledge.json, model.json et synonymes.json. Pour l'adapter au sujet national, modifier `data/` puis relancer `python training/entrainer.py`.
+**Sujet national : pas encore connu.** L'assistant est un module à brancher dans l'application du sujet national. Il est composé de la section `#assistant-frugal` de index.html et des fichiers classifier.js, search.js, app.js, voix.js, voix-worker.js, knowledge.json, model.json et synonymes.json (plus le dossier `voix/`, généré). Pour l'adapter au sujet national, modifier `data/` puis relancer `python training/entrainer.py`.
 
 ## Fait
 
@@ -174,6 +174,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - Index et modèle : 2,6 Mo de mémoire, chargés en 33 ms.
   - L'objectif de 90 % n'est pas atteint après les 3 tours de la boucle. Détails dans mesures.md.
   - **Après les nouvelles intentions** : top-1 88 % (fr 88, en 92, ar 84), 9 mauvaises fiches, conversation 59/67, hors sujet 20/20, phrases sans rapport 12/12, insultes 28/30 calmes, 0 salutation.
+  - **Après le réentraînement du 4 décembre** (textes vie_privee et k05) : top-1 89 %, top-3 99 %, 9 mauvaises fiches, 8 « pas sûr », conversation 59/67, hors sujet 20/20, insultes 28/30, 0 salutation.
 - **PWA, serveur, Netlify** :
   - classifier.js et model.json sont dans FICHIERS (sw.js) et dans PUBLICS (server.js) ;
   - VERSION est automatique ;
@@ -188,15 +189,31 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - Interface : indicateur « L'IA réfléchit… », badge violet « IA locale » (`--ia-locale: #6D28D9`, ajouté dans PLAN.md), statut « IA locale prête ».
   - Mesures (mesures.md) : 3,7 s par réponse contre 3 ms ; 1,2 Go de mémoire ; 5 réponses rédigées sur 10, dont 4 avec la bonne fiche, contre 8/10 pour classifieur + BM25. **Le mode par défaut reste classifieur + BM25.**
   - README.md créé, avec la section « Mode IA générative locale (optionnel) ».
+- **Voix** :
+  - Le bouton de lecture s'appelle « 🔊 Lire » / « 🔊 Read aloud » / « 🔊 اقرأ » (« ⏹ Arrêter » pendant la lecture).
+  - Bouton **« 🎤 Parler » / « 🎤 Speak » / « 🎤 تكلم »** (voix.js), à côté du champ. Raccourci Ctrl+Espace, `aria-pressed`, `aria-keyshortcuts`. Indicateur « J'écoute… », animé sauf sous prefers-reduced-motion. Arrêt sur un nouvel appui ou après 2 s de silence (6 s sans parole, 20 s au plus). Le texte s'affiche dans le champ, puis la question part après 600 ms. La langue reconnue est celle de l'interface (fr-FR, en-US, ar-SA).
+  - **En ligne** : Web Speech API. Si elle échoue (réseau, service), on passe à Whisper pour le reste de la visite.
+  - **Hors ligne**, ou sans Web Speech : **Whisper tiny q8** (Xenova/whisper-tiny, révision figée) avec Transformers.js 3.7.6, dans un Web Worker (voix-worker.js), sur un seul fil. Chargé **au premier appui sur 🎤 seulement**. Ligne de téléchargement séparée (`#voix-telechargement`), avec la taille réelle ; elle affiche « chargement » au lieu de « téléchargement » si les fichiers sont déjà en cache. Le service worker garde `/voix/` dans le cache `frugal-ai-voix-1`. Le worker est arrêté après 2 min sans usage, ce qui rend environ 700 Mo.
+  - L'enregistrement passe par MediaRecorder, branché directement sur le micro (avant, le début de la phrase était perdu). L'AudioContext sert seulement à détecter le silence. L'audio est décodé en 16 kHz, puis **transféré** au worker, qui l'efface après la transcription. Le micro est coupé dès la fin de l'écoute.
+  - Messages clairs si le micro est refusé ou absent, si la page n'est pas sécurisée, ou si aucun moteur n'est disponible. Le bouton reste utilisable. La cause d'un échec s'affiche dans la console : `[Frugal AI] voix : échec (…)`.
+  - `?voix=local` force Whisper (démo, tests).
+  - **`voix/` n'est pas dans le dépôt** (63,1 Mo) : `node scripts/telecharger-voix.mjs`, lancé aussi par Netlify avant construire.js. server.js sert `voix/` en flux (`fichierVoix()`). CSP : `'wasm-unsafe-eval'` ; `Permissions-Policy: microphone=(self)`.
+  - L'aide (« Comment marche la voix ? ») et la réponse **vie_privee** disent que l'audio est effacé dès qu'il est transcrit, et qu'en ligne la reconnaissance du navigateur peut l'envoyer à son service.
+  - Mesures (mesures.md) : transcription d'une phrase de 5 s en 2,8 s (fr) et 2,1 s (ar), Whisper chargé en 3,6 s puis en 1,7 s depuis le cache, +706 Mo de mémoire.
 - **Tests** :
   - `node --test` : 23 tests (35 sous-tests), dont insultes jamais saluées, vie privée, comment vas-tu, inconnu, oui/non, dont intentions, salutations avec fautes, suggestions, parité Python/JS, `/api/ask` et `/api/etat` avec un faux Ollama (refus, délai, Ollama arrêté, adresse distante refusée), `passages()` ;
   - `node tests/navigateur.mjs` : environ 45 vérifications, avec un faux Ollama (port 11499). Partie 1 : Ollama arrêté. Hors ligne, les 6 phrases « تبا لك », « t'es nul », « you are stupid », « oui » après « هل لديك سؤال آخر؟ », « انت تعرفني », « how are you » sont tapées dans le vrai champ. Partie 1 b : badge IA locale, indicateur, salutation et hors sujet sans appel au modèle, JE_NE_SAIS_PAS, délai de 15 s, Ollama arrêté en cours de route. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? » ;
   - `node tests/comparer-ollama.mjs --froid` : 10 questions de tests/eval.json, avec le vrai Ollama.
+  - `node tests/micro.mjs` (environ 1 min, tout vert) : faux micro d'Edge, qui lit `tests/audio/question-fr.wav` et `question-ar.wav` (voix Windows Julie et Naayf).
+    - Passage 1 : en ligne, au clic. Whisper n'est pas chargé au démarrage ; progression avec la taille ; « Je transcris… » ; texte dans le champ, puis question envoyée ; début de phrase gardé ; réponse k02 ; fichiers en cache.
+    - Passage 2 : serveur arrêté et réseau coupé, en arabe, avec Ctrl+Espace. Whisper est choisi tout seul et chargé depuis le cache, sans « téléchargement ».
+    - Un garde-fou arrête le test à 7 min 30 et indique l'étape bloquée. Le test s'arrête aussi dès qu'un message d'échec s'affiche.
 
 ## Règles techniques à retenir
 
 - **Une fois par clone** : `git config core.hooksPath .githooks`, pour que VERSION se recalcule à chaque commit.
-- **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js).
+- **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js). Exception : les fichiers de `voix/`, qui sont servis par `fichierVoix()` et mis en cache seulement au premier appui sur 🎤.
+- **Whisper** : la liste et les versions sont figées dans `scripts/telecharger-voix.mjs`. Ne jamais charger Whisper au démarrage. Ne jamais garder l'audio (pas de Blob gardé, pas de cache, pas de journal).
 - **Si icon.svg change** : `node scripts/icones.mjs`.
 - **La CSP** se modifie uniquement dans netlify.toml.
 - **knowledge.json et model.json sont générés** : ne jamais les modifier à la main. Modifier `data/`, puis lancer `python training/entrainer.py`, puis `node --test`.
@@ -219,6 +236,11 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - Faire relire les phrases en hassaniya et les textes arabes par un locuteur.
 
 ## Bugs et limites connus
+
+- **Voix : Whisper tiny fait des fautes**, surtout en arabe : « حالي عمل المساعدة وبدون الانترنت » pour « هل يعمل المساعد بدون إنترنت؟ ». La fiche obtenue reste la bonne. Testé seulement avec 2 phrases de synthèse, pas avec de vraies voix. Le hassaniya n'est pas reconnu.
+- **Voix : 63 Mo à télécharger** au premier appui sur 🎤, et +706 Mo de mémoire pendant l'usage. C'est beaucoup pour un téléphone modeste. Sur un tel téléphone, Web Speech (en ligne) reste le moteur par défaut.
+- **Voix : Web Speech pas testé en vrai** (il demande un vrai navigateur avec son service). Le basculement vers Whisper en cas d'erreur réseau n'est vérifié que par la lecture du code.
+- **Voix : pas encore testée sur téléphone** (micro réel, mode avion, iOS Safari sans Web Speech hors ligne).
 
 - **Taille : 237,5 Ko bruts, au-dessus de la limite de 200 Ko de PLAN.md** (114 Ko en gzip). Le modèle pèse 88 Ko et knowledge.json 72 Ko. Revenir à 25 000 poids (`MAX_POIDS=25000`) gagne 10 Ko mais fait perdre 2 points (voir mesures.md).
 - **Score optimiste.** La même personne (Claude) a écrit les données et l'évaluation. Les ajouts des tours 1 et 2, et les seuils, ont été choisis en regardant les erreurs de l'évaluation. Faire un test à l'aveugle avec des questions d'autres personnes.

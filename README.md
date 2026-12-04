@@ -27,6 +27,35 @@ node --test                 # moteur de réponse, serveur, mode IA locale (avec 
 node tests/navigateur.mjs   # bout en bout dans Edge ou Chrome, en ligne puis hors ligne
 ```
 
+## Poser une question à la voix (🎤 Parler)
+
+Le bouton **🎤 Parler** (raccourci **Ctrl+Espace**) écoute la question, l'écrit dans le champ, puis l'envoie. L'écoute s'arrête après 2 secondes de silence, ou quand on appuie de nouveau sur le bouton. La langue reconnue est celle de l'interface (fr-FR, en-US ou ar-SA). Le bouton **🔊 Lire**, sous chaque réponse, la lit à voix haute.
+
+Deux moteurs sont utilisés :
+
+- **En ligne** : la reconnaissance du navigateur (Web Speech API). Elle peut envoyer l'audio au service du navigateur, ce que dit l'aide de l'application.
+- **Hors ligne**, ou si le navigateur n'a pas de reconnaissance : **Whisper tiny quantifié**, qui tourne sur l'appareil (Transformers.js + WebAssembly). Il pèse 63 Mo. Il est téléchargé au **premier appui sur 🎤 seulement**, jamais au démarrage, avec une barre de progression. Le service worker le garde ensuite pour le hors-ligne.
+
+Les fichiers de Whisper ne sont pas dans le dépôt. Il faut les télécharger une fois (Netlify le fait tout seul à la construction) :
+
+```sh
+node scripts/telecharger-voix.mjs   # crée voix/ (63 Mo, versions figées)
+```
+
+**Vie privée** : l'audio n'est jamais enregistré. Il reste en mémoire et il est effacé dès qu'il est transcrit.
+
+Pour tester :
+
+1. Ouvrir http://localhost:8080/?voix=local. Le paramètre `?voix=local` force Whisper, même en ligne.
+2. Appuyer sur 🎤 et attendre la fin du téléchargement.
+3. Couper le réseau, recharger la page, puis appuyer de nouveau sur 🎤 : la reconnaissance marche sans Internet.
+
+Test automatique avec un faux micro, qui lit `tests/audio/question-fr.wav` et `question-ar.wav` :
+
+```sh
+node tests/micro.mjs   # environ 1 minute
+```
+
 ## Mode IA générative locale (optionnel)
 
 Sur un ordinateur, l'assistant peut faire rédiger ses réponses par un petit modèle de langage qui tourne **sur la machine elle-même**, avec [Ollama](https://ollama.com). Aucune donnée ne sort de l'ordinateur.
