@@ -741,80 +741,65 @@
   },
   {
    "id": "k12",
-   "source": "AFNOR SPEC 2314 — Référentiel général pour l'IA frugale : mesurer et réduire l'impact environnemental de l'IA (juin 2024), https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environnementa/fa208976/421140",
-   "fr": "L'AFNOR a publié en juin 2024 un référentiel pour mesurer et réduire l'impact environnemental de l'IA (AFNOR SPEC 2314). Selon lui, la frugalité passe d'abord par la redéfinition des besoins. Ici, pas de gros modèle : un petit modèle et une recherche par mots-clés (BM25) dans quelques fiches, le tout en moins de 200 Ko.",
-   "en": "In June 2024, AFNOR published a framework to measure and reduce the environmental impact of AI (AFNOR SPEC 2314). According to it, frugality starts by redefining the needs. Here there is no large model: a small model and a keyword search (BM25) over a few cards, all in less than 200 KB.",
-   "ar": "نشرت الهيئة الفرنسية للتقييس (AFNOR) في يونيو 2024 مرجعا لقياس الأثر البيئي للذكاء الاصطناعي والحد منه (AFNOR SPEC 2314). حسب هذا المرجع، يبدأ الاقتصاد بإعادة تحديد الحاجات. هنا لا يوجد نموذج كبير: نموذج صغير وبحث بالكلمات المفتاحية (BM25) في بطاقات قليلة، والكل أقل من 200 كيلوبايت.",
+   "source": "AFNOR — Référentiel pour mesurer et réduire l'impact environnemental de l'IA (AFNOR SPEC 2314, juin 2024), https://www.afnor.org/actualites/referentiel-pour-mesurer-et-reduire-impact-environnemental-de-ia/",
+   "fr": "Selon le référentiel AFNOR SPEC 2314 (juin 2024), la frugalité passe par la redéfinition des besoins et des usages. Un service d'IA est frugal si l'on a démontré qu'une solution moins consommatrice ne suffisait pas, si de bonnes pratiques réduisent ses impacts environnementaux, et si ses usages restent dans les limites planétaires. Le référentiel propose une méthode d'évaluation sur tout le cycle de vie et 31 fiches de bonnes pratiques.",
+   "en": "According to the AFNOR SPEC 2314 framework (June 2024), frugality means redefining needs and uses. An AI service is frugal if it has been shown that a less resource-hungry solution would not do, if good practices reduce its environmental impacts, and if its uses stay within planetary boundaries. The framework offers a life-cycle assessment method and 31 good-practice sheets.",
+   "ar": "حسب المرجع AFNOR SPEC 2314 (يونيو 2024)، يمر الاقتصاد بإعادة تحديد الحاجات والاستخدامات. تكون خدمة الذكاء الاصطناعي مقتصدة إذا ثبت أن حلا أقل استهلاكا لا يكفي، وإذا قللت الممارسات الجيدة آثارها البيئية، وإذا بقيت استخداماتها ضمن حدود الكوكب. ويقترح المرجع طريقة تقييم على كامل دورة الحياة و31 بطاقة للممارسات الجيدة.",
    "questions": {
     "fr": [
      "Qu'est-ce qu'une IA frugale ?",
-     "Pourquoi ne pas utiliser un gros modèle comme ChatGPT ?",
      "Quel est l'impact environnemental de l'IA ?",
      "IA frugale définition",
      "frugalité de l'IA",
      "C'est quoi la sobriété en IA ?",
-     "Pourquoi pas ChatGPT ?",
      "ia frugale defintiion",
-     "ne pas utiliser",
-     "pourqoui pas chatgpt ?",
-     "Est-ce que cet assistant est écologique ?",
-     "Ton fonctionnement pollue ?",
-     "Ce programme use beaucoup d'énergie ?",
-     "L'assistant est-il sobre en énergie ?",
-     "combien d'énergie pour une réponse ?",
-     "ta consommation électrique est faible ?"
+     "Que dit l'AFNOR sur l'IA frugale ?",
+     "C'est quoi AFNOR SPEC 2314 ?",
+     "Quand une IA est-elle frugale ?",
+     "définition de la frugalité numérique",
+     "référentiel IA frugale",
+     "Une intelligence artificielle frugale, c'est quoi ?",
+     "intelligence artificielle sobre, ça veut dire quoi ?"
     ],
     "en": [
      "What is frugal AI?",
-     "Why not use a big model like ChatGPT?",
      "What is the environmental impact of AI?",
      "frugal AI meaning",
      "AI frugality",
      "What is sober AI?",
-     "Why not ChatGPT?",
      "ai fruglity",
-     "not chatgpt",
      "what is frgal ai?",
-     "Is this assistant green?",
-     "Does this app use much power?",
-     "How energy efficient are you?",
-     "Is your AI good for the planet?",
-     "does the assistant need a lot of electricity?",
-     "is your AI sustainable?"
+     "What does AFNOR say about frugal AI?",
+     "What is AFNOR SPEC 2314?",
+     "When is an AI considered frugal?",
+     "frugal AI framework",
+     "frugal artificial intelligence definition",
+     "what is a frugal artificial intelligence?"
     ],
     "ar": [
      "ما هو الذكاء الاصطناعي المقتصد؟",
-     "لماذا لا تستخدم نموذجا كبيرا مثل ChatGPT؟",
      "ما الأثر البيئي للذكاء الاصطناعي؟",
      "تعريف الذكاء الاصطناعي المقتصد",
      "الاقتصاد في الذكاء الاصطناعي",
      "ما معنى ذكاء اصطناعي مقتصد؟",
-     "لماذا لا تستعمل شات جي بي تي؟",
      "ما هو الذكاء الاصطنعاي المقتصد؟",
      "الاقتصاد الذكاء الاصطناعي",
      "ما الاثر البييي للذكاء االصطناعي؟",
-     "هل هذا المساعد صديق للبيئة؟",
-     "هل يستهلك هذا التطبيق طاقة كثيرة؟",
-     "هل أنت مقتصد في الطاقة؟",
-     "هل يلوث هذا المساعد البيئة؟",
-     "كم طاقة تحتاج للإجابة؟",
-     "هل استهلاكك للطاقة قليل؟"
+     "ماذا تقول AFNOR عن الذكاء الاصطناعي المقتصد؟",
+     "ما هو المرجع AFNOR SPEC 2314؟",
+     "متى يكون الذكاء الاصطناعي مقتصدا؟",
+     "ما هي الشروط ليكون الذكاء الاصطناعي مقتصدا؟"
     ]
    },
    "mots": [
     "ia frugale",
     "frugal",
     "frugalité",
-    "énergie",
     "sobriété",
-    "environnement",
-    "écologie",
     "frugal ai",
-    "energy",
-    "environment",
+    "afnor",
+    "référentiel",
     "مقتصد",
-    "طاقة",
-    "بيئة",
     "الذكاء الاصطناعي"
    ]
   },
@@ -3583,6 +3568,66 @@
      "هل يلزم جهاز قوي؟"
     ]
    }
+  },
+  {
+   "id": "k61",
+   "source": "Mesures de ce projet — mesures.md (dépôt de l'assistant)",
+   "fr": "Cet assistant applique la frugalité ainsi : au lieu d'un grand modèle, un petit classifieur (moins de 100 Ko) et une recherche par mots-clés (BM25) dans 61 fiches. L'application est téléchargée une seule fois (environ 115 Ko compressés), puis chaque réponse est calculée sur votre appareil en moins d'une milliseconde, sans réseau. Le mode en ligne (Gemini) et l'IA locale (Ollama) sont facultatifs.",
+   "en": "This assistant applies frugality this way: instead of a large model, a small classifier (under 100 KB) and a keyword search (BM25) over 61 cards. The app is downloaded only once (about 115 KB compressed), then each answer is computed on your device in less than a millisecond, without network. The online mode (Gemini) and the local AI (Ollama) are optional.",
+   "ar": "يطبق هذا المساعد الاقتصاد هكذا: بدلا من نموذج كبير، مصنف صغير (أقل من 100 كيلوبايت) وبحث بالكلمات المفتاحية (BM25) في 61 بطاقة. يُنزّل التطبيق مرة واحدة فقط (حوالي 115 كيلوبايت مضغوطة)، ثم تُحسب كل إجابة على جهازك في أقل من جزء من الثانية، بدون شبكة. الوضع عبر الإنترنت (Gemini) والذكاء الاصطناعي المحلي (Ollama) اختياريان.",
+   "questions": {
+    "fr": [
+     "Pourquoi ne pas utiliser un gros modèle comme ChatGPT ?",
+     "Pourquoi pas ChatGPT ?",
+     "ne pas utiliser",
+     "pourqoui pas chatgpt ?",
+     "Est-ce que cet assistant est écologique ?",
+     "Ton fonctionnement pollue ?",
+     "Ce programme use beaucoup d'énergie ?",
+     "L'assistant est-il sobre en énergie ?",
+     "combien d'énergie pour une réponse ?",
+     "ta consommation électrique est faible ?",
+     "Comment cet assistant est-il frugal ?",
+     "Pourquoi un petit modèle ?"
+    ],
+    "en": [
+     "Why not use a big model like ChatGPT?",
+     "Why not ChatGPT?",
+     "not chatgpt",
+     "Is this assistant green?",
+     "Does this app use much power?",
+     "How energy efficient are you?",
+     "Is your AI good for the planet?",
+     "does the assistant need a lot of electricity?",
+     "is your AI sustainable?",
+     "How is this assistant frugal?",
+     "Why a small model?"
+    ],
+    "ar": [
+     "لماذا لا تستخدم نموذجا كبيرا مثل ChatGPT؟",
+     "لماذا لا تستعمل شات جي بي تي؟",
+     "هل هذا المساعد صديق للبيئة؟",
+     "هل يستهلك هذا التطبيق طاقة كثيرة؟",
+     "هل أنت مقتصد في الطاقة؟",
+     "هل يلوث هذا المساعد البيئة؟",
+     "كم طاقة تحتاج للإجابة؟",
+     "هل استهلاكك للطاقة قليل؟",
+     "كيف يكون هذا المساعد مقتصدا؟",
+     "لماذا نموذج صغير؟"
+    ]
+   },
+   "mots": [
+    "énergie",
+    "environnement",
+    "écologie",
+    "écologique",
+    "chatgpt",
+    "energy",
+    "environment",
+    "green",
+    "طاقة",
+    "بيئة"
+   ]
   }
  ]
 }

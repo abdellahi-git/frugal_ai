@@ -1057,9 +1057,9 @@
       ]
     },
     "reponse": {
-      "fr": "Je ne connais pas votre identité et je n'enregistre rien. Hors ligne, rien ne sort de votre appareil. En ligne, seule votre question (jamais votre identité) est envoyée à Gemini (Google) pour rédiger la réponse ; vous pouvez le refuser dans l'aide (« Utiliser l'IA en ligne »). Si vous dictez une question, l'audio est effacé dès qu'il est transcrit.",
-      "en": "I don't know who you are and I don't record anything. Offline, nothing leaves your device. Online, only your question (never your identity) is sent to Gemini (Google) to write the answer; you can refuse this in the help (“Use the online AI”). If you dictate a question, the audio is deleted as soon as it is transcribed.",
-      "ar": "لا أعرف هويتك ولا أسجل أي شيء. بدون إنترنت، لا يخرج أي شيء من جهازك. عبر الإنترنت، يُرسل سؤالك فقط (وليس هويتك أبدا) إلى Gemini (Google) لصياغة الإجابة؛ يمكنك رفض ذلك في المساعدة («استخدام الذكاء الاصطناعي عبر الإنترنت»). إذا أمليت سؤالا، يُحذف الصوت فور تحويله إلى نص."
+      "fr": "Je ne connais pas votre identité et je n'enregistre rien. Hors ligne, rien ne sort de votre appareil. En ligne, seule votre question (jamais votre identité) est envoyée à Gemini (Google) pour rédiger la réponse ; vous pouvez le refuser dans les réglages ⚙️ (« Utiliser l'IA en ligne »). Si vous dictez une question, l'audio est effacé dès qu'il est transcrit.",
+      "en": "I don't know who you are and I don't record anything. Offline, nothing leaves your device. Online, only your question (never your identity) is sent to Gemini (Google) to write the answer; you can refuse this in the settings ⚙️ (“Use the online AI”). If you dictate a question, the audio is deleted as soon as it is transcribed.",
+      "ar": "لا أعرف هويتك ولا أسجل أي شيء. بدون إنترنت، لا يخرج أي شيء من جهازك. عبر الإنترنت، يُرسل سؤالك فقط (وليس هويتك أبدا) إلى Gemini (Google) لصياغة الإجابة؛ يمكنك رفض ذلك في الإعدادات ⚙️ («استخدام الذكاء الاصطناعي عبر الإنترنت»). إذا أمليت سؤالا، يُحذف الصوت فور تحويله إلى نص."
     }
   },
   "inconnu": {

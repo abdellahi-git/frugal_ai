@@ -38,7 +38,7 @@ VARIANTES_SERVIES = int(os.environ.get('VARIANTES_SERVIES', 1))  # questions gar
 
 # Thèmes des fiches, pour la précision par catégorie.
 THEMES = {
-    'assistant': 'k01 k02 k03 k04 k05 k06 k08 k14 k16 k17 k18 k20 k21 k60',
+    'assistant': 'k01 k02 k03 k04 k05 k06 k08 k14 k16 k17 k18 k20 k21 k60 k61',
     'ia': 'k12 k22 k23 k24 k25 k26 k27 k28 k29',
     'environnement': 'k30 k31 k32 k33',
     'accessibilite': 'k09 k10 k34 k35 k36 k37 k38 k39',

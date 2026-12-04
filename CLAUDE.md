@@ -127,7 +127,13 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 ## Fait
 
 - **Données d'entraînement** (`data/`, non servies) :
-  - `fiches.json` : 60 fiches sourcées en fr, en et ar, avec au moins 10 formulations de questions par langue. Les sources ont été vérifiées sur les pages elles-mêmes. Thèmes : utilisation de l'assistant, IA, environnement, accessibilité, inclusion, données et sécurité, Mauritanie et défi, éthique et loi.
+  - `fiches.json` : 61 fiches sourcées en fr, en et ar, avec au moins 10 formulations de questions par langue. Les sources ont été vérifiées sur les pages elles-mêmes. Thèmes : utilisation de l'assistant, IA, environnement, accessibilité, inclusion, données et sécurité, Mauritanie et défi, éthique et loi.
+  - **k12 / k61 (4 décembre)** : k12 mélangeait la définition AFNOR et la description du projet, si bien que Gemini attribuait nos chiffres (BM25, 200 Ko) à AFNOR.
+    - **k12** ne dit plus que ce que dit la page AFNOR SPEC 2314 (vérifiée) : redéfinir les besoins ; démontrer qu'une solution moins consommatrice ne suffisait pas ; bonnes pratiques ; limites planétaires ; cycle de vie ; 31 fiches de bonnes pratiques.
+    - **k61** (source : mesures.md) explique comment ce projet applique la frugalité.
+    - Vérifié : « What is frugal AI? » → k12 sans chiffres du projet, en local et avec un vrai appel Gemini (3,2 s).
+    - tests/eval.json : 3 questions passées de k12 à k61, 3 questions de définition ajoutées pour k12 (153 questions).
+    - **Ne jamais remettre de chiffres du projet dans k12.**
   - `intentions.json` : salutation, remerciement, aide, au_revoir, identite (qui répond avec la fiche k01), hors_sujet, **insulte, vie_privee (source de k07), comment_vas_tu et inconnu** (pas de réponse : « Je ne suis pas sûr »). Environ 30 à 40 exemples par langue, plus des phrases en hassaniya, **à faire relire par un locuteur**.
 - **Entraînement** : `python training/entrainer.py`, environ 11 s (voir training/README.md).
   - Méthode : TF-IDF sur n-grammes de caractères (2 à 5), puis régression logistique (scikit-learn, C=20).
@@ -149,24 +155,41 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - fautes corrigées par distance d'édition, seulement dans la langue de la question ;
   - « ل » en début de mot essayé comme « ال » si le mot obtenu est connu (لسلام → السلام).
 - **Langue** : `detecterLangue()` reconnaît aussi les salutations (hello, hi, thanks, bye → en ; bonjour, salut, merci → fr). La réponse est dans la langue de la question.
+  - **Langue automatique de l'interface** (app.js) :
+    - ordre : `?lang=`, puis le choix manuel gardé, puis la langue du navigateur, puis le français ;
+    - sans choix manuel, `suivreLangue()` fait passer l'interface dans la langue de la question si elle est nette (écriture arabe, au moins 2 mots, ou conversation). « xyz » ne change rien ;
+    - un choix dans ⚙️ est gardé (`frugal-ai-langue`) et passe avant tout le reste (`choixManuel`).
 - **Interface** (refaite le 4 décembre, style sobre ; palette et contrastes dans PLAN.md, section 4) :
   - **Palette** : clair `#FFFFFF` / `#F4F4F4` (saisie, bulles) / texte `#0D0D0D` / secondaire `#5D5D5D` / bordures `#E5E5E5` ; sombre automatique `#212121` / `#2F2F2F` / `#ECECEC` / `#B4B4B4` / `#3A3A3A`. Accent unique `#10A37F` (points d'état, curseur, progression) ; focus `#0D8A6B` en clair (3,9:1 sur `#F4F4F4`), `#10A37F` en sombre. Tous les couples sont AA.
   - Conversation centrée (768 px au plus). Bulle grise à droite pour l'utilisateur (à gauche en arabe). L'assistant n'a pas de bulle ; un petit avatar rond est à côté (`.avatar` + `.corps`).
-  - Sous chaque réponse, une ligne discrète : icône 🔊 (`.ecouter`, aria-label + title), `.source`, `.duree`, `.mode` (point coloré + texte). Les gros badges ont disparu.
-  - En-tête collé en haut : nom ; point d'état (`.statut-pret`, `-coupe`, `-erreur`) + `#reseau` ; FR/EN/AR. Sous 576 px, seul le point est visible.
+  - Sous chaque réponse, une ligne discrète : icône 🔊 (`.ecouter`, aria-label + title), `.source`, `.duree`, **`.memoire`**, `.mode` (point coloré + texte).
+    - **Modes** : « Local » / « Local » / « محلي » (point gris, calcul sur l'appareil), « En ligne » (vert, Gemini), « IA locale » (violet, Ollama).
+    - **Mémoire** (`memoire()` dans app.js) :
+      - Local : `performance.memory.usedJSHeapSize` (« 4,1 Mo de mémoire ») ;
+      - IA locale : le champ `memoire` de `/api/ask`, lu par server.js dans `/api/ps` d'Ollama (`memoireOllama()`, « 1,2 Go (modèle Ollama) ») ;
+      - En ligne : « 0 Mo sur l'appareil (calcul chez Google) » ;
+      - sans `performance.memory` (Firefox, Safari) : rien.
+    - **Au survol** (`title` de `.meta`) : moteur, temps, mémoire, données envoyées (taille du corps envoyé à `/api/ask`, ou « aucune »).
+  - **En-tête épuré** (4 décembre) :
+    - à gauche, le nom ; à droite, le point d'état + `#reseau`, puis le bouton ⚙️ `#reglages` (40 px, icône SVG seule, aria-label et title « Réglages » / « Settings » / « الإعدادات », `aria-expanded`, `aria-controls`). Plus de FR/EN/AR ni de bouton thème dans l'en-tête ;
+    - état (`afficherReseau()`) : « En ligne · Gemini prêt » (`.statut-pret`, vert), « En ligne · Gemini indisponible » (`.statut-coupe`, orange), « En ligne · IA en ligne désactivée », et « Hors ligne » (gris) seulement si `navigator.onLine` est faux ;
+    - mis à jour sur online/offline et après chaque réponse. « Disponible hors ligne » et « IA locale prête » sont dans le `title` de `.statut` ;
+    - le texte d'état reste visible sur mobile ; il est coupé par « … » si l'écran est étroit.
+  - **Menu ⚙️** (`#panneau-reglages`, `hidden` par défaut) :
+    - contenu : Langue (radios `name=langue`, `data-lang`), Thème (radios Clair / Sombre / Auto), interrupteur `#en-ligne` ;
+    - à l'ouverture, le focus va sur le choix coché. Échap ferme et rend le focus à ⚙️ ; un clic ailleurs ou un Tab hors du menu le ferme.
   - Barre de saisie collée en bas, arrondie, `<textarea>` qui grandit (`field-sizing: content`, ou `majChamp()` dans app.js). Entrée envoie, Maj+Entrée va à la ligne. Deux boutons ronds à **icône SVG seule** : `#parler` (rouge et pulsation pendant l'écoute) et `#envoyer` (rond noir, flèche blanche ; gris et désactivé si le champ est vide). Libellés par `data-ta` (aria-label) et `data-tt` (title). **Ne jamais remettre `data-t` sur ces boutons** : il remplacerait l'icône par du texte.
   - « L'IA réfléchit… », avec avatar ; « IA locale » devient un point violet `#7C3AED`.
-  - **Thème clair / sombre** : bouton rond `#theme` (40 px, icône seule) après FR/EN/AR, lune en clair et soleil en sombre.
-    - Par défaut, le thème suit l'appareil. Après un clic, le choix est gardé dans localStorage (`frugal-ai-theme`) et passe avant celui de l'appareil.
-    - **theme.js** est chargé dans `<head>` **sans defer**, car la CSP interdit le script inline : `data-theme="clair|sombre"` est posé sur `<html>` avant le premier affichage, donc sans flash. Il met aussi à jour les meta `theme-color` et expose `FrugalTheme` (`actuel`, `basculer`, `quandAppareilChange`).
+  - **Thème clair / sombre**, dans le menu ⚙️ : Clair, Sombre ou Auto.
+    - « Auto » (par défaut) suit l'appareil. « Clair » ou « Sombre » est gardé dans localStorage (`frugal-ai-theme`) et passe avant celui de l'appareil ; « Auto » efface la clé.
+    - **theme.js** est chargé dans `<head>` **sans defer**, car la CSP interdit le script inline : `data-theme="clair|sombre"` est posé sur `<html>` avant le premier affichage, donc sans flash. Il met aussi à jour les meta `theme-color` et expose `FrugalTheme` (`actuel`, `preference`, `choisir`, `quandAppareilChange`).
     - style.css contient deux blocs sombres identiques (media query `:root:not([data-theme="clair"])` et `:root[data-theme="sombre"]`) : **les modifier ensemble**. `light-dark()` n'a pas été utilisé, car il est trop récent pour les vieux téléphones.
-    - Libellés : « Passer en thème sombre / clair », « Switch to dark / light theme », « التبديل إلى الوضع الداكن / الفاتح », et aria-pressed vaut `true` en sombre.
   - **Icônes et manifest aux nouvelles couleurs** : icon.svg est un carré plein `#0D0D0D` (plus de coins transparents), avec une bulle blanche et un point `#10A37F`. PNG régénérés avec `node scripts/icones.mjs`. manifest.json : `theme_color` et `background_color` à `#FFFFFF`.
-  - **docs/captures/** (versionné) : bureau-fr-clair, bureau-ar-sombre, mobile-fr-clair, mobile-ar-clair, affichés en haut du README. Pour les refaire : `node tests/captures-design.mjs apres`, puis les copier. Le script échoue si la page déborde à l'horizontale.
+  - **docs/captures/** (versionné) : bureau-fr-clair, bureau-ar-sombre, mobile-fr-clair, mobile-ar-clair et bureau-fr-reglages (menu ⚙️ ouvert), affichés en haut du README. Pour les refaire : `node tests/captures-design.mjs apres`, puis les copier. Le script échoue si la page déborde à l'horizontale.
   - Captures avant/après : `node tests/captures-design.mjs <préfixe>` → `tests/captures/<préfixe>-<bureau|mobile>-<fr|ar>-<clair|sombre>.png`.
   - les 3 suggestions apparaissent en boutons sous « Vous vouliez peut-être demander : » ;
   - « Hors sujet » et « Pas sûr » sont des points (gris, orange) dans la ligne sous la réponse ;
-  - FR/EN/AR, RTL, clavier, ARIA ;
+  - fr/en/ar (menu ⚙️ ou automatique), RTL, clavier, ARIA ;
   - voix locale uniquement.
 - **Intentions de conversation** (sans Ollama) :
   - **insulte** : réponse calme, sans répéter l'insulte. Seuil de 0,5. La liste `MOTS_INSULTES` / `EXPRESSIONS_INSULTES` (search.js) interdit salutation, conversation et k01. **Une insulte ne reçoit jamais une salutation** : 0/30 dans l'évaluation, vérifié par `node --test`.
@@ -205,20 +228,21 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - server.js :
     - lit `.env` sans dépendance (`FICHIER_ENV=aucun` pour ne rien lire) ;
     - teste Gemini au démarrage (10 s, car la première connexion à Google peut être lente), puis toutes les 60 s au plus (`GEMINI_VERIF`) ;
-    - délai de 6 s (`GEMINI_DELAI`) ; 20 questions par minute vers Gemini (`GEMINI_LIMITE`), sinon 429 ;
+    - délai de **10 s** (`GEMINI_DELAI`, 6 s avant le 4 décembre ; 11 s côté navigateur) ; 20 questions par minute vers Gemini (`GEMINI_LIMITE`), sinon 429 ;
     - les intentions ne sont jamais envoyées ;
     - dans la console : seulement `Gemini : HTTP 400` ou le type d'erreur.
   - `/api/etat` → `{ ollama, modele, gemini, modeleGemini }`.
   - **Netlify** : `netlify/functions/ask.mjs` et `etat.mjs` (chemins `/api/ask` et `/api/etat`, esbuild ; `[functions]` dans netlify.toml). Clé dans Site configuration → Environment variables (voir le README). Pas d'Ollama sur Netlify : `moteur: ollama` → `inconnu`.
   - app.js :
     - `moteurs` = gemini (si `ia.gemini`, si l'utilisateur n'a pas refusé et si `navigator.onLine`), puis ollama (si `ia.dispo`) ; `essayer(i)` passe au suivant en cas d'échec, de délai (7 s et 16 s côté client) ou de réponse « inconnu » ;
-    - mode `en-ligne` : point vert accent `#10A37F`, texte « En ligne » / « Online » / « عبر الإنترنت ». Le point « hors ligne » devient gris (`#5D5D5D`, `#B4B4B4` en sombre), et « hors sujet » un anneau gris ;
-    - statut « IA en ligne prête ».
+    - mode `en-ligne` : point vert accent `#10A37F`, texte « En ligne » / « Online » / « عبر الإنترنت ». Le point « Local » (mode `hors-ligne` dans le code) est gris (`#5D5D5D`, `#B4B4B4` en sombre), et « hors sujet » un anneau gris ;
+    - console, à chaque question : les moteurs essayés et le résultat de chacun (`[Frugal AI] moteurs (fiches k02, …) : gemini → pas de réponse sûre (9 ms) · ollama → k02 (616 ms)`), ou `intention : pas envoyée à Gemini … → réponse locale`.
   - **Vie privée** :
-    - interrupteur « Utiliser l'IA en ligne (Gemini) » dans l'aide (`#en-ligne`, `role="switch"`), activé par défaut ; un refus est gardé dans localStorage (`frugal-ai-en-ligne` = `non`) ;
-    - l'aide (aideEnLigne1/2) et la réponse vie_privee disent qu'en ligne la question (jamais l'identité) part à Gemini (Google), et qu'hors ligne rien ne sort ;
+    - interrupteur « Utiliser l'IA en ligne (Gemini) » dans le menu ⚙️ (`#en-ligne`, `role="switch"`), activé par défaut ; un refus est gardé dans localStorage (`frugal-ai-en-ligne` = `non`) ;
+    - l'aide (aideEnLigne1/2) et la réponse vie_privee (« dans les réglages ⚙️ ») disent qu'en ligne la question (jamais l'identité) part à Gemini (Google), et qu'hors ligne rien ne sort ;
     - la fiche k07 a été corrigée (« ni envoyées » n'était plus vrai), ainsi que k60 (« ni serveur »).
   - Réentraîné : top-1 89 %, top-3 99 %, hors sujet 20/20, insultes 28/30, 0 salutation, 10 mauvaises fiches (9 avant), 7 « pas sûr » (8 avant). Une première version plus longue de k07 faisait tomber le top-1 à 87 %, d'où le texte court.
+  - **Réentraîné le 4 décembre** (k12/k61 et vie_privee « réglages ⚙️ ») : top-1 88 % sur 153 (134/150 sur les anciennes questions, comme avant), top-3 99 %, hors sujet 20/20, insultes 28/30, 0 salutation, 11 mauvaises fiches, 8 « pas sûr ».
   - **Un seul vrai essai** (`node tests/gemini-reel.mjs`, mesures.md) : 3/3 bonnes fiches citées (fr k02, en k07, ar k12) ; 5,8 s, 0,5 s et 4,0 s.
 - **Mode IA générative locale (Ollama, facultatif)** :
   - server.js : `POST /api/ask` et `GET /api/etat`. Variables `OLLAMA_MODEL` (par défaut qwen2.5:1.5b), `OLLAMA_URL` (locale seulement) et `OLLAMA_DELAI` (15 s). Préchauffage du modèle au démarrage.
@@ -226,7 +250,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - Le prompt système est celui demandé. Un rappel du format suit la question, car sans lui le modèle oubliait `[id]`.
   - `JE_NE_SAIS_PAS`, les refus libres (« Je ne sais pas »), une réponse sans fiche citée, une erreur ou un délai dépassé → réponse classifieur + BM25, sans message d'erreur.
   - app.js : `/api/etat` revérifié toutes les 30 s au plus ; `navigator.onLine` n'est pas consulté (Wi-Fi coupé, localhost répond). Intentions et hors sujet ne vont jamais au modèle.
-  - Interface : indicateur « L'IA réfléchit… », badge violet « IA locale » (`--ia-locale: #6D28D9`, ajouté dans PLAN.md), statut « IA locale prête ».
+  - Interface : indicateur « L'IA réfléchit… », badge violet « IA locale » (`--ia-locale: #6D28D9`, ajouté dans PLAN.md), « IA locale prête » au survol de l'état.
   - Mesures (mesures.md) : 3,7 s par réponse contre 3 ms ; 1,2 Go de mémoire ; 5 réponses rédigées sur 10, dont 4 avec la bonne fiche, contre 8/10 pour classifieur + BM25. **Le mode par défaut reste classifieur + BM25.**
   - README.md créé, avec la section « Mode IA générative locale (optionnel) ».
 - **Voix** :
@@ -244,17 +268,21 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - `node --test` : 23 tests (35 sous-tests), dont insultes jamais saluées, vie privée, comment vas-tu, inconnu, oui/non, dont intentions, salutations avec fautes, suggestions, parité Python/JS, `/api/ask` et `/api/etat` avec un faux Ollama (refus, délai, Ollama arrêté, adresse distante refusée), `passages()` ;
   - `node tests/navigateur.mjs` : environ 45 vérifications, avec un faux Ollama (port 11499). Partie 1 : Ollama arrêté. Hors ligne, les 6 phrases « تبا لك », « t'es nul », « you are stupid », « oui » après « هل لديك سؤال آخر؟ », « انت تعرفني », « how are you » sont tapées dans le vrai champ. Partie 1 b : badge IA locale, indicateur, salutation et hors sujet sans appel au modèle, JE_NE_SAIS_PAS, délai de 15 s, Ollama arrêté en cours de route. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? » ;
   - `node tests/comparer-ollama.mjs --froid` : 10 questions de tests/eval.json, avec le vrai Ollama.
-  - tests/navigateur.mjs vérifie aussi le thème :
-    - icône seule de 40 px ;
-    - un clic change `data-theme` et le fond (#FFFFFF ↔ #212121) ;
-    - le choix est gardé après rechargement et appliqué avant `<body>` (vérifié avec un MutationObserver injecté) ;
-    - libellés et aria-pressed en fr/en/ar ;
-    - Tab puis Entrée, avec focus visible ;
+  - tests/navigateur.mjs (**101 vérifications**, tout vert le 4 décembre) vérifie aussi :
+    - l'en-tête : seulement le nom, l'état et ⚙️ ;
+    - les états « Gemini indisponible » (orange), « Gemini prêt » (vert) et « IA en ligne désactivée », et « Hors ligne » sur les événements offline / online ;
+    - ⚙️ : icône seule de 40 px, libellés et menu en fr/en/ar ;
+    - le menu au clavier : Tab jusqu'à ⚙️ (focus visible), Entrée ouvre (aria-expanded, focus sur « Français »), Tab → Thème, flèches → Sombre puis Auto, Tab → interrupteur, Échap ferme et rend le focus ; un clic ailleurs ferme ;
+    - le thème : Clair / Sombre changent le fond (#FFFFFF ↔ #212121) ; le choix est gardé après rechargement et appliqué avant `<body>` (MutationObserver injecté) ;
+    - la langue automatique : en-US → anglais ; une question en français → français ; en arabe → arabe ; « xyz » → rien ; un choix manuel gardé n'est plus changé ;
+    - la mémoire : Local « x,x Mo de mémoire » ; rien sans `performance.memory` ; Ollama « 1,2 Go (modèle Ollama) » ; Gemini « 0 Mo sur l'appareil » ;
+    - le survol (moteur, temps, mémoire, données envoyées) ;
+    - la console : moteurs essayés, et « pas envoyée à Gemini » pour les 6 intentions ;
     - contrastes AA en sombre (micro 6,5:1, Envoyer 16,5:1, bulle 11,3:1, réponse 13,6:1) ;
     - plus de `#0B6B3A` dans manifest.json ni dans icon.svg ;
-    - les 4 captures de docs/ sont présentes et citées dans le README.
+    - les 4 captures principales de docs/ sont présentes et citées dans le README.
   - Mode en ligne, **toujours avec un faux Gemini et une fausse clé ; tous les tests lancent server.js avec `FICHIER_ENV=aucun`** :
-    - `node --test` (48 tests) : `/api/etat` ; réponse en ligne (prompt, temperature, chemin du modèle, clé seulement dans l'en-tête) ; intentions jamais envoyées ; JE_NE_SAIS_PAS ; erreur de Google → 502 sans le message brut ; délai → 504 ; limite → 429 ; clé absente des réponses, des fichiers servis et de la console ; `.env` et ia-commune.cjs non servis ; `GEMINI_URL` hors Google refusée ; Netlify Functions appelées avec un `Request`.
+    - `node --test` (48 tests ; le faux Ollama répond aussi à `/api/ps`, le test vérifie `memoire` et le délai de 10 s par défaut) : `/api/etat` ; réponse en ligne (prompt, temperature, chemin du modèle, clé seulement dans l'en-tête) ; intentions jamais envoyées ; JE_NE_SAIS_PAS ; erreur de Google → 502 sans le message brut ; délai → 504 ; limite → 429 ; clé absente des réponses, des fichiers servis et de la console ; `.env` et ia-commune.cjs non servis ; `GEMINI_URL` hors Google refusée ; Netlify Functions appelées avec un `Request`.
     - tests/navigateur.mjs, partie 1 c : point « En ligne » et source ; 6 intentions jamais envoyées ; JE_NE_SAIS_PAS et erreur → Ollama ; délai + Ollama arrêté → BM25 ; interrupteur désactivé, refus gardé après rechargement ; clé absente de la page.
   - `node tests/micro.mjs` (environ 1 min, tout vert) : faux micro d'Edge, qui lit `tests/audio/question-fr.wav` et `question-ar.wav` (voix Windows Julie et Naayf).
     - Passage 1 : en ligne, au clic. Whisper n'est pas chargé au démarrage ; progression avec la taille ; « Je transcris… » ; texte dans le champ, puis question envoyée ; début de phrase gardé ; réponse k02 ; fichiers en cache.
@@ -292,9 +320,12 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 ## Bugs et limites connus
 
-- **Gemini : temps très variables** (de 0,5 s à 5,8 s sur 3 questions). Le délai est de 6 s : au-delà, l'application donne la réponse locale. La première connexion à Google peut dépasser 10 s sur ce réseau.
+- **Gemini : temps très variables** (de 0,5 s à 5,8 s sur 3 questions). Le délai est de 10 s : au-delà, l'application donne la réponse locale. La première connexion à Google peut dépasser 10 s sur ce réseau.
 - **Gemini sur Netlify pas encore testé en vrai** (dépôt non poussé). Les Functions ne sont testées qu'en local, avec un `Request` et un faux Gemini. La limite de 20 par minute vaut par instance de la fonction, pas globalement.
 - **Gemini : un seul vrai essai, de 3 questions.** La qualité n'est pas évaluée. La réponse anglaise sur la vie privée omet qu'en ligne la question part à Google.
+
+- **Mémoire affichée** : seulement dans Chrome et Edge (`performance.memory`, arrondi par le navigateur). C'est la mémoire JavaScript de la page, pas celle de tout l'onglet. Pour Ollama, c'est la taille du modèle chargé (`/api/ps`), pas celle du processus.
+- **Langue automatique** : une question courte d'un seul mot en alphabet latin (« bonjour » mis à part) ne change pas la langue ; une phrase en anglais tapée dans une interface française la fait passer en anglais, sauf si une langue a été choisie dans ⚙️.
 
 - **Dans la barre de saisie, Entrée envoie la question, même sur mobile** : on va à la ligne avec Maj+Entrée seulement.
 

@@ -5,19 +5,18 @@
 
   var TEXTES = {
     fr: {
-      titre: 'Assistant Frugal AI', aller: 'Aller à la question', choixLangue: 'Choisir la langue',
-      versSombre: 'Passer en thème sombre', versClair: 'Passer en thème clair',
-      badgeTitre: 'Les réponses sont calculées sur votre appareil, sans Internet.',
+      titre: 'Assistant Frugal AI', aller: 'Aller à la question',
+      reglages: 'Réglages', langueLegende: 'Langue', themeLegende: 'Thème', themeClair: 'Clair', themeSombre: 'Sombre', themeAuto: 'Auto',
       intro: 'Posez une question. La réponse est calculée sur votre appareil, même sans Internet.',
       conversation: 'Conversation', suggestionsLabel: 'Questions proposées',
       label: 'Votre question', exemple: 'Ex. : Ça marche sans Internet ?', envoyer: 'Envoyer',
       pied: "Réponses calculées sur votre appareil. Aucune question n'est enregistrée.",
       vous: 'Vous', assistant: 'Assistant', source: 'Source :', duree: 'Réponse en {ms} ms',
-      modes: { 'hors-ligne': 'Hors ligne', 'conversation': 'Hors ligne', 'hors-sujet': 'Hors sujet', 'incertain': 'Pas sûr', 'ia-locale': 'IA locale', 'en-ligne': 'En ligne' },
-      reflechit: "L'IA réfléchit…", iaPrete: 'IA locale prête', enLignePret: 'IA en ligne prête',
+      modes: { 'hors-ligne': 'Local', 'conversation': 'Local', 'hors-sujet': 'Hors sujet', 'incertain': 'Pas sûr', 'ia-locale': 'IA locale', 'en-ligne': 'En ligne' },
+      reflechit: "L'IA réfléchit…", iaPrete: 'IA locale prête',
       enLigneLabel: "Utiliser l'IA en ligne (Gemini)",
       aideEnLigne1: "En ligne, votre question (jamais votre identité) et 3 fiches de l'assistant sont envoyées à Gemini (Google) pour rédiger la réponse. La source affichée est celle de la fiche.",
-      aideEnLigne2: "Hors ligne, ou si vous désactivez l'IA en ligne ci-dessous, rien ne sort de votre appareil : la réponse est calculée sur place.",
+      aideEnLigne2: "Hors ligne, ou si vous désactivez l'IA en ligne dans les réglages (⚙️), rien ne sort de votre appareil : la réponse est calculée sur place.",
       proposer: 'Vous vouliez peut-être demander :', exemples: 'Par exemple :',
       ecouter: 'Lire', arreter: 'Arrêter la lecture', ecouterLabel: 'Lire la réponse à voix haute',
       parlerLabel: 'Parler : dicter votre question (Ctrl+Espace)', parlerTitre: 'Parler (Ctrl+Espace)',
@@ -27,25 +26,29 @@
       aideVoix3: "En ligne, la reconnaissance vocale du navigateur est utilisée : elle peut envoyer l'audio au service de reconnaissance de ce navigateur (par exemple Google pour Chrome).",
       aideVoix4: "Hors ligne, la reconnaissance se fait sur votre appareil avec Whisper tiny, téléchargé une seule fois au premier appui sur 🎤 (environ 63 Mo).",
       aideVoix5: "L'audio n'est jamais enregistré : il reste en mémoire le temps d'être transcrit, puis il est effacé.",
-      reseauOui: 'Réseau : connecté', reseauNon: "Réseau : coupé — l'assistant répond quand même",
+      enLigneGemini: 'En ligne · Gemini prêt', enLigneSansGemini: 'En ligne · Gemini indisponible', enLigneRefus: 'En ligne · IA en ligne désactivée',
+      enLigneSeul: 'En ligne', horsLigne: 'Hors ligne',
+      memLocal: '{v} de mémoire', memEnLigne: "0 Mo sur l'appareil (calcul chez Google)", memOllama: '{v} (modèle Ollama)',
+      unites: ['Mo', 'Go', 'octets'], tMoteur: 'Moteur', tTemps: 'Temps', tMemoire: 'Mémoire', tEnvoye: 'Données envoyées', tRien: 'aucune',
+      tMemJs: 'mémoire JavaScript de la page', tMemOllama: 'mémoire du modèle, mesurée par Ollama', tMemGemini: 'aucune sur l’appareil',
+      nomsMoteurs: { local: 'classifieur + BM25, sur l’appareil', gemini: 'Gemini (Google), en ligne', ollama: 'Ollama, sur cet ordinateur' },
       pret: 'Disponible hors ligne', chargement: 'Chargement des fiches…',
       erreur: 'Impossible de charger les fiches. Rechargez la page une fois connecté.',
       questions: ['Ça marche sans Internet ?', 'Mes questions sont-elles enregistrées ?', "C'est quoi l'IA frugale ?"]
     },
     en: {
-      titre: 'Frugal AI Assistant', aller: 'Skip to the question', choixLangue: 'Choose the language',
-      versSombre: 'Switch to dark theme', versClair: 'Switch to light theme',
-      badgeTitre: 'Answers are computed on your device, without Internet.',
+      titre: 'Frugal AI Assistant', aller: 'Skip to the question',
+      reglages: 'Settings', langueLegende: 'Language', themeLegende: 'Theme', themeClair: 'Light', themeSombre: 'Dark', themeAuto: 'Auto',
       intro: 'Ask a question. The answer is computed on your device, even without Internet.',
       conversation: 'Conversation', suggestionsLabel: 'Suggested questions',
       label: 'Your question', exemple: 'E.g. Does it work without Internet?', envoyer: 'Send',
       pied: 'Answers computed on your device. No question is stored.',
       vous: 'You', assistant: 'Assistant', source: 'Source:', duree: 'Answered in {ms} ms',
-      modes: { 'hors-ligne': 'Offline', 'conversation': 'Offline', 'hors-sujet': 'Off topic', 'incertain': 'Not sure', 'ia-locale': 'Local AI', 'en-ligne': 'Online' },
-      reflechit: 'The AI is thinking…', iaPrete: 'Local AI ready', enLignePret: 'Online AI ready',
+      modes: { 'hors-ligne': 'Local', 'conversation': 'Local', 'hors-sujet': 'Off topic', 'incertain': 'Not sure', 'ia-locale': 'Local AI', 'en-ligne': 'Online' },
+      reflechit: 'The AI is thinking…', iaPrete: 'Local AI ready',
       enLigneLabel: 'Use the online AI (Gemini)',
       aideEnLigne1: "Online, your question (never your identity) and 3 of the assistant's cards are sent to Gemini (Google) to write the answer. The source shown is the card's source.",
-      aideEnLigne2: 'Offline, or if you turn off the online AI below, nothing leaves your device: the answer is computed on it.',
+      aideEnLigne2: 'Offline, or if you turn off the online AI in the settings (⚙️), nothing leaves your device: the answer is computed on it.',
       proposer: 'Did you mean:', exemples: 'For example:',
       ecouter: 'Read aloud', arreter: 'Stop reading', ecouterLabel: 'Read aloud the answer',
       parlerLabel: 'Speak: dictate your question (Ctrl+Space)', parlerTitre: 'Speak (Ctrl+Space)',
@@ -55,25 +58,29 @@
       aideVoix3: "Online, the browser's speech recognition is used: it may send the audio to that browser's recognition service (for example Google for Chrome).",
       aideVoix4: 'Offline, recognition runs on your device with Whisper tiny, downloaded once the first time you press 🎤 (about 63 MB).',
       aideVoix5: 'The audio is never recorded: it stays in memory while it is transcribed, then it is erased.',
-      reseauOui: 'Network: connected', reseauNon: 'Network: off — the assistant still answers',
+      enLigneGemini: 'Online · Gemini ready', enLigneSansGemini: 'Online · Gemini unavailable', enLigneRefus: 'Online · online AI turned off',
+      enLigneSeul: 'Online', horsLigne: 'Offline',
+      memLocal: '{v} of memory', memEnLigne: '0 MB on the device (computed by Google)', memOllama: '{v} (Ollama model)',
+      unites: ['MB', 'GB', 'bytes'], tMoteur: 'Engine', tTemps: 'Time', tMemoire: 'Memory', tEnvoye: 'Data sent', tRien: 'none',
+      tMemJs: 'JavaScript memory of the page', tMemOllama: 'model memory, measured by Ollama', tMemGemini: 'none on the device',
+      nomsMoteurs: { local: 'classifier + BM25, on the device', gemini: 'Gemini (Google), online', ollama: 'Ollama, on this computer' },
       pret: 'Available offline', chargement: 'Loading cards…',
       erreur: 'Could not load the cards. Reload the page once connected.',
       questions: ['Does it work without Internet?', 'Is my data stored?', 'How do I install the app?']
     },
     ar: {
-      titre: 'مساعد الذكاء الاصطناعي المقتصد', aller: 'انتقل إلى السؤال', choixLangue: 'اختر اللغة',
-      versSombre: 'التبديل إلى الوضع الداكن', versClair: 'التبديل إلى الوضع الفاتح',
-      badgeTitre: 'تُحسب الإجابات على جهازك، بدون إنترنت.',
+      titre: 'مساعد الذكاء الاصطناعي المقتصد', aller: 'انتقل إلى السؤال',
+      reglages: 'الإعدادات', langueLegende: 'اللغة', themeLegende: 'المظهر', themeClair: 'فاتح', themeSombre: 'داكن', themeAuto: 'تلقائي',
       intro: 'اطرح سؤالا. تُحسب الإجابة على جهازك، حتى بدون إنترنت.',
       conversation: 'المحادثة', suggestionsLabel: 'أسئلة مقترحة',
       label: 'سؤالك', exemple: 'مثال: هل يعمل بدون إنترنت؟', envoyer: 'إرسال',
       pied: 'تُحسب الإجابات على جهازك. لا يُحفظ أي سؤال.',
       vous: 'أنت', assistant: 'المساعد', source: 'المصدر:', duree: 'الإجابة في {ms} ميلي ثانية',
-      modes: { 'hors-ligne': 'بدون إنترنت', 'conversation': 'بدون إنترنت', 'hors-sujet': 'خارج الموضوع', 'incertain': 'غير متأكد', 'ia-locale': 'ذكاء اصطناعي محلي', 'en-ligne': 'عبر الإنترنت' },
-      reflechit: 'الذكاء الاصطناعي يفكر…', iaPrete: 'الذكاء الاصطناعي المحلي جاهز', enLignePret: 'الذكاء الاصطناعي عبر الإنترنت جاهز',
+      modes: { 'hors-ligne': 'محلي', 'conversation': 'محلي', 'hors-sujet': 'خارج الموضوع', 'incertain': 'غير متأكد', 'ia-locale': 'ذكاء اصطناعي محلي', 'en-ligne': 'عبر الإنترنت' },
+      reflechit: 'الذكاء الاصطناعي يفكر…', iaPrete: 'الذكاء الاصطناعي المحلي جاهز',
       enLigneLabel: 'استخدام الذكاء الاصطناعي عبر الإنترنت (Gemini)',
       aideEnLigne1: 'عبر الإنترنت، يُرسل سؤالك (وليس هويتك أبدا) و3 بطاقات من المساعد إلى Gemini (Google) لصياغة الإجابة. المصدر المعروض هو مصدر البطاقة.',
-      aideEnLigne2: 'بدون إنترنت، أو إذا عطلت الذكاء الاصطناعي عبر الإنترنت أدناه، لا يخرج أي شيء من جهازك: تُحسب الإجابة عليه.',
+      aideEnLigne2: 'بدون إنترنت، أو إذا عطلت الذكاء الاصطناعي عبر الإنترنت في الإعدادات (⚙️)، لا يخرج أي شيء من جهازك: تُحسب الإجابة عليه.',
       proposer: 'ربما تقصد:', exemples: 'مثلا:',
       ecouter: 'اقرأ', arreter: 'إيقاف القراءة', ecouterLabel: 'اقرأ الإجابة بصوت عال',
       parlerLabel: 'تكلم: أمل سؤالك (Ctrl+Space)', parlerTitre: 'تكلم (Ctrl+Space)',
@@ -83,7 +90,12 @@
       aideVoix3: 'عبر الإنترنت، يُستخدم التعرف على الصوت في المتصفح: قد يرسل الصوت إلى خدمة التعرف التابعة لهذا المتصفح (مثل Google في Chrome).',
       aideVoix4: 'بدون إنترنت، يتم التعرف على جهازك بنموذج Whisper tiny، الذي يُنزّل مرة واحدة عند أول ضغط على 🎤 (حوالي 63 ميغابايت).',
       aideVoix5: 'لا يُحفظ الصوت أبدا: يبقى في الذاكرة حتى يُكتب نصه، ثم يُمحى.',
-      reseauOui: 'الشبكة: متصلة', reseauNon: 'الشبكة: مقطوعة — المساعد يجيب رغم ذلك',
+      enLigneGemini: 'متصل · Gemini جاهز', enLigneSansGemini: 'متصل · Gemini غير متاح', enLigneRefus: 'متصل · الذكاء الاصطناعي عبر الإنترنت معطل',
+      enLigneSeul: 'متصل', horsLigne: 'غير متصل',
+      memLocal: '{v} من الذاكرة', memEnLigne: '0 ميغابايت على الجهاز (الحساب لدى Google)', memOllama: '{v} (نموذج Ollama)',
+      unites: ['ميغابايت', 'غيغابايت', 'بايت'], tMoteur: 'المحرك', tTemps: 'الوقت', tMemoire: 'الذاكرة', tEnvoye: 'البيانات المرسلة', tRien: 'لا شيء',
+      tMemJs: 'ذاكرة JavaScript للصفحة', tMemOllama: 'ذاكرة النموذج كما يقيسها Ollama', tMemGemini: 'لا شيء على الجهاز',
+      nomsMoteurs: { local: 'مصنف + BM25 على الجهاز', gemini: 'Gemini (Google) عبر الإنترنت', ollama: 'Ollama على هذا الحاسوب' },
       pret: 'متاح بدون إنترنت', chargement: 'جار تحميل البطاقات…',
       erreur: 'تعذر تحميل البطاقات. أعد تحميل الصفحة عند الاتصال.',
       questions: ['هل يعمل المساعد بدون إنترنت؟', 'هل تُحفظ أسئلتي؟', 'كيف أغير اللغة؟']
@@ -94,9 +106,7 @@
   var ICONES = {
     avatar: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1"/><circle cx="12" cy="12" r="2.2"/>',
     lire: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
-    arreter: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
-    lune: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
-    soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+    arreter: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>'
   };
   function icone(nom) {
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -112,7 +122,7 @@
     a.appendChild(icone('avatar'));
     return a;
   }
-  var CLE_LANGUE = 'frugal-ai-langue'; // données gardées : la langue, le thème (theme.js) et le choix « IA en ligne »
+  var CLE_LANGUE = 'frugal-ai-langue'; // données gardées : la langue choisie à la main, le thème (theme.js) et le choix « IA en ligne »
   var CLE_EN_LIGNE = 'frugal-ai-en-ligne'; // « non » si l'utilisateur refuse l'IA en ligne
 
   var racine = document.documentElement;
@@ -120,6 +130,7 @@
   var champ = document.getElementById('question');
   var bouton = document.getElementById('envoyer');
   var reseau = document.getElementById('reseau');
+  var choixManuel = false; // langue choisie dans ⚙️ (ou ?lang=) : l'interface ne suit plus la langue des questions
   var langue = langueDeDepart();
   var pret = false, horsLignePret = false, etatChargement = 'chargement';
   var synthese = 'speechSynthesis' in window ? window.speechSynthesis : null;
@@ -127,12 +138,23 @@
 
   function T() { return TEXTES[langue]; }
 
+  // 1. ?lang= (démo, tests) ; 2. choix manuel gardé ; 3. langue du navigateur ; 4. français.
   function langueDeDepart() {
     var demandee = new URLSearchParams(location.search).get('lang');
-    if (TEXTES[demandee]) return demandee;
-    try { var gardee = localStorage.getItem(CLE_LANGUE); if (TEXTES[gardee]) return gardee; } catch (e) { /* stockage bloqué */ }
+    if (TEXTES[demandee]) { choixManuel = true; return demandee; }
+    try { var gardee = localStorage.getItem(CLE_LANGUE); if (TEXTES[gardee]) { choixManuel = true; return gardee; } } catch (e) { /* stockage bloqué */ }
     var nav = (navigator.language || 'fr').slice(0, 2);
     return TEXTES[nav] ? nav : 'fr';
+  }
+
+  // Sans choix manuel, l'interface passe dans la langue de la question (si elle est assez nette).
+  function suivreLangue(question, r) {
+    var lq = r && r.langue;
+    if (choixManuel || !TEXTES[lq] || lq === langue) return;
+    var nette = /[\u0600-\u06FF]/.test(question) || question.split(/\s+/).length >= 2 || r.mode === 'conversation';
+    if (!nette) return;
+    console.info('[Frugal AI] langue de l’interface : ' + langue + ' → ' + lq + ' (langue de la question)');
+    appliquerLangue(lq, false);
   }
 
   function element(balise, classe, texte) {
@@ -142,7 +164,7 @@
     return el;
   }
 
-  function appliquerLangue(l) {
+  function appliquerLangue(l, manuel) {
     langue = l;
     racine.lang = l;
     racine.dir = l === 'ar' ? 'rtl' : 'ltr';
@@ -151,13 +173,14 @@
     document.querySelectorAll('[data-ta]').forEach(function (el) { el.setAttribute('aria-label', T()[el.dataset.ta]); });
     document.querySelectorAll('[data-tt]').forEach(function (el) { el.title = T()[el.dataset.tt]; });
     document.querySelectorAll('[data-tp]').forEach(function (el) { el.placeholder = T()[el.dataset.tp]; });
-    document.querySelectorAll('[data-lang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.lang === l));
-    });
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.checked = b.dataset.lang === l; });
     afficherSuggestions();
     afficherReseau();
     majTheme();
-    try { localStorage.setItem(CLE_LANGUE, l); } catch (e) { /* stockage bloqué : sans gravité */ }
+    if (manuel) {
+      choixManuel = true;
+      try { localStorage.setItem(CLE_LANGUE, l); } catch (e) { /* stockage bloqué : sans gravité */ }
+    }
   }
 
   function afficherSuggestions() {
@@ -172,17 +195,23 @@
     });
   }
 
+  // État en haut : « En ligne · Gemini prêt » (vert), « En ligne · Gemini indisponible » (orange),
+  // « Hors ligne » (gris) seulement si navigator.onLine est faux. Détails (hors ligne prêt, Ollama) au survol.
   function afficherReseau() {
-    var morceaux = [navigator.onLine ? T().reseauOui : T().reseauNon];
-    if (etatChargement !== 'pret') morceaux.push(T()[etatChargement]);
-    else if (horsLignePret) morceaux.push(T().pret);
-    if (ia.gemini && enLigneAutorise() && navigator.onLine) morceaux.push(T().enLignePret);
-    if (ia.dispo) morceaux.push(T().iaPrete);
-    reseau.textContent = morceaux.join(' · ');
-    var statut = reseau.parentNode;
-    statut.classList.toggle('statut-erreur', etatChargement === 'erreur');
-    statut.classList.toggle('statut-coupe', etatChargement !== 'erreur' && !navigator.onLine);
-    statut.classList.toggle('statut-pret', etatChargement === 'pret' && navigator.onLine);
+    var texte, classe = '';
+    if (etatChargement !== 'pret') { texte = T()[etatChargement]; if (etatChargement === 'erreur') classe = 'statut-erreur'; }
+    else if (!navigator.onLine) texte = T().horsLigne;
+    else if (!enLigneAutorise()) texte = T().enLigneRefus;
+    else if (!ia.verifie) texte = T().enLigneSeul;
+    else if (ia.gemini) { texte = T().enLigneGemini; classe = 'statut-pret'; }
+    else { texte = T().enLigneSansGemini; classe = 'statut-coupe'; }
+    reseau.textContent = texte;
+    var statut = reseau.parentNode, details = [];
+    if (horsLignePret) details.push(T().pret);
+    if (ia.dispo) details.push(T().iaPrete);
+    statut.title = details.join(' · ');
+    statut.classList.remove('statut-pret', 'statut-coupe', 'statut-erreur');
+    if (classe) statut.classList.add(classe);
   }
 
   // Sépare « Titre — https://… » pour faire de l'URL un lien.
@@ -206,8 +235,23 @@
     fil.appendChild(li);
   }
 
+  // Nombres et tailles dans la langue de l'interface (virgule décimale en français).
+  function nombre(x, decimales) { var t = x.toFixed(decimales); return langue === 'fr' ? t.replace('.', ',') : t; }
+  function taille(octets) {
+    var u = T().unites, mo = octets / 1048576;
+    return mo >= 1024 ? nombre(mo / 1024, 1) + ' ' + u[1] : nombre(mo, 1) + ' ' + u[0];
+  }
+  // Mémoire selon le moteur ; null si la mesure n'existe pas (performance.memory : navigateurs Chromium seulement).
+  function memoire(info) {
+    if (info.moteur === 'gemini') return { texte: T().memEnLigne, detail: T().tMemGemini };
+    if (info.moteur === 'ollama') return info.memoire ? { texte: T().memOllama.replace('{v}', taille(info.memoire)), detail: T().tMemOllama } : null;
+    var pm = performance.memory;
+    return pm && pm.usedJSHeapSize ? { texte: T().memLocal.replace('{v}', taille(pm.usedJSHeapSize)), detail: T().tMemJs } : null;
+  }
+
   var compteur = 0;
-  function messageAssistant(r, duree) {
+  function messageAssistant(r, duree, info) {
+    info = info || { moteur: 'local', envoye: 0 };
     var li = element('li', 'message message-assistant' + (r.mode === 'incertain' ? ' message-incertain' : ''));
     li.lang = langue;
     li.dir = langue === 'ar' ? 'rtl' : 'ltr'; // garde son sens si l'on change de langue ensuite
@@ -222,8 +266,15 @@
     var meta = element('div', 'meta');
     if (synthese) meta.appendChild(boutonEcouter(r.texte, lr));
     if (r.source) meta.appendChild(ligneSource(r.source));
-    meta.appendChild(element('span', 'duree', T().duree.replace('{ms}', duree < 100 ? duree.toFixed(1) : Math.round(duree))));
+    var temps = T().duree.replace('{ms}', duree < 100 ? nombre(duree, 1) : String(Math.round(duree)));
+    meta.appendChild(element('span', 'duree', temps));
+    var mem = memoire(info);
+    if (mem) meta.appendChild(element('span', 'memoire', mem.texte));
     meta.appendChild(element('span', 'mode mode-' + r.mode, T().modes[r.mode]));
+    // Au survol : moteur, temps, mémoire, données envoyées.
+    meta.title = [T().tMoteur + ' : ' + T().nomsMoteurs[info.moteur], T().tTemps + ' : ' + temps,
+      T().tMemoire + ' : ' + (mem ? mem.texte + ' (' + mem.detail + ')' : '—'),
+      T().tEnvoye + ' : ' + (info.envoye ? info.envoye + ' ' + T().unites[2] : T().tRien)].join('\n');
     corps.appendChild(meta);
     // Pas sûr : 3 questions proches à essayer, dans la langue de la question.
     if (r.suggestions && r.suggestions.length) {
@@ -248,6 +299,7 @@
     fil.appendChild(li);
     li.scrollIntoView({ block: 'nearest' });
     derniere = r; // mémoire courte pour « oui » / « non », seulement tant que la page est ouverte
+    afficherReseau();
   }
   var derniere = null;
 
@@ -257,7 +309,7 @@
      2. Ollama sur cette machine (server.js seulement) ; navigator.onLine n'est pas consulté : localhost répond Wi-Fi coupé ;
      3. sinon, ou en cas d'échec, de délai ou de JE_NE_SAIS_PAS : la réponse du classifieur + BM25, sans message d'erreur.
      Sans /api/etat (simple serveur de fichiers), tout marche comme avant. */
-  var DELAIS = { gemini: 7000, ollama: 16000 }; // ms ; le serveur coupe lui-même à 6 s et 15 s
+  var DELAIS = { gemini: 11000, ollama: 16000 }; // ms ; le serveur coupe lui-même à 10 s et 15 s
   var MODES = { gemini: 'en-ligne', ollama: 'ia-locale' };
   var ia = { dispo: false, gemini: false, verifie: 0, enCours: false };
   function verifierIA(force) {
@@ -273,12 +325,15 @@
   var refusEnLigne = (function () { try { return localStorage.getItem(CLE_EN_LIGNE) === 'non'; } catch (e) { return false; } })();
   function enLigneAutorise() { return !refusEnLigne; }
 
-  function demanderIA(question, langueQ, ids, moteur) {
+  // `envoi.octets` reçoit la taille de ce qui part du navigateur (affichée au survol de la réponse).
+  function demanderIA(question, langueQ, ids, moteur, envoi) {
     var ctrl = new AbortController(), minuteur = setTimeout(function () { ctrl.abort(); }, DELAIS[moteur]);
+    var corps = JSON.stringify({ question: question, langue: langueQ, passages: ids, moteur: moteur });
+    envoi.octets += new Blob([corps]).size;
     return fetch('api/ask', {
       method: 'POST', cache: 'no-store', signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: question, langue: langueQ, passages: ids, moteur: moteur })
+      body: corps
     }).then(function (rep) {
       clearTimeout(minuteur);
       if (!rep.ok) throw new Error('HTTP ' + rep.status);
@@ -328,43 +383,55 @@
     champ.value = '';
     majChamp();
     champ.focus();
+    suivreLangue(question, r);
     // Intentions (salutation, merci, insulte, vie privée, oui/non…) et hors sujet : jamais envoyées à un modèle
     // (passages() ne rend que des fiches, et rien pour ces réponses).
-    var moteurs = [];
-    if (ia.gemini && enLigneAutorise() && navigator.onLine) moteurs.push('gemini');
+    var moteurs = [], essais = [];
+    if (!navigator.onLine) essais.push('gemini : pas essayé (hors ligne)');
+    else if (!enLigneAutorise()) essais.push('gemini : pas essayé (désactivé dans les réglages)');
+    else if (!ia.gemini) essais.push('gemini : pas essayé (indisponible)');
+    else moteurs.push('gemini');
     if (ia.dispo) moteurs.push('ollama');
     var ids = moteurs.length && r.diagnostic ? window.FrugalAI.passages(question, r) : [];
     if (!ids.length) {
-      messageAssistant(r, performance.now() - debut);
+      if (!r.diagnostic || r.mode === 'conversation' || r.mode === 'hors-sujet' || (moteurs.length && r.diagnostic)) {
+        console.info('[Frugal AI] ' + (r.mode === 'hors-sujet' ? 'hors sujet' : 'intention') + ' : pas envoyée à Gemini' + (ia.dispo ? ' ni à Ollama' : '') + ' → réponse locale');
+      } else {
+        console.info('[Frugal AI] moteurs : ' + essais.concat(['ollama : ' + (ia.dispo ? 'pas essayé' : 'absent'), 'local → réponse affichée']).join(' · '));
+      }
+      messageAssistant(r, performance.now() - debut, { moteur: 'local', envoye: 0 });
       verifierIA(false);
       return;
     }
+    if (!ia.dispo) essais.push('ollama : absent');
     occupe = true;
     majChamp();
-    var attente = messageAttente();
+    var attente = messageAttente(), envoi = { octets: 0 };
     // Essaie chaque moteur dans l'ordre ; le premier qui donne une réponse vérifiée gagne.
     function essayer(i) {
-      if (i >= moteurs.length) return Promise.resolve(r);
-      var m = moteurs[i];
-      return demanderIA(question, r.langue, ids, m).then(function (g) {
-        if (g.statut !== 'ok') { console.info('[Frugal AI] ' + m + ' : pas de réponse sûre → suivant'); return essayer(i + 1); }
-        console.info('[Frugal AI] ' + m + ' (' + ids.join(', ') + ') → ' + g.id + ' en ' + g.duree + ' ms');
-        return { texte: g.texte, source: g.source, mode: MODES[m], id: g.id, langue: r.langue };
+      if (i >= moteurs.length) { essais.push('local → réponse affichée'); return Promise.resolve({ r: r, info: { moteur: 'local' } }); }
+      var m = moteurs[i], t0 = performance.now();
+      return demanderIA(question, r.langue, ids, m, envoi).then(function (g) {
+        var ms = Math.round(performance.now() - t0);
+        if (g.statut !== 'ok') { essais.push(m + ' → pas de réponse sûre (' + ms + ' ms)'); return essayer(i + 1); }
+        essais.push(m + ' → ' + g.id + ' (' + ms + ' ms)');
+        return { r: { texte: g.texte, source: g.source, mode: MODES[m], id: g.id, langue: r.langue }, info: { moteur: m, memoire: g.memoire } };
       }, function (e) {
         // Indisponible ou délai dépassé : moteur suivant ; l'état sera revérifié plus tard.
-        console.info('[Frugal AI] ' + m + ' indisponible (' + (e.name === 'AbortError' ? 'délai' : e.message) + ') → suivant');
+        essais.push(m + ' → ' + (e.name === 'AbortError' ? 'délai dépassé' : 'indisponible (' + e.message + ')'));
         if (m === 'ollama') ia.dispo = false;
         if (m === 'gemini' && !/HTTP 429/.test(e.message)) ia.gemini = false;
         ia.verifie = Date.now();
-        afficherReseau();
         return essayer(i + 1);
       });
     }
-    essayer(0).then(function (rep) {
+    essayer(0).then(function (fin) {
+      console.info('[Frugal AI] moteurs (fiches ' + ids.join(', ') + ') : ' + essais.join(' · '));
       fil.removeChild(attente);
       occupe = false;
       majChamp();
-      messageAssistant(rep, performance.now() - debut);
+      fin.info.envoye = envoi.octets;
+      messageAssistant(fin.r, performance.now() - debut, fin.info);
     });
   }
 
@@ -421,28 +488,38 @@
     return b;
   }
 
-  /* Thème clair / sombre (theme.js) : soleil en sombre, lune en clair ; le libellé dit ce que fait le clic. */
-  var boutonTheme = document.getElementById('theme');
-  function majTheme() {
-    if (!boutonTheme || !window.FrugalTheme) return;
-    var sombre = window.FrugalTheme.actuel() === 'sombre';
-    var libelle = sombre ? T().versClair : T().versSombre;
-    boutonTheme.setAttribute('aria-pressed', String(sombre));
-    boutonTheme.setAttribute('aria-label', libelle);
-    boutonTheme.title = libelle;
-    var svg = icone(sombre ? 'soleil' : 'lune');
-    svg.setAttribute('width', '20');
-    svg.setAttribute('height', '20');
-    boutonTheme.replaceChildren(svg);
+  /* Réglages (⚙️) : langue, thème (Clair / Sombre / Auto), IA en ligne. Échap ferme et rend le focus au bouton. */
+  var boutonReglages = document.getElementById('reglages');
+  var panneau = document.getElementById('panneau-reglages');
+  function ouvrirReglages(ouvrir, rendreFocus) {
+    panneau.hidden = !ouvrir;
+    boutonReglages.setAttribute('aria-expanded', String(ouvrir));
+    if (ouvrir) (panneau.querySelector('input:checked') || panneau.querySelector('input')).focus();
+    else if (rendreFocus) boutonReglages.focus();
   }
-  if (boutonTheme && window.FrugalTheme) {
-    boutonTheme.addEventListener('click', function () { window.FrugalTheme.basculer(); majTheme(); });
-    window.FrugalTheme.quandAppareilChange(majTheme);
-  } else if (boutonTheme) {
-    boutonTheme.hidden = true;
-  }
+  boutonReglages.addEventListener('click', function () { ouvrirReglages(panneau.hidden, false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panneau.hidden) { e.preventDefault(); ouvrirReglages(false, true); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panneau.hidden && !boutonReglages.parentNode.contains(e.target)) ouvrirReglages(false, false);
+  });
+  boutonReglages.parentNode.addEventListener('focusout', function (e) {
+    if (!panneau.hidden && e.relatedTarget && !boutonReglages.parentNode.contains(e.relatedTarget)) ouvrirReglages(false, false);
+  });
 
-  /* Interrupteur « Utiliser l'IA en ligne » (aide) : activé par défaut ; le refus est gardé dans localStorage. */
+  // Thème (theme.js) : coche le choix gardé (« Auto » si aucun).
+  function majTheme() {
+    if (!window.FrugalTheme) return;
+    var pref = window.FrugalTheme.preference();
+    document.querySelectorAll('input[name="theme"]').forEach(function (b) { b.checked = b.value === pref; });
+  }
+  document.querySelectorAll('input[name="theme"]').forEach(function (b) {
+    b.addEventListener('change', function () { if (b.checked && window.FrugalTheme) { window.FrugalTheme.choisir(b.value); majTheme(); } });
+  });
+  if (window.FrugalTheme) window.FrugalTheme.quandAppareilChange(majTheme);
+
+  /* Interrupteur « Utiliser l'IA en ligne » (réglages) : activé par défaut ; le refus est gardé dans localStorage. */
   var interrupteur = document.getElementById('en-ligne');
   if (interrupteur) {
     interrupteur.checked = enLigneAutorise();
@@ -457,7 +534,7 @@
 
   /* Démarrage */
   document.querySelectorAll('[data-lang]').forEach(function (b) {
-    b.addEventListener('click', function () { appliquerLangue(b.dataset.lang); });
+    b.addEventListener('change', function () { if (b.checked) appliquerLangue(b.dataset.lang, true); });
   });
   document.getElementById('formulaire').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -467,14 +544,14 @@
   champ.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); envoyer(champ.value); }
   });
-  window.addEventListener('online', function () { afficherReseau(); verifierIA(true); });
+  window.addEventListener('online', function () { afficherReseau(); verifierIA(true); });  // et offline ci-dessous
   window.addEventListener('offline', afficherReseau);
   if (synthese) {
     synthese.addEventListener('voiceschanged', majBoutonsEcouter);
     synthese.getVoices(); // déclenche le chargement des voix
   }
 
-  appliquerLangue(langue);
+  appliquerLangue(langue, false);
 
   // 🎤 Parler (voix.js) : le texte reconnu s'affiche dans le champ, puis la question part toute seule.
   function brancherVoix() {

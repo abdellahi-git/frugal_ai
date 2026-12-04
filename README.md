@@ -8,11 +8,37 @@
 | --- | --- |
 | <img src="docs/captures/mobile-fr-clair.png" width="300" alt="Conversation en français sur un téléphone de 360 px, barre de saisie en bas"> | <img src="docs/captures/mobile-ar-clair.png" width="300" alt="Conversation en arabe sur un téléphone de 360 px, de droite à gauche"> |
 
+| Menu des réglages (⚙️) |
+| --- |
+| ![Menu ⚙️ ouvert : Langue (Français, English, العربية), Thème (Clair, Sombre, Auto) et interrupteur « Utiliser l'IA en ligne (Gemini) »](docs/captures/bureau-fr-reglages.png) |
+
 Assistant léger qui répond en français, en anglais et en arabe, **avec ou sans Internet**, et cite la source de chaque réponse. Projet de la Nuit de l'Info 2026, défi Frugal AI Challenge (FST, Université de Nouakchott).
 
 Par défaut, tout est calculé dans le navigateur : un petit classifieur (79 Ko) et une recherche BM25 sur 60 fiches sourcées. Une réponse prend moins de 3 ms et l'application complète pèse 101 Ko compressée. Les chiffres sont dans [mesures.md](mesures.md).
 
-Le thème suit celui de l'appareil. Le bouton lune / soleil de l'en-tête le change, et ce choix est gardé sur l'appareil.
+L'en-tête ne montre que le nom, l'état de la connexion et un bouton **⚙️ Réglages**. Ce menu contient :
+- **Langue** (Français, English, العربية). Au premier lancement, c'est la langue du navigateur. Ensuite, si l'on écrit une question dans une autre langue, l'interface passe dans cette langue. Un choix fait dans le menu reste prioritaire et est gardé sur l'appareil.
+- **Thème** : Clair, Sombre ou Auto (celui de l'appareil, par défaut).
+- l'interrupteur **« Utiliser l'IA en ligne (Gemini) »**.
+
+Le menu s'utilise au clavier : Tab, les flèches pour choisir, et Échap pour fermer.
+
+L'état de la connexion, en haut :
+- « En ligne · Gemini prêt » (point vert) ;
+- « En ligne · Gemini indisponible » (orange) ;
+- « Hors ligne » (gris), seulement si le navigateur n'a pas de réseau.
+
+Sous chaque réponse, on voit :
+- le temps de réponse ;
+- la mémoire utilisée ;
+- qui a répondu : **Local** (point gris, calcul sur l'appareil), **En ligne** (vert, Gemini) ou **IA locale** (violet, Ollama).
+
+La mémoire indiquée dépend de qui a répondu :
+- Local : la mémoire JavaScript de la page (`performance.memory`, Chrome et Edge seulement ; rien n'est affiché ailleurs) ;
+- IA locale : la mémoire du modèle, lue par le serveur dans `/api/ps` d'Ollama ;
+- En ligne : « 0 Mo sur l'appareil (calcul chez Google) ».
+
+Au survol, la ligne indique aussi le moteur, le temps, la mémoire et la taille des données envoyées.
 
 ## Lancer l'application
 
@@ -26,7 +52,7 @@ Ouvrir ensuite http://localhost:8080.
 
 ## Tester le fonctionnement hors connexion
 
-1. Ouvrir l'application une première fois avec le réseau. Le statut affiche « Disponible hors ligne ».
+1. Ouvrir l'application une première fois avec le réseau. Au survol de l'état (en haut à droite), on lit « Disponible hors ligne ».
 2. Couper le réseau (mode avion), ou arrêter `server.js`.
 3. Recharger la page et poser une question : l'assistant répond toujours.
 
@@ -74,14 +100,14 @@ Quand Internet est là, l'assistant peut faire rédiger ses réponses par **Gemi
 2. **Ollama**, s'il est lancé sur l'ordinateur (voir la section suivante) ;
 3. **le classifieur + BM25**, calculés dans le navigateur.
 
-En cas d'échec, de délai dépassé (6 s) ou de `JE_NE_SAIS_PAS`, l'assistant passe au suivant, sans message d'erreur. Une réponse rédigée par Gemini porte un point vert « En ligne » et la source de la fiche citée.
+En cas d'échec, de délai dépassé (10 s) ou de `JE_NE_SAIS_PAS`, l'assistant passe au suivant, sans message d'erreur. Une réponse rédigée par Gemini porte un point vert « En ligne » et la source de la fiche citée.
 
 ### Ce qui est envoyé à Google
 
 - **Seulement la question et 3 fiches de l'assistant.** Jamais l'identité, l'historique ni l'adresse de la page.
 - Les salutations, remerciements, insultes, questions sur la vie privée, « oui » / « non » et questions hors sujet ne partent **jamais** à Gemini : l'assistant y répond lui-même.
 - Hors ligne, rien ne sort de l'appareil.
-- L'utilisateur peut refuser le mode en ligne : dans l'aide (« Aide : voix, IA en ligne et vie privée »), décocher **« Utiliser l'IA en ligne (Gemini) »**. Ce choix est gardé dans le navigateur (`frugal-ai-en-ligne`).
+- L'utilisateur peut refuser le mode en ligne : dans les réglages (⚙️), décocher **« Utiliser l'IA en ligne (Gemini) »**. Ce choix est gardé dans le navigateur (`frugal-ai-en-ligne`).
 
 ### La clé API
 
@@ -109,7 +135,7 @@ Lancer ensuite `node server.js`. Le serveur affiche `Gemini : gemini-3.5-flash-l
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Clé API Gemini (Google AI Studio) | aucune : mode en ligne désactivé |
 | `GEMINI_MODEL` | Modèle utilisé | `gemini-3.5-flash-lite` |
-| `GEMINI_DELAI` | Délai maximum d'une réponse, en ms | `6000` |
+| `GEMINI_DELAI` | Délai maximum d'une réponse, en ms | `10000` |
 | `GEMINI_LIMITE` | Questions par minute envoyées à Gemini | `20` |
 | `FICHIER_ENV` | Fichier de variables lu par server.js ; `aucun` pour n'en lire aucun (tests) | `.env` |
 

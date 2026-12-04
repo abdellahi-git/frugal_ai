@@ -71,6 +71,13 @@ for (const [ecran, taille] of Object.entries(ECRANS)) {
       const { data } = await cdp('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(CAPTURES, nom), Buffer.from(data, 'base64'));
       console.log('  ' + nom);
+      if (ecran === 'bureau' && theme === 'clair' && langue === 'fr') { // menu ⚙️ ouvert
+        await js(`document.getElementById('reglages').click()`);
+        await attendre(200);
+        const { data: d2 } = await cdp('Page.captureScreenshot', { format: 'png' });
+        fs.writeFileSync(path.join(CAPTURES, `${PREFIXE}-bureau-fr-reglages.png`), Buffer.from(d2, 'base64'));
+        console.log(`  ${PREFIXE}-bureau-fr-reglages.png`);
+      }
     }
   }
 }

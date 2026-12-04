@@ -21,18 +21,34 @@
   <header class="entete">
     <h1 class="marque" data-t="titre">Assistant Frugal AI</h1>
     <div class="entete-droite">
-      <p class="statut" data-tt="badgeTitre" title="Les réponses sont calculées sur votre appareil, sans Internet.">
+      <p class="statut" title="">
         <span class="point" aria-hidden="true"></span>
         <span id="reseau" class="reseau" role="status"></span>
       </p>
-      <div class="langues" role="group" data-ta="choixLangue" aria-label="Choisir la langue">
-        <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
-        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
-        <button type="button" data-lang="ar" lang="ar" aria-label="العربية">AR</button>
+      <div class="reglages">
+        <button type="button" id="reglages" class="icone" aria-expanded="false" aria-controls="panneau-reglages"
+                data-ta="reglages" data-tt="reglages" aria-label="Réglages" title="Réglages">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        </button>
+        <div id="panneau-reglages" class="panneau-reglages" role="group" data-ta="reglages" aria-label="Réglages" hidden>
+          <fieldset>
+            <legend data-t="langueLegende">Langue</legend>
+            <label><input type="radio" name="langue" value="fr" data-lang="fr"> <span lang="fr">Français</span></label>
+            <label><input type="radio" name="langue" value="en" data-lang="en"> <span lang="en">English</span></label>
+            <label><input type="radio" name="langue" value="ar" data-lang="ar"> <span lang="ar">العربية</span></label>
+          </fieldset>
+          <fieldset>
+            <legend data-t="themeLegende">Thème</legend>
+            <label><input type="radio" name="theme" value="clair"> <span data-t="themeClair">Clair</span></label>
+            <label><input type="radio" name="theme" value="sombre"> <span data-t="themeSombre">Sombre</span></label>
+            <label><input type="radio" name="theme" value="auto"> <span data-t="themeAuto">Auto</span></label>
+          </fieldset>
+          <p class="interrupteur">
+            <input type="checkbox" id="en-ligne" role="switch" checked>
+            <label for="en-ligne" data-t="enLigneLabel">Utiliser l'IA en ligne (Gemini)</label>
+          </p>
+        </div>
       </div>
-      <button type="button" id="theme" class="icone theme" aria-pressed="false" aria-label="Passer en thème sombre" title="Passer en thème sombre">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-      </button>
     </div>
   </header>
 
@@ -50,10 +66,6 @@
         <li data-t="aideVoix1"></li><li data-t="aideVoix2"></li><li data-t="aideVoix3"></li><li data-t="aideVoix4"></li><li data-t="aideVoix5"></li>
         <li data-t="aideEnLigne1"></li><li data-t="aideEnLigne2"></li>
       </ul>
-      <p class="interrupteur">
-        <input type="checkbox" id="en-ligne" role="switch" checked>
-        <label for="en-ligne" data-t="enLigneLabel">Utiliser l'IA en ligne (Gemini)</label>
-      </p>
     </details>
 
     <div class="saisie">

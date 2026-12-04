@@ -1,6 +1,6 @@
 /* theme.js — Thème clair / sombre. Chargé dans <head> SANS defer (la CSP interdit les scripts inline) :
    le thème choisi est appliqué avant le premier affichage, donc sans flash.
-   Par défaut, le thème suit l'appareil (prefers-color-scheme). Après un clic sur le bouton, le choix est gardé
+   Par défaut (« Auto »), le thème suit l'appareil (prefers-color-scheme). Un choix « Clair » ou « Sombre » dans les réglages est gardé
    dans localStorage (clé frugal-ai-theme) et passe avant celui de l'appareil. Seule cette préférence est gardée. */
 (function () {
   'use strict';
@@ -28,12 +28,13 @@
 
   window.FrugalTheme = {
     actuel: actuel,
-    // Bascule clair ↔ sombre et garde le choix.
-    basculer: function () {
-      var t = actuel() === 'sombre' ? 'clair' : 'sombre';
-      try { localStorage.setItem(CLE, t); } catch (e) { /* stockage bloqué : le choix vaut pour cette page */ }
-      appliquer(t);
-      return t;
+    // Choix gardé : 'clair', 'sombre' ou 'auto' (suit l'appareil).
+    preference: function () { return garde() || 'auto'; },
+    // Applique et garde un choix ('auto' efface la préférence).
+    choisir: function (t) {
+      try { if (COULEURS[t]) localStorage.setItem(CLE, t); else localStorage.removeItem(CLE); } catch (e) { /* stockage bloqué */ }
+      appliquer(COULEURS[t] ? t : null);
+      return actuel();
     },
     // Appelée quand le thème de l'appareil change (utile seulement sans choix gardé).
     quandAppareilChange: function (f) {

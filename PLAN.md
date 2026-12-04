@@ -104,9 +104,10 @@ Style sobre et épuré, proche des assistants conversationnels actuels : fond ne
 | Bouton Envoyer (flèche) | `#0D0D0D` (flèche blanche) | `#ECECEC` (flèche `#0D0D0D`) |
 | Envoyer désactivé | `#D7D7D7` | `#4A4A4A` |
 | Micro pendant l'écoute | `#DC2626` (icône blanche) | `#DC2626` |
-| Point « hors ligne » (réponse calculée sur l'appareil) | `#10A37F` | `#10A37F` |
+| Point « Local » (réponse calculée sur l'appareil) | `#5D5D5D` | `#B4B4B4` |
+| Point « En ligne » (Gemini) / statut « Gemini prêt » | `#10A37F` | `#10A37F` |
 | Point « IA locale » (Ollama) | `#7C3AED` | `#A78BFA` |
-| Point « pas sûr » / statut « réseau coupé » | `#D97706` | `#F59E0B` |
+| Point « pas sûr » / statut « Gemini indisponible » | `#D97706` | `#F59E0B` |
 | Point « hors sujet » / statut « chargement » | `#8E8E8E` | `#8E8E8E` |
 
 Les variables CSS sont dans style.css (`--fond`, `--surface`, `--survol`, `--texte`, `--texte-2`, `--bord`, `--accent`, `--focus`, `--bouton`, `--bouton-texte`, `--inactif`, `--ecoute`, `--mode-*`).
@@ -131,9 +132,9 @@ Mise en page :
 
 - Conversation centrée, 768 px de large au plus.
 - Utilisateur : bulle arrondie `#F4F4F4`, à droite (à gauche en arabe). Assistant : sans bulle, petit avatar rond à côté.
-- Sous chaque réponse, une ligne discrète en gris : 🔊 (icône), source, temps de réponse, point coloré + mode.
+- Sous chaque réponse, une ligne discrète en gris : 🔊 (icône), source, temps de réponse, mémoire, point coloré + mode (Local / En ligne / IA locale). Au survol : moteur, temps, mémoire, données envoyées.
 - Suggestions : pastilles arrondies à bordure fine.
-- En-tête minimal, collé en haut : nom à gauche ; point d'état + texte, puis FR/EN/AR à droite. Sous 576 px, seul le point reste visible ; le texte est toujours lu par les lecteurs d'écran.
+- En-tête minimal, collé en haut : nom à gauche ; à droite, point d'état + texte (« En ligne · Gemini prêt », « En ligne · Gemini indisponible », « Hors ligne »), puis le bouton ⚙️ (40 px). Le menu ⚙️ contient Langue, Thème (Clair / Sombre / Auto) et l'interrupteur « Utiliser l'IA en ligne ». Il s'ouvre et se ferme au clavier (Échap), avec aria-expanded.
 - Barre de saisie collée en bas, arrondie (26 px), qui grandit avec le texte (12 rem au plus). Entrée envoie, Maj+Entrée va à la ligne. Deux boutons ronds à icône SVG seule : micro (rouge et pulsation pendant l'écoute) et Envoyer (inactif quand le champ est vide).
 
 Règles de design :
@@ -143,7 +144,8 @@ Règles de design :
 - Boutons à icône seule : `aria-label` et `title` dans les 3 langues, focus visible.
 - Arabe : `dir="rtl"` sur la page, propriétés CSS logiques (`inline-start`…).
 - Animations coupées sous `prefers-reduced-motion`.
-- Thème : celui de l'appareil par défaut ; le bouton lune / soleil de l'en-tête le force (`data-theme` sur `<html>`, gardé dans localStorage, appliqué par theme.js avant l'affichage).
+- Thème : « Auto » (celui de l'appareil) par défaut ; « Clair » ou « Sombre » dans ⚙️ le force (`data-theme` sur `<html>`, gardé dans localStorage, appliqué par theme.js avant l'affichage).
+- Langue : celle du navigateur au premier lancement, puis celle des questions ; un choix fait dans ⚙️ reste prioritaire et est gardé.
 - Images et icônes en SVG uniquement.
 
 ## 5. Plan de la nuit (seul)

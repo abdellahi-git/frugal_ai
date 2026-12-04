@@ -116,7 +116,17 @@ async function demanderOllama(demande) {
     options: { temperature: 0.2, num_predict: 200 },
     messages: [{ role: 'system', content: p.systeme }, { role: 'user', content: p.utilisateur }]
   }, DELAI);
-  return { ...IA.analyser(r.message && r.message.content, p.fiches), moteur: 'ollama', modele: MODELE, duree: Date.now() - debut };
+  const duree = Date.now() - debut;
+  return { ...IA.analyser(r.message && r.message.content, p.fiches), moteur: 'ollama', modele: MODELE, duree, memoire: await memoireOllama() };
+}
+
+// Mémoire occupée par le modèle chargé (GET /api/ps d'Ollama, champ size, en octets) ; null si inconnue.
+async function memoireOllama() {
+  try {
+    const { models = [] } = await ollama('/api/ps', null, 1000);
+    const m = models.find(x => x.name === MODELE || x.model === MODELE || x.name === MODELE + ':latest');
+    return m && Number(m.size) > 0 ? Number(m.size) : null;
+  } catch (e) { return null; }
 }
 
 /* ---------- API ---------- */

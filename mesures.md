@@ -293,3 +293,26 @@ Ce qu'il faut en retenir :
 - La toute première connexion à Google peut être lente sur ce réseau : une sonde a dépassé 10 s, puis la suivante a répondu en 1 s. C'est pourquoi le test de joignabilité du démarrage attend jusqu'à 10 s.
 - Côté appareil, ce mode ne coûte rien de plus (aucun modèle chargé). Le navigateur n'envoie que la question et 3 ids, soit 125 à 136 octets. Le serveur envoie ensuite à Google la question et les 3 fiches, soit 1,1 à 1,7 Ko.
 - Mesuré sur 3 questions seulement : ce n'est pas une évaluation de qualité.
+
+### Correction de la fiche k12 (4 décembre 2026)
+
+La réponse arabe ci-dessus attribue nos chiffres (petit modèle, BM25, moins de 200 Ko) au référentiel AFNOR. La faute venait de la fiche : k12 mélangeait la définition AFNOR SPEC 2314 et la description de ce projet.
+
+La fiche a été coupée en deux :
+- **k12** ne garde que ce que dit la page AFNOR : redéfinir les besoins et les usages ; démontrer qu'une solution moins consommatrice ne suffisait pas ; bonnes pratiques ; limites planétaires ; méthode sur tout le cycle de vie ; 31 fiches de bonnes pratiques ;
+- une nouvelle fiche, **k61**, décrit comment ce projet applique la frugalité, avec ce fichier pour source.
+
+Vérifications :
+- en local, « What is frugal AI? » donne k12, sans aucun chiffre du projet ;
+- un vrai appel à Gemini cite k12 et ne donne que la définition AFNOR (3,2 s).
+
+Évaluation : 3 questions d'évaluation de k12 portaient en fait sur le projet. Elles visent maintenant k61, et 3 questions de définition ont été ajoutées pour k12, soit 153 questions en tout. Résultat : top-1 88 %, top-3 99 %, hors sujet 20/20. Sur les 150 questions d'avant, 134 restent justes, comme avant la coupure.
+
+### Délai et mémoire affichés (4 décembre 2026)
+
+- Le délai Gemini passe de 6 s à **10 s** (`GEMINI_DELAI`, 11 s côté navigateur), car la première question a pris 5,8 s.
+- Chaque réponse affiche son temps et sa mémoire :
+  - **Local** : mémoire JavaScript de la page (`performance.memory.usedJSHeapSize`), de 4 à 15 Mo dans Edge pendant les tests ;
+  - **IA locale** : taille du modèle chargé, lue dans `/api/ps` d'Ollama (environ 1,2 Go pour qwen2.5:1.5b) ;
+  - **En ligne** : « 0 Mo sur l'appareil » ;
+  - sous Firefox et Safari, `performance.memory` n'existe pas, et rien n'est affiché.

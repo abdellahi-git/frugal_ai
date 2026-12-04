@@ -1,5 +1,5 @@
 // Test UNIQUE avec la vraie clé (lue par server.js dans .env, jamais affichée) : 3 questions, FR, EN, AR.
-// Lancer : node tests/gemini-reel.mjs   (consomme 3 requêtes de votre quota Gemini ; ne fait pas partie des tests automatiques)
+// Lancer : node tests/gemini-reel.mjs   (3 requêtes de votre quota) ; ou : node tests/gemini-reel.mjs en "What is frugal AI?" (1 requête)
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ const IA = require('../search.js');
 IA.charger(lire('knowledge.json'), lire('synonymes.json'), lire('model.json'));
 
 const PORT = 8792;
-const QUESTIONS = [['fr', 'Est-ce que l’assistant marche sans Internet ?'], ['en', 'Are my questions stored somewhere?'], ['ar', 'ما هو الذكاء الاصطناعي المقتصد؟']];
+const QUESTIONS = process.argv[2] ? [[process.argv[2], process.argv[3]]] : [['fr', 'Est-ce que l’assistant marche sans Internet ?'], ['en', 'Are my questions stored somewhere?'], ['ar', 'ما هو الذكاء الاصطناعي المقتصد؟']];
 const serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, PORT, OLLAMA_URL: 'http://127.0.0.1:9' } });
 let sortie = '';
 serveur.stdout.on('data', d => { sortie += d; });

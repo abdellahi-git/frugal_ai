@@ -83,7 +83,7 @@
   },
   {
    "langue": "fr",
-   "id": "k12",
+   "id": "k61",
    "q": "ton IA consomme beaucoup d'électricité ?"
   },
   {
@@ -338,7 +338,7 @@
   },
   {
    "langue": "en",
-   "id": "k12",
+   "id": "k61",
    "q": "is this AI eco friendly"
   },
   {
@@ -583,7 +583,7 @@
   },
   {
    "langue": "ar",
-   "id": "k12",
+   "id": "k61",
    "q": "هل يستهلك كهرباء كثيرة"
   },
   {
@@ -750,6 +750,21 @@
    "langue": "ar",
    "id": "k60",
    "q": "هل أحتاج جهازا قويا لتشغيلك"
+  },
+  {
+   "langue": "fr",
+   "id": "k12",
+   "q": "que veut dire frugal quand on parle d'intelligence artificielle"
+  },
+  {
+   "langue": "en",
+   "id": "k12",
+   "q": "what makes an artificial intelligence frugal"
+  },
+  {
+   "langue": "ar",
+   "id": "k12",
+   "q": "ماذا يعني أن يكون الذكاء الاصطناعي مقتصدا"
   }
  ],
  "hors_sujet": [

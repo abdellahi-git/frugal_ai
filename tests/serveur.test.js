@@ -9,13 +9,14 @@ const { spawn } = require('node:child_process');
 const RACINE = path.resolve(__dirname, '..');
 let reponseFausse = 'Oui, ça marche sans Internet. [k02]', lenteur = 0, recu = null;
 
-// Faux Ollama : /api/tags liste le modèle, /api/chat renvoie reponseFausse.
+// Faux Ollama : /api/tags liste le modèle, /api/ps sa mémoire, /api/chat renvoie reponseFausse.
 const faux = http.createServer((req, res) => {
   let corps = '';
   req.on('data', m => { corps += m; });
   req.on('end', () => {
     res.setHeader('Content-Type', 'application/json');
     if (req.url === '/api/tags') return res.end(JSON.stringify({ models: [{ name: 'qwen2.5:1.5b' }] }));
+    if (req.url === '/api/ps') return res.end(JSON.stringify({ models: [{ name: 'qwen2.5:1.5b', model: 'qwen2.5:1.5b', size: 1288490188 }] }));
     const c = JSON.parse(corps || '{}');
     if (!c.messages.length) return res.end('{}'); // préchauffage
     recu = c;
@@ -57,6 +58,8 @@ test('mode IA générative locale (faux Ollama)', async (t) => {
     assert.strictEqual(r.texte, 'Oui, ça marche sans Internet.');
     assert.strictEqual(r.id, 'k02');
     assert.match(r.source, /MDN/);
+    assert.strictEqual(r.moteur, 'ollama');
+    assert.strictEqual(r.memoire, 1288490188, 'mémoire du modèle lue dans /api/ps');
     assert.strictEqual(recu.options.temperature, 0.2);
     assert.strictEqual(recu.options.num_predict, 200);
     assert.strictEqual(recu.keep_alive, '10m');
@@ -231,6 +234,7 @@ test('clé envoyée seulement à Google (ou à un faux Gemini local)', () => {
     assert.ok(cfg.adresseRefusee, url);
   }
   assert.strictEqual(IA.configGemini({ GEMINI_MODEL: '../../autre' }).modele, 'gemini-3.5-flash-lite');
+  assert.strictEqual(IA.configGemini({}).delai, 10000, 'délai Gemini par défaut : 10 s');
   assert.strictEqual(IA.configGemini({ GEMINI_MODEL: 'gemini-2.5-flash' }).modele, 'gemini-2.5-flash');
 });
 

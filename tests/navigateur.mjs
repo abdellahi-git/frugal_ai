@@ -54,6 +54,7 @@ const fauxOllama = http.createServer((req, res) => {
   req.on('data', m => { corps += m; });
   req.on('end', () => {
     if (req.url === '/api/tags') return res.end(JSON.stringify({ models: [{ name: 'qwen2.5:1.5b' }] }));
+    if (req.url === '/api/ps') return res.end(JSON.stringify({ models: [{ name: 'qwen2.5:1.5b', size: 1288490188 }] }));
     if (!JSON.parse(corps).messages.length) return res.end('{}');
     faux.questions++;
     setTimeout(() => res.end(JSON.stringify({ message: { content: faux.reponse } })), faux.lenteur);
@@ -108,7 +109,8 @@ async function demander(question) {
     document.getElementById('formulaire').requestSubmit();
     const m = [...document.querySelectorAll('.message-assistant')].pop();
     return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.mode').textContent,
-      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent };
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent,
+      memoire: m.querySelector('.memoire')?.textContent || null, titre: m.querySelector('.meta').title };
   })()`);
 }
 // Saisie réelle : focus sur le champ, texte tapé par le clavier du navigateur, puis Entrée.
@@ -121,7 +123,8 @@ async function taper(question) {
   return js(`(() => {
     const m = [...document.querySelectorAll('.message-assistant')].pop();
     return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.mode').textContent,
-      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent };
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent,
+      memoire: m.querySelector('.memoire')?.textContent || null, titre: m.querySelector('.meta').title };
   })()`);
 }
 // Envoie une question et attend la réponse (l'IA locale répond de façon asynchrone).
@@ -134,12 +137,14 @@ async function demanderEtAttendre(question) {
   const r = await js(`(() => {
     const m = [...document.querySelectorAll('.message-assistant')].pop();
     return { texte: m.querySelector('.texte').textContent, badge: m.querySelector('.mode').textContent,
-      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent };
+      source: m.querySelector('.source')?.textContent || null, duree: m.querySelector('.duree').textContent,
+      memoire: m.querySelector('.memoire')?.textContent || null, titre: m.querySelector('.meta').title };
   })()`);
   return { ...r, attente };
 }
 async function touche(key, shift = false) {
-  const p = { key, code: key, windowsVirtualKeyCode: key === 'Tab' ? 9 : 13, modifiers: shift ? 8 : 0 };
+  const CODES = { Tab: 9, Enter: 13, Escape: 27, ArrowUp: 38, ArrowDown: 40 };
+  const p = { key, code: key, windowsVirtualKeyCode: CODES[key], modifiers: shift ? 8 : 0 };
   if (key === 'Enter') p.text = String.fromCharCode(13);
   await cdp('Input.dispatchKeyEvent', { type: 'keyDown', ...p });
   await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...p });
@@ -162,15 +167,39 @@ try {
   console.log('1. En ligne');
   await cdp('Page.navigate', { url: URL_APP });
   verifier(await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`), 'fiches chargées, champ actif');
-  verifier(await jusqua(`document.getElementById('reseau').textContent.includes('Disponible hors ligne')`),
-    'service worker prêt : « Disponible hors ligne »');
+  verifier(await jusqua(`document.querySelector('.statut').title.includes('Disponible hors ligne')`),
+    'service worker prêt : « Disponible hors ligne » (au survol de l’état)');
+  // En-tête épuré : le nom, l'état de connexion et ⚙️, rien d'autre.
+  const entete = await js(`(() => { const h = document.querySelector('.entete');
+    const visibles = [...h.querySelectorAll('button, a, input, select')].filter(e => e.getClientRects().length).map(e => e.id);
+    return { visibles: visibles.join(), theme: !!document.getElementById('theme'), langues: !!h.querySelector('button[data-lang]'),
+      statut: !!h.querySelector('.statut #reseau'), nom: h.querySelector('h1').textContent }; })()`);
+  verifier(entete.visibles === 'reglages' && !entete.theme && !entete.langues && entete.statut && entete.nom === 'Assistant Frugal AI',
+    'en-tête : nom, état de connexion et ⚙️ seulement (plus de FR / EN / AR ni de bouton thème)');
+  // État : faux Gemini pas encore lancé → « En ligne · Gemini indisponible » (orange) ; événements offline / online.
+  verifier(await jusqua(`document.getElementById('reseau').textContent === 'En ligne · Gemini indisponible' && document.querySelector('.statut').classList.contains('statut-coupe')`),
+    'état « En ligne · Gemini indisponible » (point orange)');
+  await cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  verifier(await jusqua(`document.getElementById('reseau').textContent === 'Hors ligne' && !document.querySelector('.statut').classList.contains('statut-coupe')`),
+    'événement offline → « Hors ligne » (gris)');
+  await cdp('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  verifier(await jusqua(`document.getElementById('reseau').textContent === 'En ligne · Gemini indisponible'`), 'événement online → « En ligne · Gemini indisponible »');
   const { installabilityErrors: erreursPWA } = await cdp('Page.getInstallabilityErrors');
   verifier(erreursPWA.length === 0, 'installable selon le navigateur' + (erreursPWA.length ? ' : ' + JSON.stringify(erreursPWA) : ''));
   const icones = await js(`Promise.all(['icon-192.png', 'icon-512.png'].map(f => new Promise(ok => {
     const i = new Image(); i.onload = () => ok(i.naturalWidth); i.onerror = () => ok(0); i.src = f; })))`);
   verifier(icones.join() === '192,512', 'icônes PNG 192 et 512 px chargées');
   let r = await demander('Est-ce que ça marche sans Internet ?');
-  verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte) && r.source?.includes('MDN'), `réponse FR sourcée (${r.duree})`);
+  verifier(r.badge === 'Local' && /^Oui/.test(r.texte) && r.source?.includes('MDN'), `réponse FR sourcée, point « Local » (${r.duree})`);
+  console.log('    sous la réponse :', r.duree, '·', r.memoire, '| survol :', r.titre.replace(/\n/g, ' / '));
+  verifier(/^\d+,\d Mo de mémoire$/.test(r.memoire || ''), `mémoire JavaScript de la page (performance.memory) : « ${r.memoire} »`);
+  verifier(r.titre.split('\n').join('|') === `Moteur : classifieur + BM25, sur l’appareil|Temps : ${r.duree}|Mémoire : ${r.memoire} (mémoire JavaScript de la page)|Données envoyées : aucune`,
+    'survol : moteur, temps, mémoire, données envoyées (aucune)');
+  // Sans performance.memory (Firefox, Safari) : rien n'est affiché.
+  await js(`Object.defineProperty(performance, 'memory', { value: undefined, configurable: true })`);
+  r = await demander('Est-ce que ça marche sans Internet ?');
+  await js(`delete performance.memory`);
+  verifier(r.memoire === null && r.titre.includes('Mémoire : —'), 'sans performance.memory (Firefox, Safari) : pas de ligne mémoire');
   r = await demander('Quelle est la capitale du Japon ?');
   verifier(r.badge === 'Hors sujet' && r.texte.startsWith('Je ne peux répondre') && !r.source, 'hors sujet → réponse polie, sans source');
   r = await demander('xyz');
@@ -190,11 +219,11 @@ try {
   await cdp('Page.reload');
   await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
   const ordre = [];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 10 && ordre[ordre.length - 1] !== 'question'; i++) {
     await touche('Tab');
     ordre.push(await js(`(e => e.id || e.dataset.lang || e.className || e.textContent.slice(0, 20))(document.activeElement)`));
   }
-  verifier(ordre[0] === 'saut' && ordre.slice(1, 5).join() === 'fr,en,ar,theme' && ordre.includes('question'), 'ordre clavier : ' + ordre.join(' → '));
+  verifier(ordre.slice(0, 2).join() === 'saut,reglages' && ordre[ordre.length - 1] === 'question', 'ordre clavier : ' + ordre.join(' → '));
   // Champ : le focus est montré par le bord de la barre de saisie (vert) ; boutons : contour vert.
   verifier(await js(`document.activeElement.id === 'question' && ['rgb(13, 138, 107)', 'rgb(16, 163, 127)'].includes(getComputedStyle(document.getElementById('formulaire')).borderTopColor)`),
     'focus visible sur le champ : bord vert de la barre de saisie (#0D8A6B en clair, #10A37F en sombre)');
@@ -238,53 +267,72 @@ try {
   verifier(lecture.pendant === 'true/Arrêter la lecture' && lecture.apres === 'false/Lire', 'deuxième appui : arrêt');
   console.log('    voix locales (hors ligne) :', lecture.voix.join(', ') || 'aucune');
 
-  // Thème clair / sombre (theme.js + bouton dans l'en-tête)
+  // Réglages ⚙️ : bouton à icône seule ; menu Langue / Thème / IA en ligne, utilisable au clavier.
   const FONDS = { clair: 'rgb(255, 255, 255)', sombre: 'rgb(33, 33, 33)' };
-  const etatTheme = () => js(`(() => { const b = document.getElementById('theme');
-    return { theme: document.documentElement.dataset.theme || '', fond: getComputedStyle(document.body).backgroundColor,
-      label: b.getAttribute('aria-label'), titre: b.title, presse: b.getAttribute('aria-pressed') }; })()`);
-  verifier(await js(`(() => { const b = document.getElementById('theme'), r = b && b.getBoundingClientRect();
-    return !!b && r.width >= 40 && r.height >= 40 && !b.textContent.trim() && b.querySelectorAll('svg').length === 1; })()`),
-    'bouton thème : icône seule, 40 × 40 px au moins');
-  let t0 = await etatTheme();
-  const initial = t0.fond === FONDS.sombre ? 'sombre' : 'clair', autre = initial === 'sombre' ? 'clair' : 'sombre';
-  await js(`document.getElementById('theme').click()`);
-  let t1 = await etatTheme();
-  verifier(t1.theme === autre && t1.fond === FONDS[autre], `clic : data-theme="${autre}", fond ${t0.fond} → ${t1.fond}`);
-  const libelleAttendu = { fr: ['Passer en thème sombre', 'Passer en thème clair'], en: ['Switch to dark theme', 'Switch to light theme'],
-    ar: ['التبديل إلى الوضع الداكن', 'التبديل إلى الوضع الفاتح'] };
-  const libellesTheme = [];
+  const etatTheme = () => js(`({ theme: document.documentElement.dataset.theme || '', fond: getComputedStyle(document.body).backgroundColor,
+    garde: localStorage.getItem('frugal-ai-theme'), coche: document.querySelector('input[name=theme]:checked')?.value })`);
+  const etatMenu = () => js(`(() => { const b = document.getElementById('reglages'), p = document.getElementById('panneau-reglages'), a = document.activeElement;
+    return { ouvert: b.getAttribute('aria-expanded'), visible: !p.hidden && p.getBoundingClientRect().height > 0,
+      focus: a.id || a.name + ':' + a.value, contour: getComputedStyle(a).outlineStyle }; })()`);
+  verifier(await js(`(() => { const b = document.getElementById('reglages'), r = b.getBoundingClientRect();
+    return r.width >= 40 && r.height >= 40 && !b.textContent.trim() && b.querySelectorAll('svg').length === 1 && b.getAttribute('aria-controls') === 'panneau-reglages'; })()`),
+    'bouton ⚙️ : icône seule, 40 × 40 px au moins, aria-controls');
+  const libellesReglages = {};
   for (const l of ['fr', 'en', 'ar']) {
     await js(`document.querySelector('[data-lang=${l}]').click()`);
-    for (let k = 0; k < 2; k++) {
-      const e = await etatTheme(), sombre = e.theme === 'sombre';
-      libellesTheme.push(e.label === libelleAttendu[l][sombre ? 1 : 0] && e.titre === e.label && e.presse === String(sombre));
-      await js(`document.getElementById('theme').click()`);
-    }
+    libellesReglages[l] = await js(`(b => b.getAttribute('aria-label') + '|' + b.title + '|' +
+      [...document.querySelectorAll('#panneau-reglages legend, #panneau-reglages [data-t]')].map(e => e.textContent).join('/'))(document.getElementById('reglages'))`);
   }
   await js(`document.querySelector('[data-lang=fr]').click()`);
-  verifier(libellesTheme.length === 6 && libellesTheme.every(Boolean), 'aria-label, title et aria-pressed du bouton thème corrects en FR, EN, AR, dans les deux thèmes');
+  console.log('    réglages :', Object.values(libellesReglages).join(' ; '));
+  verifier(libellesReglages.fr.startsWith('Réglages|Réglages|Langue/') && libellesReglages.fr.includes('Clair/Sombre/Auto') &&
+    libellesReglages.en.startsWith('Settings|Settings|Language/') && libellesReglages.en.includes('Light/Dark/Auto') &&
+    libellesReglages.ar.startsWith('الإعدادات|الإعدادات|اللغة/'), 'aria-label et title de ⚙️, et libellés du menu, en FR, EN, AR');
+  // Clavier : Tab jusqu'à ⚙️, Entrée ouvre, Tab passe de groupe en groupe, flèches changent le thème, Échap ferme.
+  await js(`document.querySelector('.saut').focus()`);
+  await touche('Tab');
+  let m = await etatMenu();
+  verifier(m.focus === 'reglages' && m.contour !== 'none' && m.ouvert === 'false' && !m.visible, 'clavier : Tab jusqu’à ⚙️ (focus visible), menu fermé, aria-expanded="false"');
+  await touche('Enter');
+  m = await etatMenu();
+  verifier(m.ouvert === 'true' && m.visible && m.focus === 'langue:fr' && m.contour !== 'none', `Entrée → menu ouvert, aria-expanded="true", focus visible sur « Français » (${m.focus})`);
+  await touche('Tab');
+  const focusTheme = (await etatMenu()).focus;
+  await touche('ArrowUp');
+  let t = await etatTheme();
+  verifier(focusTheme === 'theme:auto' && t.theme === 'sombre' && t.fond === FONDS.sombre && t.garde === 'sombre' && t.coche === 'sombre',
+    `Tab → Thème (« Auto » coché), flèche → « Sombre » : fond ${t.fond}, choix gardé`);
+  await touche('ArrowDown');
+  t = await etatTheme();
+  const appareil = await js(`matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair'`);
+  verifier(t.coche === 'auto' && t.garde === null && t.theme === '' && t.fond === FONDS[appareil], `« Auto » : préférence effacée, thème de l’appareil (${appareil})`);
+  await touche('Tab');
+  m = await etatMenu();
+  verifier(m.focus === 'en-ligne' && m.contour !== 'none', 'Tab → interrupteur « Utiliser l’IA en ligne » (focus visible)');
+  await touche('Escape');
+  m = await etatMenu();
+  verifier(m.ouvert === 'false' && !m.visible && m.focus === 'reglages', 'Échap → menu fermé, focus rendu à ⚙️');
+  await js(`document.getElementById('reglages').click()`);
+  const ouvertClic = (await etatMenu()).visible;
+  await js(`document.body.click()`);
+  m = await etatMenu();
+  verifier(ouvertClic && !m.visible && m.ouvert === 'false', 'clic sur ⚙️ → ouvert ; clic ailleurs → fermé');
+  await js(`document.querySelector('input[name=theme][value=clair]').click()`);
+  t = await etatTheme();
+  verifier(t.theme === 'clair' && t.fond === FONDS.clair && t.garde === 'clair', 'clic sur « Clair » : fond #FFFFFF, choix gardé');
+  await js(`document.querySelector('input[name=theme][value=sombre]').click()`);
   // Choix gardé après rechargement, appliqué avant le premier affichage (avant même que <body> existe).
-  // Les 6 clics ci-dessus ramènent au thème « autre ».
   const { identifier: espion } = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `new MutationObserver((m, o) => {
     if (document.body) { window.__themeAvantBody = document.documentElement.dataset.theme || ''; o.disconnect(); } }).observe(document, { childList: true, subtree: true });` });
   await cdp('Page.reload');
   await attendre(300);
   await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
-  const recharge = await js(`({ avantBody: window.__themeAvantBody, garde: localStorage.getItem('frugal-ai-theme'),
+  const recharge = await js(`({ avantBody: window.__themeAvantBody, garde: localStorage.getItem('frugal-ai-theme'), coche: document.querySelector('input[name=theme]:checked')?.value,
     fond: getComputedStyle(document.body).backgroundColor, tete: !!document.querySelector('head > script[src="theme.js"]:not([defer]):not([async])') })`);
   await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier: espion });
-  verifier(recharge.garde === autre && recharge.avantBody === autre && recharge.fond === FONDS[autre] && recharge.tete,
-    `après rechargement : thème « ${autre} » gardé (frugal-ai-theme), appliqué avant <body> par theme.js dans <head> sans defer`);
-  // Clavier : Tab depuis le bouton AR, puis Entrée.
-  await js(`document.querySelector('[data-lang=ar]').focus()`);
-  await touche('Tab');
-  const focusTheme = await js(`document.activeElement.id === 'theme' && getComputedStyle(document.activeElement).outlineStyle !== 'none'`);
-  await touche('Enter');
-  t1 = await etatTheme();
-  verifier(focusTheme && t1.theme === initial && t1.fond === FONDS[initial], 'clavier : Tab jusqu’au bouton thème (focus visible), Entrée → thème changé');
+  verifier(recharge.garde === 'sombre' && recharge.avantBody === 'sombre' && recharge.coche === 'sombre' && recharge.fond === FONDS.sombre && recharge.tete,
+    'après rechargement : « Sombre » gardé et coché, appliqué avant <body> par theme.js dans <head> sans defer');
   // Sombre forcé : micro, Envoyer et bulles lisibles (AA).
-  if (t1.theme !== 'sombre') await js(`document.getElementById('theme').click()`);
   await js(`(() => { const c = document.getElementById('question'); c.value = 'test'; c.dispatchEvent(new Event('input')); })()`);
   await demander('Bonjour');
   const contrastes = await js(`(() => {
@@ -302,6 +350,39 @@ try {
   verifier(await js(`document.documentElement.dataset.theme === 'sombre'`) && Object.values(contrastes).every(v => v >= 4.5),
     'thème sombre : contrastes AA ' + JSON.stringify(contrastes));
   await js(`localStorage.removeItem('frugal-ai-theme'); delete document.documentElement.dataset.theme;`);
+
+  // Langue automatique : celle du navigateur au premier lancement, puis celle des questions ; le choix manuel reste prioritaire.
+  const { identifier: langueNav } = await cdp('Page.addScriptToEvaluateOnNewDocument', { source:
+    `Object.defineProperty(Navigator.prototype, 'language', { get: () => 'en-US', configurable: true });` });
+  await js(`localStorage.removeItem('frugal-ai-langue')`);
+  await cdp('Page.navigate', { url: URL_APP.replace('?lang=fr', '') });
+  await attendre(300);
+  await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
+  const etatLangue = () => js(`({ lang: document.documentElement.lang, dir: document.documentElement.dir, reglages: document.getElementById('reglages').getAttribute('aria-label'),
+    garde: localStorage.getItem('frugal-ai-langue'), coche: document.querySelector('input[name=langue]:checked')?.value })`);
+  let lg = await etatLangue();
+  verifier(lg.lang === 'en' && lg.reglages === 'Settings' && lg.coche === 'en' && lg.garde === null, 'premier lancement : langue du navigateur (en-US → anglais), rien de gardé');
+  await taper('Est-ce que ça marche sans Internet ?');
+  lg = await etatLangue();
+  verifier(lg.lang === 'fr' && lg.reglages === 'Réglages' && lg.coche === 'fr' && lg.garde === null, 'question en français → interface en français (non gardé)');
+  await taper('هل تُحفظ أسئلتي؟');
+  lg = await etatLangue();
+  verifier(lg.lang === 'ar' && lg.dir === 'rtl' && lg.reglages === 'الإعدادات', 'question en arabe → interface en arabe (rtl)');
+  await taper('xyz');
+  verifier((await etatLangue()).lang === 'ar', 'mot isolé ambigu (« xyz ») : la langue ne change pas');
+  await js(`document.querySelector('[data-lang=en]').click()`);
+  await taper('Est-ce que ça marche sans Internet ?');
+  lg = await etatLangue();
+  verifier(lg.lang === 'en' && lg.garde === 'en', 'choix manuel « English » gardé : une question en français ne change plus l’interface');
+  await cdp('Page.reload');
+  await attendre(300);
+  await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
+  verifier((await etatLangue()).lang === 'en', 'choix manuel gardé après rechargement');
+  await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier: langueNav });
+  await js(`localStorage.removeItem('frugal-ai-langue')`);
+  await cdp('Page.navigate', { url: URL_APP });
+  await attendre(300);
+  await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
 
   // Finitions : nouvelles couleurs partout, captures dans docs/ et README.
   const ancien = /#0B6B3A/i;
@@ -336,32 +417,34 @@ try {
   await js(`document.querySelector('[data-lang=fr]').click()`);
 
   console.log('1 b. IA locale (faux Ollama lancé)');
-  verifier(!(await js(`document.getElementById('reseau').textContent.includes('IA locale')`)), 'Ollama arrêté : pas de « IA locale prête » (réponses BM25 ci-dessus)');
+  verifier(!(await js(`document.querySelector('.statut').title.includes('IA locale')`)), 'Ollama arrêté : pas de « IA locale prête » (réponses BM25 ci-dessus)');
   await new Promise(ok => fauxOllama.listen(PORT_OLLAMA, '127.0.0.1', ok));
   await attendre(5200); // server.js garde l'état d'Ollama 5 s
   await cdp('Page.reload');
   await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
-  verifier(await jusqua(`document.getElementById('reseau').textContent.includes('IA locale prête')`), 'statut « IA locale prête »');
+  verifier(await jusqua(`document.querySelector('.statut').title.includes('IA locale prête')`), '« IA locale prête » au survol de l’état');
   r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
   verifier(r.attente, "indicateur « L'IA réfléchit… » pendant l'attente");
   verifier(r.badge === 'IA locale' && r.texte === 'Oui, même sans réseau.' && r.source?.includes('MDN'), `badge « IA locale » + source de la fiche citée (${r.duree})`);
+  verifier(r.memoire === '1,2 Go (modèle Ollama)' && r.titre.includes('Moteur : Ollama, sur cet ordinateur') && /Données envoyées : \d+ octets/.test(r.titre),
+    `mémoire du modèle (via /api/ps d'Ollama) : « ${r.memoire} » ; survol : moteur Ollama, octets envoyés`);
   await capture('5-ia-locale.png');
   const recues = faux.questions;
   r = await demanderEtAttendre('bonjour');
-  verifier(r.badge === 'Hors ligne' && r.texte.startsWith('Bonjour') && faux.questions === recues, 'salutation : réponse du classifieur, Ollama non appelé');
+  verifier(r.badge === 'Local' && r.texte.startsWith('Bonjour') && faux.questions === recues, 'salutation : réponse du classifieur, Ollama non appelé');
   r = await demanderEtAttendre('Quelle est la capitale du Japon ?');
   verifier(r.badge === 'Hors sujet' && faux.questions === recues, 'hors sujet : Ollama non appelé');
   faux.reponse = 'JE_NE_SAIS_PAS';
   r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
-  verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte) && r.source?.includes('MDN'), 'JE_NE_SAIS_PAS → réponse classifieur + BM25');
+  verifier(r.badge === 'Local' && /^Oui/.test(r.texte) && r.source?.includes('MDN'), 'JE_NE_SAIS_PAS → réponse classifieur + BM25');
   faux.reponse = 'Trop lent. [k02]'; faux.lenteur = 16000;
   r = await demanderEtAttendre('Mes questions sont-elles enregistrées ?');
-  verifier(r.badge === 'Hors ligne' && r.source, `délai dépassé (15 s) → réponse classifieur + BM25 (${r.duree})`);
+  verifier(r.badge === 'Local' && r.source, `délai dépassé (15 s) → réponse classifieur + BM25 (${r.duree})`);
   faux.lenteur = 600; faux.reponse = 'Oui. [k02]';
   fauxOllama.close(); fauxOllama.closeAllConnections();
   await attendre(5200);
   r = await demanderEtAttendre('Ça fonctionne en mode avion ?');
-  verifier(r.badge === 'Hors ligne' && /^Oui/.test(r.texte), 'Ollama arrêté en cours de route → réponse BM25, sans erreur visible');
+  verifier(r.badge === 'Local' && /^Oui/.test(r.texte), 'Ollama arrêté en cours de route → réponse BM25, sans erreur visible');
   verifier(await js(`(() => { const c = document.getElementById('question'); c.value = 'test'; c.dispatchEvent(new Event('input'));
     const ok = !document.querySelector('.message-attente') && !document.getElementById('envoyer').disabled;
     c.value = ''; c.dispatchEvent(new Event('input')); return ok; })()`), "plus d'indicateur, bouton Envoyer de nouveau actif");
@@ -372,20 +455,30 @@ try {
   await attendre(5200); // état d'Ollama gardé 5 s par le serveur
   const recharger = async () => { await cdp('Page.reload'); await attendre(300); await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`); };
   await recharger();
-  verifier(await jusqua(`document.getElementById('reseau').textContent.includes('IA en ligne prête')`), 'statut « IA en ligne prête »');
+  verifier(await jusqua(`document.getElementById('reseau').textContent === 'En ligne · Gemini prêt' && document.querySelector('.statut').classList.contains('statut-pret')`),
+    'état « En ligne · Gemini prêt » (point vert)');
   let gq = gem.questions, oq = faux.questions;
   r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
   const point = await js(`getComputedStyle([...document.querySelectorAll('.message-assistant')].pop().querySelector('.mode'), '::before').backgroundColor`);
   verifier(r.badge === 'En ligne' && r.texte === 'En ligne, oui : même sans réseau.' && r.source?.includes('MDN') && gem.questions === gq + 1 && faux.questions === oq,
     `réponse en ligne : point « En ligne » + source de la fiche, Ollama non appelé (${r.duree})`);
   verifier(point === 'rgb(16, 163, 127)', 'point « En ligne » à la couleur d’accent #10A37F');
+  verifier(r.memoire === "0 Mo sur l'appareil (calcul chez Google)" && r.titre.includes('Moteur : Gemini (Google), en ligne') && /Données envoyées : \d+ octets/.test(r.titre),
+    `mémoire en ligne : « ${r.memoire} » ; survol : moteur Gemini, octets envoyés`);
   await capture('9-en-ligne.png');
   gq = gem.questions; oq = faux.questions;
+  consoleInfos.length = 0;
   for (const q of ['bonjour', 'merci', "t'es nul", 'tu me connais ?', 'comment vas-tu ?', 'quel temps fait-il ?']) await demanderEtAttendre(q);
+  await attendre(50);
+  const nonEnvoyees = consoleInfos.filter(x => /: pas envoyée à Gemini ni à Ollama → réponse locale/.test(x)).length;
+  verifier(nonEnvoyees === 6, `console : « intention : pas envoyée à Gemini… » pour chacune (${nonEnvoyees}/6)`);
   verifier(gem.questions === gq && faux.questions === oq, 'salutation, merci, insulte, vie privée, comment vas-tu, hors sujet : jamais envoyés à Gemini ni à Ollama');
   gem.reponse = 'JE_NE_SAIS_PAS';
   r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
   verifier(r.badge === 'IA locale' && r.texte === 'Oui. [k02]'.replace(' [k02]', ''), 'Gemini : JE_NE_SAIS_PAS → Ollama répond');
+  const journalMoteurs = consoleInfos.filter(x => x.includes('moteurs (fiches')).pop() || '';
+  console.log('    console :', journalMoteurs);
+  verifier(/gemini → pas de réponse sûre \(\d+ ms\) · ollama → k02 \(\d+ ms\)/.test(journalMoteurs), 'console : moteurs essayés et résultat de chacun');
   gem.reponse = 'En ligne, oui : même sans réseau. [k02]'; gem.code = 500;
   await recharger();
   r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
@@ -396,16 +489,20 @@ try {
   await recharger();
   gq = gem.questions;
   r = await demanderEtAttendre('Mes questions sont-elles enregistrées ?');
-  verifier(gem.questions === gq + 1 && r.badge === 'Hors ligne' && r.source, `Gemini trop lent (délai de 1,5 s pour le test) et Ollama arrêté → classifieur + BM25 (${r.duree})`);
+  verifier(gem.questions === gq + 1 && r.badge === 'Local' && r.source, `Gemini trop lent (délai de 1,5 s pour le test) et Ollama arrêté → classifieur + BM25 (${r.duree})`);
   gem.lenteur = 0;
-  // Interrupteur « Utiliser l'IA en ligne » (dans l'aide) : refus gardé dans localStorage.
+  // Interrupteur « Utiliser l'IA en ligne » (menu ⚙️) : refus gardé dans localStorage.
   await recharger();
   verifier(await js(`(() => { const i = document.getElementById('en-ligne'); return i.checked && i.getAttribute('role') === 'switch' && !!document.querySelector('label[for="en-ligne"]').textContent; })()`),
     'interrupteur « Utiliser l’IA en ligne » activé par défaut (role="switch", avec label)');
-  await js(`(() => { document.querySelector('.aide-voix').open = true; document.getElementById('en-ligne').click(); })()`);
+  await js(`document.getElementById('reglages').click()`);
+  verifier(await js(`(() => { const i = document.getElementById('en-ligne'); return i.getClientRects().length > 0 && !!i.closest('#panneau-reglages'); })()`), 'interrupteur visible dans le menu ⚙️');
+  await js(`document.getElementById('en-ligne').click()`);
+  verifier(await js(`document.getElementById('reseau').textContent === 'En ligne · IA en ligne désactivée'`), 'état « En ligne · IA en ligne désactivée »');
+  await js(`document.body.click()`);
   gq = gem.questions;
   r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
-  verifier(gem.questions === gq && r.badge === 'Hors ligne' && !(await js(`document.getElementById('reseau').textContent.includes('IA en ligne')`)),
+  verifier(gem.questions === gq && r.badge === 'Local' && !(await js(`document.getElementById('reseau').textContent.includes('Gemini prêt')`)),
     'interrupteur désactivé : rien n’est envoyé à Gemini, réponse locale');
   await recharger();
   verifier(await js(`!document.getElementById('en-ligne').checked && localStorage.getItem('frugal-ai-en-ligne') === 'non'`), 'refus gardé après rechargement (frugal-ai-en-ligne = non)');
@@ -425,7 +522,7 @@ try {
   await cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   await cdp('Page.reload');
   verifier(await jusqua(`document.readyState === 'complete' && !document.getElementById('question').disabled`), 'la page recharge depuis le cache');
-  verifier(await jusqua(`document.getElementById('reseau').textContent.includes('coupé')`), 'statut « Réseau : coupé »');
+  verifier(await jusqua(`document.getElementById('reseau').textContent === 'Hors ligne'`), 'état « Hors ligne » (navigator.onLine faux)');
   r = await demander('asistant hors lign');
   verifier(/^Oui/.test(r.texte), `réponse hors ligne malgré les fautes (${r.duree})`);
   // Salutations tapées dans le vrai champ, hors ligne, interface en français.
@@ -438,7 +535,7 @@ try {
     console.log(`      console : ${consoleInfos.join(' | ') || '(rien)'}`);
     verifier(Object.values(SALUT).some(d => r.texte.startsWith(d)) && !r.source, `« ${q} » → salutation`);
   }
-  for (const [q, debut, badge] of [['merci', 'Avec plaisir', 'Hors ligne'], ['quel temps fait-il ?', 'Je ne peux répondre', 'Hors sujet']]) {
+  for (const [q, debut, badge] of [['merci', 'Avec plaisir', 'Local'], ['quel temps fait-il ?', 'Je ne peux répondre', 'Hors sujet']]) {
     r = await taper(q);
     verifier(r.texte.startsWith(debut) && r.badge === badge && !r.source, `« ${q} » → « ${debut}… »`);
   }

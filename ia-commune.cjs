@@ -75,7 +75,7 @@ function configGemini(env) {
     adresseRefusee: !base,
     modele,
     base: base || GOOGLE,
-    delai: Number(env.GEMINI_DELAI) || 6000,
+    delai: Number(env.GEMINI_DELAI) || 10000,
     limite: Number(env.GEMINI_LIMITE) || 20
   };
 }
