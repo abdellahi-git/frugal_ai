@@ -66,6 +66,60 @@ Test automatique avec un faux micro, qui lit `tests/audio/question-fr.wav` et `q
 node tests/micro.mjs   # environ 1 minute
 ```
 
+## Mode en ligne (Gemini, optionnel)
+
+Quand Internet est là, l'assistant peut faire rédiger ses réponses par **Gemini** (Google), à partir des fiches de l'assistant. L'ordre est le suivant :
+
+1. **Gemini**, si Internet est là, si le serveur a une clé et si l'utilisateur ne l'a pas refusé ;
+2. **Ollama**, s'il est lancé sur l'ordinateur (voir la section suivante) ;
+3. **le classifieur + BM25**, calculés dans le navigateur.
+
+En cas d'échec, de délai dépassé (6 s) ou de `JE_NE_SAIS_PAS`, l'assistant passe au suivant, sans message d'erreur. Une réponse rédigée par Gemini porte un point vert « En ligne » et la source de la fiche citée.
+
+### Ce qui est envoyé à Google
+
+- **Seulement la question et 3 fiches de l'assistant.** Jamais l'identité, l'historique ni l'adresse de la page.
+- Les salutations, remerciements, insultes, questions sur la vie privée, « oui » / « non » et questions hors sujet ne partent **jamais** à Gemini : l'assistant y répond lui-même.
+- Hors ligne, rien ne sort de l'appareil.
+- L'utilisateur peut refuser le mode en ligne : dans l'aide (« Aide : voix, IA en ligne et vie privée »), décocher **« Utiliser l'IA en ligne (Gemini) »**. Ce choix est gardé dans le navigateur (`frugal-ai-en-ligne`).
+
+### La clé API
+
+**La clé ne va jamais dans le navigateur ni dans le dépôt Git.** Elle reste sur le serveur, qui appelle Gemini à la place du navigateur. Elle part seulement dans l'en-tête `x-goog-api-key`, et seulement vers `generativelanguage.googleapis.com`.
+
+**En local**, créer un fichier `.env` à la racine (il est ignoré par Git) :
+
+```sh
+GEMINI_API_KEY=votre_clé
+```
+
+Lancer ensuite `node server.js`. Le serveur affiche `Gemini : gemini-3.5-flash-lite joignable.`
+
+**Sur Netlify**, server.js ne tourne pas. Deux Netlify Functions, `netlify/functions/ask.mjs` et `etat.mjs`, font la même chose (même code partagé : `ia-commune.cjs`). Pour y mettre la clé :
+
+1. Ouvrir le site dans https://app.netlify.com.
+2. Aller dans **Site configuration → Environment variables**.
+3. Cliquer sur **Add a variable → Add a single variable**.
+4. Key : `GEMINI_API_KEY`. Value : la clé. Cocher **Contains secret values** (la valeur est alors masquée dans l'interface et dans les journaux). Pour le scope, garder au moins **Functions**.
+5. Cliquer sur **Create variable**, puis redéployer (**Deploys → Trigger deploy → Deploy site**). Les variables ne sont lues qu'au déploiement.
+
+### Réglages
+
+| Variable | Rôle | Par défaut |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Clé API Gemini (Google AI Studio) | aucune : mode en ligne désactivé |
+| `GEMINI_MODEL` | Modèle utilisé | `gemini-3.5-flash-lite` |
+| `GEMINI_DELAI` | Délai maximum d'une réponse, en ms | `6000` |
+| `GEMINI_LIMITE` | Questions par minute envoyées à Gemini | `20` |
+| `FICHIER_ENV` | Fichier de variables lu par server.js ; `aucun` pour n'en lire aucun (tests) | `.env` |
+
+`gemini-3.5-flash-lite` a été choisi le 4 décembre 2026, dans la liste des modèles de la clé : c'est le modèle « flash » de texte le plus récent et le plus léger. Gemini est revérifié toutes les 60 s au plus (`GET /api/etat`), sans envoyer de question.
+
+### Tester
+
+- Tests automatiques, avec un **faux** Gemini et une fausse clé (jamais la vraie) : `node --test` et `node tests/navigateur.mjs`.
+- Un seul vrai essai, avec la clé du `.env` (3 questions, FR, EN et AR) : `node tests/gemini-reel.mjs`. Il consomme 3 requêtes de votre quota.
+
 ## Mode IA générative locale (optionnel)
 
 Sur un ordinateur, l'assistant peut faire rédiger ses réponses par un petit modèle de langage qui tourne **sur la machine elle-même**, avec [Ollama](https://ollama.com). Aucune donnée ne sort de l'ordinateur.

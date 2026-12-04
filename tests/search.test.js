@@ -228,7 +228,7 @@ test('vie privée, comment vas-tu, phrases sans rapport', () => {
     assert.match(r.source, /RGPD/, 'vie_privee donne la source de la fiche k07');
     assert.deepStrictEqual(IA.passages(q, r), [], 'jamais envoyée à Ollama');
   }
-  assert.strictEqual(IA.repondre('tu me connais ?', 'fr').texte, "Je ne connais pas votre identité et je n'enregistre rien. Tout reste sur votre appareil. Si vous dictez une question, l'audio est effacé dès qu'il est transcrit ; en ligne, la reconnaissance du navigateur peut l'envoyer à son service.");
+  assert.strictEqual(IA.repondre('tu me connais ?', 'fr').texte, "Je ne connais pas votre identité et je n'enregistre rien. Hors ligne, rien ne sort de votre appareil. En ligne, seule votre question (jamais votre identité) est envoyée à Gemini (Google) pour rédiger la réponse ; vous pouvez le refuser dans l'aide (« Utiliser l'IA en ligne »). Si vous dictez une question, l'audio est effacé dès qu'il est transcrit.");
   for (const [q, l] of [['ça va ?', 'fr'], ['how are you', 'en'], ['كيف حالك', 'ar'], ['اشحالك', 'ar']]) {
     assert.strictEqual(IA.repondre(q, l).id, 'comment_vas_tu', q);
   }

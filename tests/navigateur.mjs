@@ -3,6 +3,8 @@
 // 1) en ligne : chargement, question FR, arabe RTL, clavier ; 2) serveur arrêté : la page recharge
 // depuis le cache et l'assistant répond toujours. Captures dans tests/captures/.
 // Ollama est remplacé par un faux (port 11499) : arrêté pendant la partie 1, puis lancé pour la partie 1 b (IA locale).
+// Gemini est remplacé par un faux (port 11497), avec une fausse clé : arrêté pendant 1 et 1 b, lancé pour 1 c (en ligne).
+// Le serveur ne lit jamais le vrai .env (FICHIER_ENV=aucun).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -27,7 +29,24 @@ function verifier(ok, message) { console.log((ok ? '  ✓ ' : '  ✗ ') + messag
 fs.mkdirSync(CAPTURES, { recursive: true });
 const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'frugal-'));
 const PORT_OLLAMA = 11499;
-let serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, PORT, OLLAMA_URL: `http://127.0.0.1:${PORT_OLLAMA}` } });
+const PORT_GEMINI = 11497, CLE = 'CLE-FACTICE-NAVIGATEUR-0123456789-NE-PAS-DIVULGUER';
+let serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, FICHIER_ENV: 'aucun', PORT, OLLAMA_URL: `http://127.0.0.1:${PORT_OLLAMA}`,
+  GEMINI_API_KEY: CLE, GEMINI_URL: `http://127.0.0.1:${PORT_GEMINI}`, GEMINI_VERIF: 1000, GEMINI_DELAI: 1500 } });
+// Faux Gemini : compte les questions reçues ; `code` ≠ 200 simule une erreur de Google, `lenteur` un délai.
+const gem = { reponse: 'En ligne, oui : même sans réseau. [k02]', code: 200, lenteur: 0, questions: 0, cles: new Set() };
+const fauxGemini = http.createServer((req, res) => {
+  let corps = '';
+  req.on('data', m => { corps += m; });
+  req.on('end', () => {
+    gem.cles.add(req.headers['x-goog-api-key']);
+    if (req.method === 'GET') return res.end('{}');
+    gem.questions++;
+    setTimeout(() => {
+      if (gem.code !== 200) { res.statusCode = gem.code; return res.end(JSON.stringify({ error: { message: 'Message brut ' + CLE } })); }
+      res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: gem.reponse }] } }] }));
+    }, gem.lenteur);
+  });
+});
 // Faux Ollama : répond `fausse` après `lenteur` ms et compte les questions reçues.
 const faux = { reponse: 'Oui, même sans réseau. [k02]', lenteur: 600, questions: 0 };
 const fauxOllama = http.createServer((req, res) => {
@@ -142,7 +161,7 @@ try {
 
   console.log('1. En ligne');
   await cdp('Page.navigate', { url: URL_APP });
-  verifier(await jusqua(`!document.getElementById('question').disabled`), 'fiches chargées, champ actif');
+  verifier(await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`), 'fiches chargées, champ actif');
   verifier(await jusqua(`document.getElementById('reseau').textContent.includes('Disponible hors ligne')`),
     'service worker prêt : « Disponible hors ligne »');
   const { installabilityErrors: erreursPWA } = await cdp('Page.getInstallabilityErrors');
@@ -169,7 +188,7 @@ try {
 
   // Clavier : Tab depuis le haut de page, puis Entrée sur une suggestion
   await cdp('Page.reload');
-  await jusqua(`!document.getElementById('question').disabled`);
+  await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
   const ordre = [];
   for (let i = 0; i < 10; i++) {
     await touche('Tab');
@@ -301,7 +320,7 @@ try {
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
     speechSynthesis.speak = u => { window.__lu = { voix: u.voice && u.voice.name, langue: u.lang }; };` });
   await cdp('Page.reload');
-  await jusqua(`!document.getElementById('question').disabled`);
+  await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
   const visible = async (question, l) => {
     await js(`document.querySelector('[data-lang=${l}]').click()`);
     await demander(question);
@@ -321,7 +340,7 @@ try {
   await new Promise(ok => fauxOllama.listen(PORT_OLLAMA, '127.0.0.1', ok));
   await attendre(5200); // server.js garde l'état d'Ollama 5 s
   await cdp('Page.reload');
-  await jusqua(`!document.getElementById('question').disabled`);
+  await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
   verifier(await jusqua(`document.getElementById('reseau').textContent.includes('IA locale prête')`), 'statut « IA locale prête »');
   r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
   verifier(r.attente, "indicateur « L'IA réfléchit… » pendant l'attente");
@@ -346,6 +365,56 @@ try {
   verifier(await js(`(() => { const c = document.getElementById('question'); c.value = 'test'; c.dispatchEvent(new Event('input'));
     const ok = !document.querySelector('.message-attente') && !document.getElementById('envoyer').disabled;
     c.value = ''; c.dispatchEvent(new Event('input')); return ok; })()`), "plus d'indicateur, bouton Envoyer de nouveau actif");
+
+  console.log('1 c. En ligne (faux Gemini lancé, faux Ollama relancé)');
+  await new Promise(ok => fauxOllama.listen(PORT_OLLAMA, '127.0.0.1', ok));
+  await new Promise(ok => fauxGemini.listen(PORT_GEMINI, '127.0.0.1', ok));
+  await attendre(5200); // état d'Ollama gardé 5 s par le serveur
+  const recharger = async () => { await cdp('Page.reload'); await attendre(300); await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`); };
+  await recharger();
+  verifier(await jusqua(`document.getElementById('reseau').textContent.includes('IA en ligne prête')`), 'statut « IA en ligne prête »');
+  let gq = gem.questions, oq = faux.questions;
+  r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
+  const point = await js(`getComputedStyle([...document.querySelectorAll('.message-assistant')].pop().querySelector('.mode'), '::before').backgroundColor`);
+  verifier(r.badge === 'En ligne' && r.texte === 'En ligne, oui : même sans réseau.' && r.source?.includes('MDN') && gem.questions === gq + 1 && faux.questions === oq,
+    `réponse en ligne : point « En ligne » + source de la fiche, Ollama non appelé (${r.duree})`);
+  verifier(point === 'rgb(16, 163, 127)', 'point « En ligne » à la couleur d’accent #10A37F');
+  await capture('9-en-ligne.png');
+  gq = gem.questions; oq = faux.questions;
+  for (const q of ['bonjour', 'merci', "t'es nul", 'tu me connais ?', 'comment vas-tu ?', 'quel temps fait-il ?']) await demanderEtAttendre(q);
+  verifier(gem.questions === gq && faux.questions === oq, 'salutation, merci, insulte, vie privée, comment vas-tu, hors sujet : jamais envoyés à Gemini ni à Ollama');
+  gem.reponse = 'JE_NE_SAIS_PAS';
+  r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
+  verifier(r.badge === 'IA locale' && r.texte === 'Oui. [k02]'.replace(' [k02]', ''), 'Gemini : JE_NE_SAIS_PAS → Ollama répond');
+  gem.reponse = 'En ligne, oui : même sans réseau. [k02]'; gem.code = 500;
+  await recharger();
+  r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
+  verifier(r.badge === 'IA locale' && !/erreur|error|Google/i.test(r.texte), 'Gemini en erreur → Ollama, sans message d’erreur');
+  gem.code = 200; gem.lenteur = 2500;
+  fauxOllama.close(); fauxOllama.closeAllConnections();
+  await attendre(5200);
+  await recharger();
+  gq = gem.questions;
+  r = await demanderEtAttendre('Mes questions sont-elles enregistrées ?');
+  verifier(gem.questions === gq + 1 && r.badge === 'Hors ligne' && r.source, `Gemini trop lent (délai de 1,5 s pour le test) et Ollama arrêté → classifieur + BM25 (${r.duree})`);
+  gem.lenteur = 0;
+  // Interrupteur « Utiliser l'IA en ligne » (dans l'aide) : refus gardé dans localStorage.
+  await recharger();
+  verifier(await js(`(() => { const i = document.getElementById('en-ligne'); return i.checked && i.getAttribute('role') === 'switch' && !!document.querySelector('label[for="en-ligne"]').textContent; })()`),
+    'interrupteur « Utiliser l’IA en ligne » activé par défaut (role="switch", avec label)');
+  await js(`(() => { document.querySelector('.aide-voix').open = true; document.getElementById('en-ligne').click(); })()`);
+  gq = gem.questions;
+  r = await demanderEtAttendre('Est-ce que ça marche sans Internet ?');
+  verifier(gem.questions === gq && r.badge === 'Hors ligne' && !(await js(`document.getElementById('reseau').textContent.includes('IA en ligne')`)),
+    'interrupteur désactivé : rien n’est envoyé à Gemini, réponse locale');
+  await recharger();
+  verifier(await js(`!document.getElementById('en-ligne').checked && localStorage.getItem('frugal-ai-en-ligne') === 'non'`), 'refus gardé après rechargement (frugal-ai-en-ligne = non)');
+  await js(`document.getElementById('en-ligne').click()`);
+  verifier(await js(`document.getElementById('en-ligne').checked && localStorage.getItem('frugal-ai-en-ligne') === null`), 'réactivé d’un clic');
+  const fuite = await js(`(async () => [document.documentElement.outerHTML, JSON.stringify(localStorage), await (await fetch('api/etat')).text(),
+    ...(await Promise.all(['app.js', 'sw.js', 'index.html'].map(f => fetch(f).then(r => r.text()))))].some(t => t.includes(${JSON.stringify(CLE)})))()`);
+  verifier(!fuite && [...gem.cles].every(c => c === CLE), 'clé jamais dans la page, le stockage, /api/etat ni les fichiers servis ; envoyée seulement au faux Gemini');
+  fauxGemini.close(); fauxGemini.closeAllConnections();
 
   verifier(/default-src 'self'/.test(csp || ''), 'en-tête Content-Security-Policy envoyé');
   verifier(violations.length === 0, 'aucune violation de CSP' + (violations.length ? ' : ' + violations[0] : ''));
@@ -402,7 +471,7 @@ try {
   console.error('Erreur :', e.message); echecs++;
 } finally {
   try { ws?.close(); } catch (e) { /* déjà fermé */ }
-  nav.kill(); serveur.kill(); fauxOllama.close();
+  nav.kill(); serveur.kill(); fauxOllama.close(); fauxGemini.close();
   await attendre(500);
   try { fs.rmSync(profil, { recursive: true, force: true }); } catch (e) { /* fichiers encore verrouillés */ }
 }

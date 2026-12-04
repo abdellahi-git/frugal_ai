@@ -1,12 +1,31 @@
 // server.js — Serveur Node sans dépendance. Lancer : node server.js  (puis http://localhost:8080)
-// Mode IA générative locale (facultatif) : POST /api/ask et GET /api/etat, avec Ollama sur cette machine.
-// Aucun journal des questions, jamais : ni dans la console, ni dans un fichier.
+// Modes facultatifs, essayés dans cet ordre par l'application :
+//   1. en ligne : Gemini (clé GEMINI_API_KEY dans .env, jamais envoyée au navigateur) ;
+//   2. IA générative locale : Ollama sur cette machine ;
+//   3. sinon, le classifieur + BM25 du navigateur.
+// POST /api/ask et GET /api/etat. Aucun journal des questions, jamais : ni dans la console, ni dans un fichier.
 'use strict';
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const RACINE = __dirname;
+
+// .env lu au démarrage, sans dépendance. Les variables déjà définies gardent leur valeur.
+// FICHIER_ENV=aucun : ne rien lire (tous les tests le font, pour ne jamais utiliser la vraie clé).
+(function lireEnv() {
+  const nom = process.env.FICHIER_ENV || '.env';
+  if (nom === 'aucun') return;
+  let texte;
+  try { texte = fs.readFileSync(path.resolve(RACINE, nom), 'utf8'); } catch (e) { return; }
+  for (const ligne of texte.split(/\r?\n/)) {
+    const m = ligne.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+    if (!m || ligne.trim().startsWith('#') || m[1] in process.env) continue;
+    process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+  }
+})();
+
+const IA = require('./ia-commune.cjs');
 const PORT = Number(process.env.PORT) || 8080;
 const PUBLICS = new Set(['index.html', 'style.css', 'theme.js', 'app.js', 'voix.js', 'voix-worker.js', 'classifier.js', 'search.js', 'knowledge.json', 'model.json', 'synonymes.json',
   'sw.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png']);
@@ -33,7 +52,22 @@ const ENTETES = {
   ...(CSP ? { 'Content-Security-Policy': CSP } : {})
 };
 
-/* ---------- Ollama ---------- */
+/* ---------- Gemini (en ligne) ---------- */
+
+const GEMINI = IA.configGemini(process.env);
+const VERIF_GEMINI = Number(process.env.GEMINI_VERIF) || 60000; // joignabilité revérifiée toutes les 60 s au plus
+const limiteGemini = IA.limiteur(GEMINI.limite, 60000);
+if (GEMINI.adresseRefusee) console.warn('GEMINI_URL doit être https://generativelanguage.googleapis.com (ou une adresse locale pour les tests) : mode en ligne désactivé.');
+let etatGemini = { ok: false, verifie: 0, enCours: null };
+async function geminiJoignable(delai) {
+  if (Date.now() - etatGemini.verifie < VERIF_GEMINI) return etatGemini.ok;
+  if (!etatGemini.enCours) {
+    etatGemini.enCours = IA.testerGemini(GEMINI, delai).then(ok => { etatGemini = { ok, verifie: Date.now(), enCours: null }; return ok; });
+  }
+  return etatGemini.enCours;
+}
+
+/* ---------- Ollama (IA générative locale) ---------- */
 
 // Ollama n'est joint que sur cette machine : toute autre adresse est refusée.
 const OLLAMA = (() => {
@@ -47,16 +81,6 @@ const OLLAMA = (() => {
 })();
 const MODELE = process.env.OLLAMA_MODEL || 'qwen2.5:1.5b';
 const DELAI = Number(process.env.OLLAMA_DELAI) || 15000; // ms ; le 1er appel charge le modèle
-const LANGUES = { fr: 'français', en: 'anglais', ar: 'arabe' };
-const JE_NE_SAIS_PAS = 'JE_NE_SAIS_PAS';
-// Le petit modèle oublie souvent le format : on le lui rappelle après la question…
-const RAPPEL = l => `(Réponds en ${LANGUES[l]}, en 3 phrases maximum, puis [id]. Sinon : ${JE_NE_SAIS_PAS})`;
-// … et ses refus libres (« Je ne sais pas. ») valent JE_NE_SAIS_PAS.
-const REFUS = /je[\s_]+ne[\s_]+sais[\s_]+pas|i\s+(?:do\s*n[o']t|don’t)\s+know|لا\s+أعرف|لا\s+اعرف|لا\s+أدري/i;
-
-// Les passages sont relus ici par leur id : le navigateur n'envoie aucun texte au modèle, sauf la question.
-const FICHES = new Map(JSON.parse(fs.readFileSync(path.join(RACINE, 'knowledge.json'), 'utf8'))
-  .filter(f => f.id && f.source && !f.intention).map(f => [f.id, f]));
 
 async function ollama(chemin, corps, delai) {
   const rep = await fetch(OLLAMA + chemin, {
@@ -82,48 +106,28 @@ async function etatOllama() {
   return etat;
 }
 
-function invite(langue) {
-  return `Tu es l'assistant Frugal AI. Réponds en ${LANGUES[langue]}, en 3 phrases maximum, UNIQUEMENT à partir des passages fournis. ` +
-    `Termine par [id] du passage utilisé. Si la réponse n'est pas dans les passages, réponds exactement : ${JE_NE_SAIS_PAS}.`;
-}
-
 // { question, langue, passages: ["k02", …] } → { statut: 'ok', texte, id, source } | { statut: 'inconnu' }
-async function demander({ question, langue, passages }) {
-  const fiches = passages.map(id => FICHES.get(id)).filter(Boolean);
-  if (!fiches.length) return { statut: 'inconnu' };
-  const contexte = fiches.map(f => `[${f.id}] ${f[langue] || f.fr}`).join('\n\n');
+async function demanderOllama(demande) {
+  const p = IA.preparer(demande);
+  if (!p) return { statut: 'inconnu' };
   const debut = Date.now();
   const r = await ollama('/api/chat', {
     model: MODELE, stream: false, keep_alive: '10m',
     options: { temperature: 0.2, num_predict: 200 },
-    messages: [
-      { role: 'system', content: invite(langue) },
-      { role: 'user', content: `Passages :\n${contexte}\n\nQuestion : ${question}\n\n${RAPPEL(langue)}` }
-    ]
+    messages: [{ role: 'system', content: p.systeme }, { role: 'user', content: p.utilisateur }]
   }, DELAI);
-  const brut = String(r.message?.content || '').trim();
-  if (!brut || brut.toUpperCase().includes(JE_NE_SAIS_PAS) || REFUS.test(brut)) return { statut: 'inconnu', duree: Date.now() - debut };
-  // La fiche citée doit être l'un des passages fournis ; sinon la réponse n'est pas vérifiable.
-  const citee = [...brut.matchAll(/\[\s*(k\d+)\s*\]/gi)].map(m => m[1].toLowerCase()).find(id => fiches.some(f => f.id === id));
-  if (!citee) return { statut: 'inconnu', duree: Date.now() - debut };
-  const texte = brut.replace(/\s*\[\s*[a-z_]*\d*\s*\]/gi, '').replace(/\s+([.!?؟])/g, '$1').trim();
-  if (!texte) return { statut: 'inconnu', duree: Date.now() - debut };
-  return { statut: 'ok', texte, id: citee, source: FICHES.get(citee).source, modele: MODELE, duree: Date.now() - debut };
+  return { ...IA.analyser(r.message && r.message.content, p.fiches), moteur: 'ollama', modele: MODELE, duree: Date.now() - debut };
 }
 
-// Corps JSON de 8 Ko au plus, validé : question de 1 à 300 caractères, langue fr/en/ar, 1 à 3 ids de fiches.
+/* ---------- API ---------- */
+
+// Corps JSON de 8 Ko au plus, validé par IA.lireDemande.
 function lireCorps(req) {
   return new Promise((ok, ko) => {
     let taille = 0; const morceaux = [];
     req.on('data', m => { taille += m.length; if (taille > 8192) { ko(new Error('trop grand')); req.destroy(); } else morceaux.push(m); });
     req.on('end', () => {
-      try {
-        const c = JSON.parse(Buffer.concat(morceaux).toString('utf8'));
-        const question = typeof c.question === 'string' ? c.question.trim() : '';
-        const passages = Array.isArray(c.passages) ? c.passages.filter(p => typeof p === 'string').slice(0, 3) : [];
-        if (!question || question.length > 300 || !LANGUES[c.langue] || !passages.length) throw new Error('invalide');
-        ok({ question, langue: c.langue, passages });
-      } catch (e) { ko(e); }
+      try { ok(IA.lireDemande(JSON.parse(Buffer.concat(morceaux).toString('utf8')))); } catch (e) { ko(e); }
     });
     req.on('error', ko);
   });
@@ -136,19 +140,24 @@ function json(res, code, objet) {
 
 async function api(req, res, nom) {
   if (nom === 'api/etat' && req.method === 'GET') {
-    const { ollama: dispo, modele } = await etatOllama();
-    return json(res, 200, { ollama: dispo, modele });
+    const [{ ollama: dispo, modele }, gemini] = await Promise.all([etatOllama(), geminiJoignable()]);
+    return json(res, 200, { ollama: dispo, modele, gemini, modeleGemini: GEMINI.cle ? GEMINI.modele : null });
   }
   if (nom === 'api/ask' && req.method === 'POST') {
-    let corps;
-    try { corps = await lireCorps(req); } catch (e) { return json(res, 400, { statut: 'erreur', erreur: 'requête invalide' }); }
+    let demande;
+    try { demande = await lireCorps(req); } catch (e) { return json(res, 400, { statut: 'erreur', erreur: 'requête invalide' }); }
+    if (demande.moteur === 'gemini') {
+      if (!GEMINI.cle) return json(res, 503, { statut: 'erreur', erreur: 'mode en ligne indisponible' });
+      if (!IA.preparer(demande)) return json(res, 200, { statut: 'inconnu' }); // intentions : rien ne part
+      if (!limiteGemini()) return json(res, 429, { statut: 'erreur', erreur: 'trop de questions, réessayez dans une minute' });
+    }
     try {
-      return json(res, 200, await demander(corps));
+      return json(res, 200, demande.moteur === 'gemini' ? await IA.demanderGemini(GEMINI, demande) : await demanderOllama(demande));
     } catch (e) {
-      // Ni la question ni la réponse ne sont écrites : seulement le type d'erreur.
-      etat.verifie = 0;
-      const delai = e.name === 'TimeoutError' || e.name === 'AbortError';
-      return json(res, delai ? 504 : 502, { statut: 'erreur', erreur: delai ? 'délai dépassé' : 'Ollama indisponible' });
+      // Ni la question, ni la réponse, ni le message de Google : seulement le type d'erreur.
+      if (demande.moteur === 'gemini') { etatGemini.verifie = 0; console.warn(`Gemini : ${e.code ? 'HTTP ' + e.code : e.name}`); } else etat.verifie = 0;
+      const { code, corps } = IA.erreurPublique(e);
+      return json(res, code, corps);
     }
   }
   return json(res, 404, { statut: 'erreur', erreur: 'introuvable' });
@@ -165,7 +174,7 @@ const serveur = http.createServer((req, res) => {
     return;
   }
   if (nom.startsWith('api/')) { api(req, res, nom).catch(() => json(res, 500, { statut: 'erreur' })); return; }
-  // Liste blanche : seuls les fichiers de l'application sont servis (pas de .env, pas de .git).
+  // Liste blanche : seuls les fichiers de l'application sont servis (pas de .env, pas de .git, pas de ia-commune.cjs).
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
   const voix = fichierVoix(nom);
   if (voix) {
@@ -186,10 +195,10 @@ const serveur = http.createServer((req, res) => {
   });
 });
 
-// Préchauffage : charge le modèle en mémoire dès le démarrage (messages vides = chargement seul).
+// Préchauffage : charge le modèle Ollama en mémoire dès le démarrage (messages vides = chargement seul).
 async function prechauffer() {
   if (!(await etatOllama()).ollama) {
-    console.log(`Ollama absent (ou modèle ${MODELE} non installé) : l'assistant répond avec le classifieur + BM25.`);
+    console.log(`Ollama absent (ou modèle ${MODELE} non installé).`);
     return;
   }
   const debut = Date.now();
@@ -201,11 +210,17 @@ async function prechauffer() {
   }
 }
 
+// Petit test de Gemini au démarrage (sans question). La clé n'est jamais affichée.
+async function testerGeminiAuDemarrage() {
+  if (!GEMINI.cle) { console.log('Gemini : pas de clé GEMINI_API_KEY (mode en ligne désactivé).'); return; }
+  console.log(`Gemini : ${GEMINI.modele} ${(await geminiJoignable(10000)) ? 'joignable' : 'injoignable pour l’instant'}.`);
+}
+
 serveur.on('error', (e) => {
   console.error(e.code === 'EADDRINUSE' ? `Le port ${PORT} est déjà pris : essayez PORT=8081 node server.js` : e.message);
   process.exit(1);
 });
 serveur.listen(PORT, () => {
   console.log(`Assistant Frugal AI : http://localhost:${PORT}`);
-  prechauffer();
+  testerGeminiAuDemarrage().then(prechauffer);
 });

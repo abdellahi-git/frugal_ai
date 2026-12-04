@@ -268,3 +268,28 @@ L'interface affiche 62,2 Mo : c'est la somme mesurée pendant le chargement, san
 - **Test bloqué** pendant la coupure d'Internet. La cause n'était pas le réseau : le test attendait l'ouverture de la connexion au navigateur, alors qu'elle était déjà ouverte. Corrigé. Un garde-fou arrête maintenant le test à 7 min 30 et indique l'étape bloquée.
 - **Début de phrase perdu** (« …son connection » au lieu de « Est-ce que… »). L'enregistrement démarrait trop tard. Il passe maintenant par MediaRecorder, branché directement sur le micro.
 - **Échec après l'enregistrement** : l'audio brut était effacé alors que `decodeAudioData` l'avait déjà libéré. Corrigé. La cause d'un échec s'affiche maintenant dans la console (`[Frugal AI] voix : échec (…)`), sans l'audio ni le texte.
+
+## Mode en ligne (Gemini)
+
+Un seul essai réel, le 4 décembre 2026, avec `node tests/gemini-reel.mjs` : modèle `gemini-3.5-flash-lite`, serveur local (même PC), connexion Internet domestique. Les 3 fiches envoyées sont choisies par `search.js`, comme dans le navigateur.
+
+| Langue | Question | Fiches envoyées | Fiche citée | Temps (Gemini) |
+| --- | --- | --- | --- | --- |
+| fr | « Est-ce que l'assistant marche sans Internet ? » | k02, k20, k43 | k02 (bonne) | 5,8 s |
+| en | « Are my questions stored somewhere? » | k07, k19, k02 | k07 (bonne) | 0,5 s |
+| ar | « ما هو الذكاء الاصطناعي المقتصد؟ » | k12, k57, k22 | k12 (bonne) | 4,0 s |
+
+Réponses obtenues :
+
+- **fr** : « Oui, l'assistant fonctionne sans Internet. Au premier chargement, l'application et toutes les fiches sont enregistrées sur votre appareil. Ensuite, vous pouvez poser vos questions même en mode avion ou sans réseau. »
+- **en** : « No, your questions are never stored. When working offline, the search happens entirely on your device, and no questions are kept in the browser's local storage either. »
+- **ar** : « حسب مرجع الهيئة الفرنسية للتقييس (AFNOR SPEC 2314)، يبدأ الاقتصاد في الذكاء الاصطناعي بإعادة تحديد الحاجات. يعتمد هذا النهج على عدم استخدام نموذج كبير، بل نموذج صغير وبحث بالكلمات المفتاحية (BM25) في بطاقات قليلة. ويكون حجم الكل أقل من 200 كيلوبايت لتقييس الأثر البيئي والحد منه. »
+
+Ce qu'il faut en retenir :
+
+- 3 réponses sur 3 respectent les règles : bonne langue, 3 phrases au plus, fiche citée parmi les 3 envoyées, contenu tiré de la fiche.
+- La réponse anglaise est exacte, mais incomplète : elle ne dit pas qu'en ligne la question part à Gemini. Elle s'en tient à la question posée.
+- **Temps très variables** : de 0,5 s à 5,8 s, contre 3 ms pour le classifieur + BM25 et 3,7 s pour Ollama. La première question est passée de justesse sous le délai de 6 s. Au-delà, l'application aurait donné la réponse locale, sans message.
+- La toute première connexion à Google peut être lente sur ce réseau : une sonde a dépassé 10 s, puis la suivante a répondu en 1 s. C'est pourquoi le test de joignabilité du démarrage attend jusqu'à 10 s.
+- Côté appareil, ce mode ne coûte rien de plus (aucun modèle chargé). Le navigateur n'envoie que la question et 3 ids, soit 125 à 136 octets. Le serveur envoie ensuite à Google la question et les 3 fiches, soit 1,1 à 1,7 Ko.
+- Mesuré sur 3 questions seulement : ce n'est pas une évaluation de qualité.

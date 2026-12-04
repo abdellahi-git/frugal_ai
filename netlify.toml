@@ -3,6 +3,11 @@
   command = "node scripts/telecharger-voix.mjs && node scripts/construire.js"
   publish = "dist"
 
+# Mode en ligne (Gemini) : /api/ask et /api/etat. Clé GEMINI_API_KEY dans les variables d'environnement du site.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [build.environment]
   NODE_VERSION = "22"
 

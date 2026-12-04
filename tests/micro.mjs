@@ -130,7 +130,7 @@ const gardeFou = setTimeout(() => {
 }, 450000);
 
 const mesures = {};
-let serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, PORT, OLLAMA_URL: 'http://127.0.0.1:9' } });
+let serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, FICHIER_ENV: 'aucun', GEMINI_API_KEY: 'aucune', GEMINI_URL: 'http://127.0.0.1:9', PORT, OLLAMA_URL: 'http://127.0.0.1:9' } });
 await attendre(800);
 let s;
 try {

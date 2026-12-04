@@ -21,7 +21,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
 fs.mkdirSync(CAPTURES, { recursive: true });
 const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'frugal-design-'));
 // OLLAMA_URL vers un port fermé : le mode IA locale reste éteint, comme sur un téléphone.
-const serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, PORT, OLLAMA_URL: 'http://127.0.0.1:11498' } });
+const serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, FICHIER_ENV: 'aucun', GEMINI_API_KEY: 'aucune', GEMINI_URL: 'http://127.0.0.1:9', PORT, OLLAMA_URL: 'http://127.0.0.1:11498' } });
 const nav = spawn(NAV, ['--headless=new', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${profil}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const fin = code => { nav.kill(); serveur.kill(); setTimeout(() => { try { fs.rmSync(profil, { recursive: true, force: true }); } catch (e) { /* verrouillé */ } process.exit(code); }, 800); };
 setTimeout(() => { console.error('✗ délai dépassé (3 min)'); fin(2); }, 180000);

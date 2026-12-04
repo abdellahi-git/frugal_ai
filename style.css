@@ -14,7 +14,7 @@
   --bouton-texte: #FFFFFF;
   --inactif: #D7D7D7;
   --ecoute: #DC2626;       /* micro pendant l'écoute ; icône blanche : 4,8:1 */
-  --mode-hors-ligne: #10A37F;
+  --mode-hors-ligne: #5D5D5D; /* gris foncé : calculé sur l'appareil ; le vert d'accent est pour « En ligne » */
   --mode-ia-locale: #7C3AED;
   --mode-incertain: #D97706;
   --mode-hors-sujet: #8E8E8E;
@@ -37,6 +37,7 @@
     --inactif: #4A4A4A;
     --mode-ia-locale: #A78BFA;
     --mode-incertain: #F59E0B;
+    --mode-hors-ligne: #B4B4B4;
   }
 }
 :root[data-theme="sombre"] {
@@ -53,6 +54,7 @@
   --inactif: #4A4A4A;
   --mode-ia-locale: #A78BFA;
   --mode-incertain: #F59E0B;
+  --mode-hors-ligne: #B4B4B4;
 }
 :root[data-theme="clair"] { color-scheme: light; }
 
@@ -229,9 +231,10 @@ button:disabled { cursor: not-allowed; }
 .source a:hover { color: var(--texte); text-decoration-color: currentColor; }
 .mode { display: inline-flex; align-items: center; gap: 0.35rem; }
 .mode::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mode-hors-ligne); }
+.mode-en-ligne::before { background: var(--accent); }
 .mode-ia-locale::before { background: var(--mode-ia-locale); }
 .mode-incertain::before { background: var(--mode-incertain); }
-.mode-hors-sujet::before { background: var(--mode-hors-sujet); }
+.mode-hors-sujet::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mode-hors-sujet); } /* anneau : se distingue du point plein « hors ligne » */
 
 /* Boutons ronds à icône seule (🔊, micro, envoyer) : 40 px au moins */
 .icone {
@@ -274,6 +277,20 @@ button:disabled { cursor: not-allowed; }
 .aide-voix summary:hover { color: var(--texte); }
 .aide-voix ul { margin: 0.25rem auto 0.5rem; max-width: 40rem; padding-inline-start: 1.25rem; text-align: start; }
 .aide-voix li { margin-bottom: 0.35rem; }
+/* Interrupteur « Utiliser l'IA en ligne » */
+.interrupteur { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0.25rem 0 0.75rem; color: var(--texte); }
+.interrupteur label { cursor: pointer; }
+.interrupteur input {
+  appearance: none; flex: none; position: relative; margin: 0; cursor: pointer;
+  width: 40px; height: 24px; border-radius: 999px; background: var(--inactif); border: 1px solid var(--texte-2);
+}
+.interrupteur input::after {
+  content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--fond); box-shadow: 0 0 0 1px var(--texte-2); transition: inset-inline-start 0.15s;
+}
+.interrupteur input:checked { background: var(--accent); border-color: var(--accent); }
+.interrupteur input:checked::after { inset-inline-start: 18px; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .interrupteur input::after { transition: none; } }
 
 /* Zone de saisie collée en bas */
 .saisie {

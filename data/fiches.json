@@ -409,9 +409,9 @@
   {
    "id": "k07",
    "source": "Règlement (UE) 2016/679 (RGPD), article 5 — minimisation des données",
-   "fr": "Vos questions ne sont ni enregistrées ni envoyées : la recherche se fait entièrement sur votre appareil. Seul votre choix de langue est gardé dans le navigateur. Ne tapez jamais de mot de passe ou de numéro de carte dans un assistant.",
-   "en": "Your questions are neither stored nor sent: the search happens entirely on your device. Only your language choice is kept in the browser. Never type a password or a card number into an assistant.",
-   "ar": "لا تُحفظ أسئلتك ولا تُرسل: يتم البحث بالكامل على جهازك. يُحفظ اختيارك للغة فقط في المتصفح. لا تكتب أبدا كلمة سر أو رقم بطاقة في أي مساعد.",
+   "fr": "Vos questions ne sont jamais enregistrées : hors ligne, la recherche se fait entièrement sur votre appareil ; en ligne, la question part à Gemini (Google), ce que vous pouvez refuser. Seuls vos réglages sont gardés dans le navigateur. Ne tapez jamais de mot de passe ou de numéro de carte dans un assistant.",
+   "en": "Your questions are never stored: offline, the search happens entirely on your device; online, the question goes to Gemini (Google), which you can refuse. Only your settings are kept in the browser. Never type a password or a card number into an assistant.",
+   "ar": "لا تُحفظ أسئلتك أبدا: بدون إنترنت يتم البحث بالكامل على جهازك، وعبر الإنترنت يُرسل السؤال إلى Gemini (Google)، ويمكنك رفض ذلك. تُحفظ إعداداتك فقط في المتصفح. لا تكتب أبدا كلمة سر أو رقم بطاقة في أي مساعد.",
    "questions": {
     "fr": [
      "Mes données sont-elles protégées ?",
@@ -3523,9 +3523,9 @@
   {
    "id": "k60",
    "source": "Mesures de ce projet — mesures.md (dépôt de l'assistant)",
-   "fr": "L'assistant tient en moins de 200 Ko, téléchargés une seule fois. Il n'utilise ni serveur ni carte graphique : chaque réponse est calculée sur votre appareil en quelques millisecondes.",
-   "en": "The assistant fits in less than 200 KB, downloaded only once. It uses no server and no graphics card: each answer is computed on your device in a few milliseconds.",
-   "ar": "حجم المساعد أقل من 200 كيلوبايت، يُحمَّل مرة واحدة فقط. لا يستخدم خادما ولا بطاقة رسومات: تُحسب كل إجابة على جهازك في بضع أجزاء من الثانية.",
+   "fr": "L'assistant tient en moins de 200 Ko, téléchargés une seule fois. Il n'a besoin ni de serveur ni de carte graphique : hors ligne, chaque réponse est calculée sur votre appareil en quelques millisecondes. En ligne, une réponse peut être rédigée par Gemini, si vous l'acceptez.",
+   "en": "The assistant fits in less than 200 KB, downloaded only once. It needs no server and no graphics card: offline, each answer is computed on your device in a few milliseconds. Online, an answer may be written by Gemini, if you accept it.",
+   "ar": "حجم المساعد أقل من 200 كيلوبايت، يُحمَّل مرة واحدة فقط. لا يحتاج إلى خادم ولا إلى بطاقة رسومات: بدون إنترنت، تُحسب كل إجابة على جهازك في بضع أجزاء من الثانية. وعبر الإنترنت، قد يصوغ Gemini الإجابة إذا قبلت ذلك.",
    "mots": [
     "performance",
     "mémoire",

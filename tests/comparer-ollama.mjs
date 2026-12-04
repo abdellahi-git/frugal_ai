@@ -33,7 +33,7 @@ function memoireOllama() {
 
 if (process.argv.includes('--froid')) await ollama('/api/generate', { model: MODELE, keep_alive: 0 });
 
-const serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, PORT } });
+const serveur = spawn(process.execPath, ['server.js'], { cwd: RACINE, env: { ...process.env, FICHIER_ENV: 'aucun', GEMINI_API_KEY: 'aucune', GEMINI_URL: 'http://127.0.0.1:9', PORT } });
 let journal = '';
 serveur.stdout.on('data', d => { journal += d; });
 const attendre = ms => new Promise(r => setTimeout(r, ms));

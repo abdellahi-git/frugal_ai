@@ -194,6 +194,32 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - VERSION est automatique ;
   - CSP stricte ;
   - **pas encore mis en ligne**.
+- **Mode en ligne (Gemini, facultatif)** : l'ordre est **Gemini (si Internet) → Ollama (s'il est lancé) → classifieur + BM25**.
+  - **ia-commune.cjs** (jamais servi) contient ce qui est commun à server.js et aux Netlify Functions :
+    - prompt, `RAPPEL`, `REFUS`, `analyser()` (la fiche citée doit être parmi les 3), `lireDemande()` (champ `moteur` : `ollama` par défaut, ou `gemini`) ;
+    - `demanderGemini()` : `POST …/v1beta/models/{GEMINI_MODEL}:generateContent`, avec l'en-tête `x-goog-api-key`, `systemInstruction`, temperature 0.2 et maxOutputTokens 400 (les modèles récents y comptent leur réflexion) ;
+    - `testerGemini()`, `limiteur()` ;
+    - `erreurPublique()`, qui ne renvoie jamais le message de Google.
+  - **Modèle par défaut : `gemini-3.5-flash-lite`**, le « flash » de texte le plus récent et le plus léger dans la liste de la clé (4 décembre). Il se change avec `GEMINI_MODEL`, validé par une expression régulière.
+  - **La clé ne part que vers `https://generativelanguage.googleapis.com`** (ou vers 127.0.0.1 pour les tests) ; toute autre `GEMINI_URL` désactive le mode.
+  - server.js :
+    - lit `.env` sans dépendance (`FICHIER_ENV=aucun` pour ne rien lire) ;
+    - teste Gemini au démarrage (10 s, car la première connexion à Google peut être lente), puis toutes les 60 s au plus (`GEMINI_VERIF`) ;
+    - délai de 6 s (`GEMINI_DELAI`) ; 20 questions par minute vers Gemini (`GEMINI_LIMITE`), sinon 429 ;
+    - les intentions ne sont jamais envoyées ;
+    - dans la console : seulement `Gemini : HTTP 400` ou le type d'erreur.
+  - `/api/etat` → `{ ollama, modele, gemini, modeleGemini }`.
+  - **Netlify** : `netlify/functions/ask.mjs` et `etat.mjs` (chemins `/api/ask` et `/api/etat`, esbuild ; `[functions]` dans netlify.toml). Clé dans Site configuration → Environment variables (voir le README). Pas d'Ollama sur Netlify : `moteur: ollama` → `inconnu`.
+  - app.js :
+    - `moteurs` = gemini (si `ia.gemini`, si l'utilisateur n'a pas refusé et si `navigator.onLine`), puis ollama (si `ia.dispo`) ; `essayer(i)` passe au suivant en cas d'échec, de délai (7 s et 16 s côté client) ou de réponse « inconnu » ;
+    - mode `en-ligne` : point vert accent `#10A37F`, texte « En ligne » / « Online » / « عبر الإنترنت ». Le point « hors ligne » devient gris (`#5D5D5D`, `#B4B4B4` en sombre), et « hors sujet » un anneau gris ;
+    - statut « IA en ligne prête ».
+  - **Vie privée** :
+    - interrupteur « Utiliser l'IA en ligne (Gemini) » dans l'aide (`#en-ligne`, `role="switch"`), activé par défaut ; un refus est gardé dans localStorage (`frugal-ai-en-ligne` = `non`) ;
+    - l'aide (aideEnLigne1/2) et la réponse vie_privee disent qu'en ligne la question (jamais l'identité) part à Gemini (Google), et qu'hors ligne rien ne sort ;
+    - la fiche k07 a été corrigée (« ni envoyées » n'était plus vrai), ainsi que k60 (« ni serveur »).
+  - Réentraîné : top-1 89 %, top-3 99 %, hors sujet 20/20, insultes 28/30, 0 salutation, 10 mauvaises fiches (9 avant), 7 « pas sûr » (8 avant). Une première version plus longue de k07 faisait tomber le top-1 à 87 %, d'où le texte court.
+  - **Un seul vrai essai** (`node tests/gemini-reel.mjs`, mesures.md) : 3/3 bonnes fiches citées (fr k02, en k07, ar k12) ; 5,8 s, 0,5 s et 4,0 s.
 - **Mode IA générative locale (Ollama, facultatif)** :
   - server.js : `POST /api/ask` et `GET /api/etat`. Variables `OLLAMA_MODEL` (par défaut qwen2.5:1.5b), `OLLAMA_URL` (locale seulement) et `OLLAMA_DELAI` (15 s). Préchauffage du modèle au démarrage.
   - Le navigateur n'envoie que la question et les **ids** de 3 fiches (search.js, `passages()`). Le serveur relit le texte des fiches et vérifie que la fiche citée en fait partie.
@@ -227,6 +253,9 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
     - contrastes AA en sombre (micro 6,5:1, Envoyer 16,5:1, bulle 11,3:1, réponse 13,6:1) ;
     - plus de `#0B6B3A` dans manifest.json ni dans icon.svg ;
     - les 4 captures de docs/ sont présentes et citées dans le README.
+  - Mode en ligne, **toujours avec un faux Gemini et une fausse clé ; tous les tests lancent server.js avec `FICHIER_ENV=aucun`** :
+    - `node --test` (48 tests) : `/api/etat` ; réponse en ligne (prompt, temperature, chemin du modèle, clé seulement dans l'en-tête) ; intentions jamais envoyées ; JE_NE_SAIS_PAS ; erreur de Google → 502 sans le message brut ; délai → 504 ; limite → 429 ; clé absente des réponses, des fichiers servis et de la console ; `.env` et ia-commune.cjs non servis ; `GEMINI_URL` hors Google refusée ; Netlify Functions appelées avec un `Request`.
+    - tests/navigateur.mjs, partie 1 c : point « En ligne » et source ; 6 intentions jamais envoyées ; JE_NE_SAIS_PAS et erreur → Ollama ; délai + Ollama arrêté → BM25 ; interrupteur désactivé, refus gardé après rechargement ; clé absente de la page.
   - `node tests/micro.mjs` (environ 1 min, tout vert) : faux micro d'Edge, qui lit `tests/audio/question-fr.wav` et `question-ar.wav` (voix Windows Julie et Naayf).
     - Passage 1 : en ligne, au clic. Whisper n'est pas chargé au démarrage ; progression avec la taille ; « Je transcris… » ; texte dans le champ, puis question envoyée ; début de phrase gardé ; réponse k02 ; fichiers en cache.
     - Passage 2 : serveur arrêté et réseau coupé, en arabe, avec Ctrl+Espace. Whisper est choisi tout seul et chargé depuis le cache, sans « téléchargement ».
@@ -235,7 +264,9 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 ## Règles techniques à retenir
 
 - **Une fois par clone** : `git config core.hooksPath .githooks`, pour que VERSION se recalcule à chaque commit.
-- **Données gardées dans localStorage** : la langue (`frugal-ai-langue`) et le thème (`frugal-ai-theme`), rien d'autre.
+- **Données gardées dans localStorage** : la langue (`frugal-ai-langue`), le thème (`frugal-ai-theme`) et le refus de l'IA en ligne (`frugal-ai-en-ligne`), rien d'autre.
+- **Clé Gemini** : seulement dans `.env` (ignoré par Git) ou dans les variables d'environnement de Netlify. Jamais dans le navigateur, un commit, la console ou un test. Les tests utilisent `FICHIER_ENV=aucun` et une fausse clé ; seul `tests/gemini-reel.mjs` utilise la vraie clé, et il est lancé à la main.
+- **Modifier le prompt ou les contrôles** dans ia-commune.cjs : ils valent pour Gemini, Ollama et Netlify.
 - **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js). Exception : les fichiers de `voix/`, qui sont servis par `fichierVoix()` et mis en cache seulement au premier appui sur 🎤.
 - **Whisper** : la liste et les versions sont figées dans `scripts/telecharger-voix.mjs`. Ne jamais charger Whisper au démarrage. Ne jamais garder l'audio (pas de Blob gardé, pas de cache, pas de journal).
 - **Si icon.svg change** : `node scripts/icones.mjs`.
@@ -260,6 +291,10 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - Faire relire les phrases en hassaniya et les textes arabes par un locuteur.
 
 ## Bugs et limites connus
+
+- **Gemini : temps très variables** (de 0,5 s à 5,8 s sur 3 questions). Le délai est de 6 s : au-delà, l'application donne la réponse locale. La première connexion à Google peut dépasser 10 s sur ce réseau.
+- **Gemini sur Netlify pas encore testé en vrai** (dépôt non poussé). Les Functions ne sont testées qu'en local, avec un `Request` et un faux Gemini. La limite de 20 par minute vaut par instance de la fonction, pas globalement.
+- **Gemini : un seul vrai essai, de 3 questions.** La qualité n'est pas évaluée. La réponse anglaise sur la vie privée omet qu'en ligne la question part à Google.
 
 - **Dans la barre de saisie, Entrée envoie la question, même sur mobile** : on va à la ligne avec Maj+Entrée seulement.
 
