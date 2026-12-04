@@ -20,7 +20,7 @@ Voix : 🎤 Web Speech en ligne → Whisper tiny (WebAssembly, dans un Web Worke
 
 - **Niveau 3 (cœur, par défaut).** Un classifieur détecte la fiche ou l'intention. Une recherche BM25 sur 3 index (fr, en, ar), avec racines, synonymes et correction des fautes, confirme ce choix. Les deux scores sont fusionnés. Sous un seuil de confiance, l'assistant répond « Je ne suis pas sûr » et propose 3 questions proches.
 - **Niveaux 1 et 2 (facultatifs).** Le navigateur n'envoie que la question et les **identifiants** des 3 fiches. Le serveur relit lui-même le texte des fiches et impose les règles au modèle : 3 phrases au plus, citer `[id]`, sinon `JE_NE_SAIS_PAS`. Toute réponse qui ne cite pas l'une des 3 fiches est rejetée, et c'est la réponse locale qui s'affiche.
-- **Application web progressive (PWA)** installable. Un service worker met en cache les 16 fichiers de l'application dès la première visite. Le serveur (Node.js sans dépendance, ou Netlify Functions) ne sert qu'au mode en ligne.
+- **Application web progressive (PWA)** installable. Un service worker met en cache les 15 fichiers de l'application dès la première visite. Le serveur (Node.js sans dépendance, ou Netlify Functions) ne sert qu'au mode en ligne.
 
 ## 2. Technologies et modèles
 
@@ -52,15 +52,15 @@ Entraînement : `python training/entrainer.py`, en 11 s sur le processeur, sans 
 
 Environnement de test : PC portable Intel Core i5-1235U, **7,7 Go de RAM**, sans carte graphique, Windows 11, Edge, Node.js 22.
 
-| Mesure (153 questions et 129 phrases de conversation, absentes de l'entraînement) | Résultat |
+| Mesure (153 questions et 99 autres phrases, toutes absentes de l'entraînement) | Résultat |
 | --- | --- |
 | Bonne fiche en premier (top-1) : fr / en / ar / total | 88 % / 90 % / 84 % / **88 %** |
 | Bonne fiche parmi les 3 premières (top-3) | **99 %** |
 | Hors sujet → aucune fiche ; phrases sans rapport → « pas sûr » | 20/20 ; 12/12 |
 | Insultes → réponse calme ; insulte → salutation | 28/30 ; **0/30** |
-| Conversation (salutations, merci, au revoir, aide…) | 59/67 |
+| Conversation (salutations, merci, au revoir, aide, insultes…) | 59/67 |
 | Mauvaise fiche donnée avec assurance ; « pas sûr » | 11/153 ; 8/153 |
-| Classifieur + BM25 contre Ollama (10 questions) | 8/10 en 3 ms, contre 4/10 à 7/10 en 3,7 à 4,1 s avec 1,2 Go de mémoire |
+| Classifieur + BM25 contre Ollama (10 questions, 2 passages) | 8/10 en 3 à 5 ms ; Ollama : 4/10 à 7/10 en 3,7 à 4,1 s, avec 1,2 Go de mémoire |
 | Whisper tiny : phrase de 5 s | 2,8 s (fr), 2,1 s (ar), +706 Mo ; chargé en 1,7 s depuis le cache |
 | Gemini, essai réel (4 questions) | bonne fiche citée 4 fois sur 4 ; de 0,5 s à 5,8 s |
 

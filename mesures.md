@@ -13,7 +13,7 @@ Mesures du 3 décembre 2026, sur la branche `main`.
 
 ## Compréhension des questions
 
-Mesurée avec `tests/eval.json`. Ce fichier contient 150 questions (50 par langue), 20 phrases de conversation (salutations, remerciements, au revoir, demandes d'aide) et 20 questions hors sujet. Aucune de ces phrases ne figure dans les données d'entraînement : `training/entrainer.py` le vérifie avant chaque entraînement.
+Mesurée avec `tests/eval.json`. Ce fichier contient aujourd'hui 153 questions (51 par langue) et 99 autres phrases : 67 phrases de conversation (dont 30 insultes), 20 questions hors sujet et 12 phrases sans rapport. Les premières étapes ci-dessous ont été mesurées sur 150 questions, avec 20 phrases de conversation. Aucune de ces phrases ne figure dans les données d'entraînement : `training/entrainer.py` le vérifie avant chaque entraînement.
 
 **Top-1** : l'assistant donne la bonne fiche.
 
@@ -22,13 +22,14 @@ Mesurée avec `tests/eval.json`. Ce fichier contient 150 questions (50 par langu
 | BM25 seul (avant) | 72 % | 74 % | 70 % | 72 % | 0/20 | 13/20 | 31 |
 | Classifieur seul, sans seuil | 76 % | 74 % | 78 % | 76 % | 19/20 | 18/20 | — |
 | Classifieur + BM25 (fusion), avant les nouvelles intentions | 92 % | 90 % | 84 % | 89 % | 19/20 | 20/20 | 8 |
-| **Fusion + insulte, vie privée, comment vas-tu, inconnu (publiée)** | **88 %** | **92 %** | **84 %** | **88 %** | voir plus bas | **20/20** | **9** |
+| Fusion + insulte, vie privée, comment vas-tu, inconnu | 88 % | 92 % | 84 % | 88 % | voir plus bas | 20/20 | 9 |
+| **Publiée (4 décembre, 153 questions, fiche k12 coupée en k12 + k61)** | **88 %** | **90 %** | **84 %** | **88 %** | **59/67** | **20/20** | **11** |
 
 Avec la fusion :
 
 - **Top-3** : 99 %. La bonne fiche est dans la réponse ou parmi les 3 premières classes du classifieur.
-- **Pas de réponse** (« Je ne suis pas sûr ») pour 9 questions sur 150. Dans ce cas, l'assistant propose toujours 3 questions proches.
-- **Interface dans une autre langue que la question** : 85 % des réponses donnent la bonne fiche, dans la langue de la question.
+- **Pas de réponse** (« Je ne suis pas sûr ») pour 8 questions sur 153. Dans ce cas, l'assistant propose toujours 3 questions proches.
+- **Interface dans une autre langue que la question** : 82 % des réponses donnent la bonne fiche, dans la langue de la question.
 
 ### Évolution pendant la boucle d'amélioration
 
@@ -84,7 +85,7 @@ L'objectif était 90 %. La boucle s'est arrêtée à 89 %, au bout des 3 tours p
 
 Méthode :
 
-- **Classifieur** : 4 nouvelles classes, entraînées avec 30 à 40 formulations par langue, fautes comprises. Il y a aussi quelques phrases en hassaniya, à faire relire par un locuteur.
+- **Classifieur** : 4 nouvelles classes, entraînées avec 30 à 40 formulations par langue, fautes comprises. Il y a aussi 40 phrases en hassaniya (salutations, comment vas-tu, insultes, vie privée), à faire relire par un locuteur.
 - **Règle pour les insultes** : si la phrase contient l'un des quelque 80 mots de la liste (search.js, `MOTS_INSULTES`), la réponse ne peut être ni une salutation, ni « comment vas-tu », ni la fiche k01. Pour une expression comme « va te faire » ou « shut up », l'insulte l'emporte toujours. Pour un simple mot, une vraie fiche est gardée : « l'appli est nulle sans internet ? » reçoit k02.
 - **Seuil des insultes** : sans mot de la liste, le classifieur doit être sûr à 0,5 (et non 0,3). Sinon, « salut l'assistant, ça roule ? » était pris pour une insulte.
 - **vie_privee** dit la même chose que la fiche k07 et donne sa source. L'évaluation compte l'une pour l'autre.
@@ -92,26 +93,30 @@ Méthode :
 
 ## Taille
 
-Tailles des fichiers de `dist/`, c'est-à-dire ce qui est publié et mis en cache.
+Tailles des 16 fichiers de `dist/` (sans `voix/`), c'est-à-dire ce qui est publié et mis en cache. Mesure du 4 décembre 2026, après `node scripts/construire.js` ; gzip niveau 9.
 
 | Fichier | Brut | gzip |
 | --- | --- | --- |
-| model.json (classifieur : 4 000 n-grammes, 30 000 poids, 69 classes) | 88,3 Ko | 50,2 Ko |
-| knowledge.json (60 fiches FR/EN/AR + réponses des intentions) | 72,4 Ko | 25,3 Ko |
-| search.js | 24,9 Ko | 9,1 Ko |
-| app.js | 17,7 Ko | 6,0 Ko |
-| icônes PNG 192 et 512 px | 15,1 Ko | 14,0 Ko |
-| style.css, index.html, synonymes.json, classifier.js, sw.js, manifest.json, icon.svg | 19,0 Ko | 7,3 Ko |
-| **Total** (1 Ko = 1 024 octets) | **237,5 Ko** | **114 Ko** |
+| model.json (classifieur : 4 000 n-grammes, 30 000 poids, 70 classes) | 88,3 Ko | 49,5 Ko |
+| knowledge.json (61 fiches FR/EN/AR + réponses des intentions) | 75,7 Ko | 26,5 Ko |
+| app.js (interface, réglages ⚙️, cascade des moteurs) | 35,3 Ko | 11,6 Ko |
+| search.js | 24,9 Ko | 9,2 Ko |
+| voix.js et voix-worker.js (bouton 🎤 ; Whisper lui-même est à part, voir plus bas) | 20,0 Ko | 7,5 Ko |
+| style.css | 12,8 Ko | 3,9 Ko |
+| icônes (PNG 192 et 512 px, SVG) | 8,6 Ko | 7,0 Ko |
+| index.html, synonymes.json, classifier.js, theme.js, sw.js, manifest.json | 19,6 Ko | 8,0 Ko |
+| **Total** (1 Ko = 1 024 octets) | **285,1 Ko** | **123,1 Ko** |
 
-**Ce total dépasse de 19 % la limite de 200 Ko de docs/PLAN.md** (214 Ko avant les nouvelles intentions et le mode IA locale). Les solutions possibles coûtent toutes en précision :
+Les mesures précédentes étaient de 237,5 Ko bruts et 114 Ko gzip le 3 décembre, avant la voix, le thème, le menu ⚙️ et la fiche k61.
+
+**Ce total dépasse de 43 % la limite de 200 Ko de docs/PLAN.md** (214 Ko avant les nouvelles intentions et le mode IA locale). Les deux tiers viennent du modèle et des fiches. Les solutions possibles coûtent toutes en précision :
 
 | Option | Gain de taille | Top-1 |
 | --- | --- | --- |
 | 4 000 n-grammes et 25 000 poids (réglage précédent) | − 10 Ko | 86 % |
 | 3 500 n-grammes et 20 000 poids (avant les nouvelles intentions) | − 24 Ko | 87 % alors |
 
-Le volume réellement téléchargé, une seule fois, est d'environ 114 Ko, car le serveur compresse les fichiers. Ensuite, une question ne fait aucune requête réseau.
+Le volume réellement téléchargé, une seule fois, est d'environ 123 Ko, car le serveur compresse les fichiers. Ensuite, une question ne fait aucune requête réseau.
 
 ## Temps et mémoire
 
@@ -126,22 +131,23 @@ Mesures sur les 190 phrases de l'évaluation, avec Node 22.
 | Chargement : lecture des 3 JSON, index BM25 et décodage du modèle | 33 ms |
 | Mémoire ajoutée par l'index et le modèle | 2,6 Mo |
 | Entraînement complet (`python training/entrainer.py`) | environ 11 s sur le CPU |
+| `repondre()` sur l'évaluation actuelle (`node tests/eval.mjs`, 4 décembre) | médiane 0,26 ms, maximum 1,04 ms |
 
 ## Hors ligne
 
 Mesuré par `node tests/navigateur.mjs`. Le serveur est arrêté et le réseau est coupé dans le navigateur, puis la page est rechargée.
 
 - La page recharge depuis le cache.
-- Le statut affiche « Réseau : coupé ».
-- 12 fichiers sont servis par le service worker, avec 0 requête réseau.
+- L'état affiche « Hors ligne ».
+- 13 fichiers sont servis par le service worker, avec 0 requête réseau (les icônes PNG et voix-worker.js sont en cache, mais pas demandés à ce moment-là).
 - Réponses obtenues hors ligne, interface en français :
 
-| Question | Badge | Réponse |
+| Question | Point | Réponse |
 | --- | --- | --- |
-| hello | Hors ligne | « Hello! I'm the Frugal AI assistant. Ask me about this app, frugal AI, accessibility, digital inclusion or online safety. » |
-| bonjour | Hors ligne | « Bonjour ! Je suis l'assistant Frugal AI. Posez-moi une question sur cette application, l'IA frugale, l'accessibilité, l'inclusion numérique ou la sécurité en ligne. » |
-| السلام عليكم | Hors ligne | « مرحبا! أنا مساعد الذكاء الاصطناعي المقتصد. اسألني عن هذا التطبيق … » |
-| merci | Hors ligne | « Avec plaisir ! Avez-vous une autre question ? » |
+| hello | Local | « Hello! I'm the Frugal AI assistant. Ask me about this app, frugal AI, accessibility, digital inclusion or online safety. » |
+| bonjour | Local | « Bonjour ! Je suis l'assistant Frugal AI. Posez-moi une question sur cette application, l'IA frugale, l'accessibilité, l'inclusion numérique ou la sécurité en ligne. » |
+| السلام عليكم | Local | « مرحبا! أنا مساعد الذكاء الاصطناعي المقتصد. اسألني عن هذا التطبيق … » |
+| merci | Local | « Avec plaisir ! Avez-vous une autre question ? » |
 | quel temps fait-il ? | Hors sujet | « Je ne peux répondre qu'aux questions sur cet assistant, l'IA frugale, l'accessibilité, l'inclusion numérique et la sécurité en ligne. Je n'ai pas d'information fiable sur ce sujet. » |
 
 ## Mode IA générative locale (Ollama, facultatif)
@@ -158,7 +164,7 @@ Commande : `node scripts/mesurer-ollama.mjs --froid`. Les 10 questions viennent 
 | 1re réponse | 12 ms (démarrage du moteur JavaScript) | 3,2 s après préchauffage ; 5,7 s si le modèle n'est pas chargé |
 | Préchauffage au démarrage de `server.js` | — | 3,3 s |
 | Mémoire utilisée | 2,6 Mo (index + modèle) | **1,2 Go** (`ollama ps`, contexte de 4 096 jetons) |
-| Taille téléchargée | 101 Ko (gzip), une seule fois | 986 Mo (modèle) + environ 3,4 Go (installation d'Ollama) |
+| Taille téléchargée | 101 Ko (gzip) le 3 décembre, 123 Ko aujourd'hui, une seule fois | 986 Mo (modèle) + environ 3,4 Go (installation d'Ollama) |
 | Réseau pendant une réponse | aucun | aucun en dehors du PC : 0 connexion d'Ollama hors de 127.0.0.1 |
 | Bonne fiche (10 questions) | **8/10** | 5 réponses rédigées sur 10 ; **4** citent la bonne fiche |
 | Fonctionne sur téléphone ou sur Netlify | oui | non (repli automatique sur classifieur + BM25) |
