@@ -156,6 +156,13 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - En-tête collé en haut : nom ; point d'état (`.statut-pret`, `-coupe`, `-erreur`) + `#reseau` ; FR/EN/AR. Sous 576 px, seul le point est visible.
   - Barre de saisie collée en bas, arrondie, `<textarea>` qui grandit (`field-sizing: content`, ou `majChamp()` dans app.js). Entrée envoie, Maj+Entrée va à la ligne. Deux boutons ronds à **icône SVG seule** : `#parler` (rouge et pulsation pendant l'écoute) et `#envoyer` (rond noir, flèche blanche ; gris et désactivé si le champ est vide). Libellés par `data-ta` (aria-label) et `data-tt` (title). **Ne jamais remettre `data-t` sur ces boutons** : il remplacerait l'icône par du texte.
   - « L'IA réfléchit… », avec avatar ; « IA locale » devient un point violet `#7C3AED`.
+  - **Thème clair / sombre** : bouton rond `#theme` (40 px, icône seule) après FR/EN/AR, lune en clair et soleil en sombre.
+    - Par défaut, le thème suit l'appareil. Après un clic, le choix est gardé dans localStorage (`frugal-ai-theme`) et passe avant celui de l'appareil.
+    - **theme.js** est chargé dans `<head>` **sans defer**, car la CSP interdit le script inline : `data-theme="clair|sombre"` est posé sur `<html>` avant le premier affichage, donc sans flash. Il met aussi à jour les meta `theme-color` et expose `FrugalTheme` (`actuel`, `basculer`, `quandAppareilChange`).
+    - style.css contient deux blocs sombres identiques (media query `:root:not([data-theme="clair"])` et `:root[data-theme="sombre"]`) : **les modifier ensemble**. `light-dark()` n'a pas été utilisé, car il est trop récent pour les vieux téléphones.
+    - Libellés : « Passer en thème sombre / clair », « Switch to dark / light theme », « التبديل إلى الوضع الداكن / الفاتح », et aria-pressed vaut `true` en sombre.
+  - **Icônes et manifest aux nouvelles couleurs** : icon.svg est un carré plein `#0D0D0D` (plus de coins transparents), avec une bulle blanche et un point `#10A37F`. PNG régénérés avec `node scripts/icones.mjs`. manifest.json : `theme_color` et `background_color` à `#FFFFFF`.
+  - **docs/captures/** (versionné) : bureau-fr-clair, bureau-ar-sombre, mobile-fr-clair, mobile-ar-clair, affichés en haut du README. Pour les refaire : `node tests/captures-design.mjs apres`, puis les copier. Le script échoue si la page déborde à l'horizontale.
   - Captures avant/après : `node tests/captures-design.mjs <préfixe>` → `tests/captures/<préfixe>-<bureau|mobile>-<fr|ar>-<clair|sombre>.png`.
   - les 3 suggestions apparaissent en boutons sous « Vous vouliez peut-être demander : » ;
   - « Hors sujet » et « Pas sûr » sont des points (gris, orange) dans la ligne sous la réponse ;
@@ -211,6 +218,15 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - `node --test` : 23 tests (35 sous-tests), dont insultes jamais saluées, vie privée, comment vas-tu, inconnu, oui/non, dont intentions, salutations avec fautes, suggestions, parité Python/JS, `/api/ask` et `/api/etat` avec un faux Ollama (refus, délai, Ollama arrêté, adresse distante refusée), `passages()` ;
   - `node tests/navigateur.mjs` : environ 45 vérifications, avec un faux Ollama (port 11499). Partie 1 : Ollama arrêté. Hors ligne, les 6 phrases « تبا لك », « t'es nul », « you are stupid », « oui » après « هل لديك سؤال آخر؟ », « انت تعرفني », « how are you » sont tapées dans le vrai champ. Partie 1 b : badge IA locale, indicateur, salutation et hors sujet sans appel au modèle, JE_NE_SAIS_PAS, délai de 15 s, Ollama arrêté en cours de route. Hors ligne, 8 salutations sont tapées dans le vrai champ (hello, helo, bonjour, bjr, السلام عليكم, لسلام عليكم, سلام, مرحبا), puis « merci » et « quel temps fait-il ? » ;
   - `node tests/comparer-ollama.mjs --froid` : 10 questions de tests/eval.json, avec le vrai Ollama.
+  - tests/navigateur.mjs vérifie aussi le thème :
+    - icône seule de 40 px ;
+    - un clic change `data-theme` et le fond (#FFFFFF ↔ #212121) ;
+    - le choix est gardé après rechargement et appliqué avant `<body>` (vérifié avec un MutationObserver injecté) ;
+    - libellés et aria-pressed en fr/en/ar ;
+    - Tab puis Entrée, avec focus visible ;
+    - contrastes AA en sombre (micro 6,5:1, Envoyer 16,5:1, bulle 11,3:1, réponse 13,6:1) ;
+    - plus de `#0B6B3A` dans manifest.json ni dans icon.svg ;
+    - les 4 captures de docs/ sont présentes et citées dans le README.
   - `node tests/micro.mjs` (environ 1 min, tout vert) : faux micro d'Edge, qui lit `tests/audio/question-fr.wav` et `question-ar.wav` (voix Windows Julie et Naayf).
     - Passage 1 : en ligne, au clic. Whisper n'est pas chargé au démarrage ; progression avec la taille ; « Je transcris… » ; texte dans le champ, puis question envoyée ; début de phrase gardé ; réponse k02 ; fichiers en cache.
     - Passage 2 : serveur arrêté et réseau coupé, en arabe, avec Ctrl+Espace. Whisper est choisi tout seul et chargé depuis le cache, sans « téléchargement ».
@@ -219,6 +235,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 ## Règles techniques à retenir
 
 - **Une fois par clone** : `git config core.hooksPath .githooks`, pour que VERSION se recalcule à chaque commit.
+- **Données gardées dans localStorage** : la langue (`frugal-ai-langue`) et le thème (`frugal-ai-theme`), rien d'autre.
 - **Ajouter un fichier servi** dans `FICHIERS` (sw.js) **et** dans `PUBLICS` (server.js). Exception : les fichiers de `voix/`, qui sont servis par `fichierVoix()` et mis en cache seulement au premier appui sur 🎤.
 - **Whisper** : la liste et les versions sont figées dans `scripts/telecharger-voix.mjs`. Ne jamais charger Whisper au démarrage. Ne jamais garder l'audio (pas de Blob gardé, pas de cache, pas de journal).
 - **Si icon.svg change** : `node scripts/icones.mjs`.
@@ -244,7 +261,6 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 
 ## Bugs et limites connus
 
-- **Ancienne palette encore dans manifest.json et icon.svg** (vert `#0B6B3A`, sable, or). Ils n'ont pas été touchés, car la refonte ne portait que sur index.html, style.css et app.js. L'écran de démarrage de l'application installée garde donc l'ancien vert.
 - **Dans la barre de saisie, Entrée envoie la question, même sur mobile** : on va à la ligne avec Maj+Entrée seulement.
 
 - **Voix : Whisper tiny fait des fautes**, surtout en arabe : « حالي عمل المساعدة وبدون الانترنت » pour « هل يعمل المساعد بدون إنترنت؟ ». La fiche obtenue reste la bonne. Testé seulement avec 2 phrases de synthèse, pas avec de vraies voix. Le hassaniya n'est pas reconnu.
@@ -269,6 +285,5 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - **Test Wi-Fi coupé avec Ollama pas fait en vrai.** Seule l'absence de connexion d'Ollama hors de 127.0.0.1 a été vérifiée. À faire à la main (README).
 - **Pas encore vérifié sur un vrai téléphone** : le mode avion et l'installation sur Android.
 - **Voix arabe** : beaucoup de téléphones n'ont pas de voix arabe locale ; le bouton Écouter y est alors caché.
-- **Icône iOS** : `apple-touch-icon` a des coins transparents.
 - **Page AFNOR (k12)** : la page boutique ne propose qu'une « consultation libre ». Le téléchargement gratuit est annoncé sur https://www.afnor.org/actualites/referentiel-pour-mesurer-et-reduire-impact-environnemental-de-ia/
 - **Fiche k56 (Mauritanie)** : seules la capitale et la langue officielle ont été vérifiées. Aucun chiffre de population n'est donné.

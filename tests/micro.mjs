@@ -76,7 +76,7 @@ async function session(wav, url, { horsLigne }) {
   if (horsLigne) await cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   etape('chargement de la page');
   await cdp('Page.navigate', { url });
-  await jusqua(`!document.getElementById('parler').disabled`, 10000);
+  await jusqua(`!!document.getElementById('parler') && !document.getElementById('parler').disabled`, 10000);
   await jusqua(`!!navigator.serviceWorker.controller`, 10000);
   return { nav, ws, js, jusqua, cdp, infos };
 }

@@ -11,6 +11,8 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Sans defer : applique le thème choisi avant le premier affichage (pas de flash). -->
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,6 +30,9 @@
         <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
         <button type="button" data-lang="ar" lang="ar" aria-label="العربية">AR</button>
       </div>
+      <button type="button" id="theme" class="icone theme" aria-pressed="false" aria-label="Passer en thème sombre" title="Passer en thème sombre">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
     </div>
   </header>
 

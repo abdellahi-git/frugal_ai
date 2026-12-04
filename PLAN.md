@@ -143,6 +143,7 @@ Règles de design :
 - Boutons à icône seule : `aria-label` et `title` dans les 3 langues, focus visible.
 - Arabe : `dir="rtl"` sur la page, propriétés CSS logiques (`inline-start`…).
 - Animations coupées sous `prefers-reduced-motion`.
+- Thème : celui de l'appareil par défaut ; le bouton lune / soleil de l'en-tête le force (`data-theme` sur `<html>`, gardé dans localStorage, appliqué par theme.js avant l'affichage).
 - Images et icônes en SVG uniquement.
 
 ## 5. Plan de la nuit (seul)

@@ -65,6 +65,8 @@ for (const [ecran, taille] of Object.entries(ECRANS)) {
       // Le champ montre un début de question, pour voir la barre de saisie remplie.
       await js(`(() => { const c = document.getElementById('question'); c.value = ${JSON.stringify(langue === 'fr' ? 'Comment installer' : 'كيف أثبت')}; c.dispatchEvent(new Event('input')); c.blur(); window.scrollTo(0, document.body.scrollHeight); })()`);
       await attendre(300);
+      const debord = await js(`document.documentElement.scrollWidth - document.documentElement.clientWidth`);
+      if (debord > 0) { console.error(`  ✗ ${ecran} ${langue} ${theme} : la page déborde de ${debord} px à l'horizontale`); process.exitCode = 1; }
       const nom = `${PREFIXE}-${ecran}-${langue}-${theme}.png`;
       const { data } = await cdp('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(CAPTURES, nom), Buffer.from(data, 'base64'));
@@ -73,4 +75,4 @@ for (const [ecran, taille] of Object.entries(ECRANS)) {
   }
 }
 ws.close();
-fin(0);
+fin(process.exitCode || 0);

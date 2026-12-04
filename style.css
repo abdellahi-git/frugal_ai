@@ -21,8 +21,10 @@
   --mode-coupe: #D97706;
   --rayon: 24px;
 }
+/* Sombre : selon l'appareil, sauf si l'utilisateur a choisi « clair » (data-theme, voir theme.js) ;
+   ou forcé par data-theme="sombre". Les deux blocs doivent rester identiques. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="clair"]) {
     --fond: #212121;
     --surface: #2F2F2F;
     --survol: #3A3A3A;
@@ -37,6 +39,22 @@
     --mode-incertain: #F59E0B;
   }
 }
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+  --fond: #212121;
+  --surface: #2F2F2F;
+  --survol: #3A3A3A;
+  --texte: #ECECEC;
+  --texte-2: #B4B4B4;
+  --bord: #3A3A3A;
+  --focus: #10A37F;
+  --bouton: #ECECEC;
+  --bouton-texte: #0D0D0D;
+  --inactif: #4A4A4A;
+  --mode-ia-locale: #A78BFA;
+  --mode-incertain: #F59E0B;
+}
+:root[data-theme="clair"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -96,8 +114,9 @@ button:disabled { cursor: not-allowed; }
   padding: 0.5rem 1rem;
   background: var(--fond);
 }
-.marque { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
-.entete-droite { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.marque { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.entete-droite { flex: none; display: flex; align-items: center; gap: 0.75rem; max-width: 100%; }
+.theme { flex: none; }
 
 .statut {
   display: flex;
@@ -105,6 +124,7 @@ button:disabled { cursor: not-allowed; }
   gap: 0.4rem;
   margin: 0;
   min-width: 0;
+  max-width: min(22rem, 30vw); /* texte coupé par « … » sur les écrans moyens ; les lecteurs d’écran lisent tout */
   color: var(--texte-2);
   font-size: 0.8125rem;
 }
@@ -320,6 +340,7 @@ button:disabled { cursor: not-allowed; }
   .intro { margin-top: 6vh; font-size: 1.3rem; }
   .assistant { padding-inline: 0.75rem; }
   .entete { padding-inline: 0.75rem; gap: 0.5rem; }
+  .entete-droite { gap: 0.4rem; }
   .marque { font-size: 0.95rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .langues button { padding: 0 0.4rem; }
   .message-vous { max-width: 88%; }

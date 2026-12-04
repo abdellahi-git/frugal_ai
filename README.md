@@ -1,8 +1,18 @@
 # Assistant Frugal AI
 
+| Bureau, français, thème clair | Bureau, arabe, thème sombre |
+| --- | --- |
+| ![Conversation en français sur ordinateur, thème clair : réponse sourcée, puis « Je ne suis pas sûr » avec 3 questions proposées](docs/captures/bureau-fr-clair.png) | ![La même conversation en arabe, de droite à gauche, en thème sombre](docs/captures/bureau-ar-sombre.png) |
+
+| Mobile, français, thème clair | Mobile, arabe, thème clair |
+| --- | --- |
+| <img src="docs/captures/mobile-fr-clair.png" width="300" alt="Conversation en français sur un téléphone de 360 px, barre de saisie en bas"> | <img src="docs/captures/mobile-ar-clair.png" width="300" alt="Conversation en arabe sur un téléphone de 360 px, de droite à gauche"> |
+
 Assistant léger qui répond en français, en anglais et en arabe, **avec ou sans Internet**, et cite la source de chaque réponse. Projet de la Nuit de l'Info 2026, défi Frugal AI Challenge (FST, Université de Nouakchott).
 
 Par défaut, tout est calculé dans le navigateur : un petit classifieur (79 Ko) et une recherche BM25 sur 60 fiches sourcées. Une réponse prend moins de 3 ms et l'application complète pèse 101 Ko compressée. Les chiffres sont dans [mesures.md](mesures.md).
+
+Le thème suit celui de l'appareil. Le bouton lune / soleil de l'en-tête le change, et ce choix est gardé sur l'appareil.
 
 ## Lancer l'application
 

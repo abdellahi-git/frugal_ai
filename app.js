@@ -6,6 +6,7 @@
   var TEXTES = {
     fr: {
       titre: 'Assistant Frugal AI', aller: 'Aller à la question', choixLangue: 'Choisir la langue',
+      versSombre: 'Passer en thème sombre', versClair: 'Passer en thème clair',
       badgeTitre: 'Les réponses sont calculées sur votre appareil, sans Internet.',
       intro: 'Posez une question. La réponse est calculée sur votre appareil, même sans Internet.',
       conversation: 'Conversation', suggestionsLabel: 'Questions proposées',
@@ -30,6 +31,7 @@
     },
     en: {
       titre: 'Frugal AI Assistant', aller: 'Skip to the question', choixLangue: 'Choose the language',
+      versSombre: 'Switch to dark theme', versClair: 'Switch to light theme',
       badgeTitre: 'Answers are computed on your device, without Internet.',
       intro: 'Ask a question. The answer is computed on your device, even without Internet.',
       conversation: 'Conversation', suggestionsLabel: 'Suggested questions',
@@ -54,6 +56,7 @@
     },
     ar: {
       titre: 'مساعد الذكاء الاصطناعي المقتصد', aller: 'انتقل إلى السؤال', choixLangue: 'اختر اللغة',
+      versSombre: 'التبديل إلى الوضع الداكن', versClair: 'التبديل إلى الوضع الفاتح',
       badgeTitre: 'تُحسب الإجابات على جهازك، بدون إنترنت.',
       intro: 'اطرح سؤالا. تُحسب الإجابة على جهازك، حتى بدون إنترنت.',
       conversation: 'المحادثة', suggestionsLabel: 'أسئلة مقترحة',
@@ -82,7 +85,9 @@
   var ICONES = {
     avatar: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1"/><circle cx="12" cy="12" r="2.2"/>',
     lire: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
-    arreter: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>'
+    arreter: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
+    lune: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+    soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
   };
   function icone(nom) {
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -98,7 +103,7 @@
     a.appendChild(icone('avatar'));
     return a;
   }
-  var CLE_LANGUE = 'frugal-ai-langue'; // seule donnée gardée : le choix de langue
+  var CLE_LANGUE = 'frugal-ai-langue'; // données gardées : le choix de langue, et celui du thème (theme.js)
 
   var racine = document.documentElement;
   var fil = document.getElementById('fil');
@@ -141,6 +146,7 @@
     });
     afficherSuggestions();
     afficherReseau();
+    majTheme();
     try { localStorage.setItem(CLE_LANGUE, l); } catch (e) { /* stockage bloqué : sans gravité */ }
   }
 
@@ -383,6 +389,27 @@
       synthese.speak(u);
     });
     return b;
+  }
+
+  /* Thème clair / sombre (theme.js) : soleil en sombre, lune en clair ; le libellé dit ce que fait le clic. */
+  var boutonTheme = document.getElementById('theme');
+  function majTheme() {
+    if (!boutonTheme || !window.FrugalTheme) return;
+    var sombre = window.FrugalTheme.actuel() === 'sombre';
+    var libelle = sombre ? T().versClair : T().versSombre;
+    boutonTheme.setAttribute('aria-pressed', String(sombre));
+    boutonTheme.setAttribute('aria-label', libelle);
+    boutonTheme.title = libelle;
+    var svg = icone(sombre ? 'soleil' : 'lune');
+    svg.setAttribute('width', '20');
+    svg.setAttribute('height', '20');
+    boutonTheme.replaceChildren(svg);
+  }
+  if (boutonTheme && window.FrugalTheme) {
+    boutonTheme.addEventListener('click', function () { window.FrugalTheme.basculer(); majTheme(); });
+    window.FrugalTheme.quandAppareilChange(majTheme);
+  } else if (boutonTheme) {
+    boutonTheme.hidden = true;
   }
 
   /* Démarrage */

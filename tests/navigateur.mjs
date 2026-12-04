@@ -171,11 +171,11 @@ try {
   await cdp('Page.reload');
   await jusqua(`!document.getElementById('question').disabled`);
   const ordre = [];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 10; i++) {
     await touche('Tab');
     ordre.push(await js(`(e => e.id || e.dataset.lang || e.className || e.textContent.slice(0, 20))(document.activeElement)`));
   }
-  verifier(ordre[0] === 'saut' && ordre.slice(1, 4).join() === 'fr,en,ar' && ordre.includes('question'), 'ordre clavier : ' + ordre.join(' → '));
+  verifier(ordre[0] === 'saut' && ordre.slice(1, 5).join() === 'fr,en,ar,theme' && ordre.includes('question'), 'ordre clavier : ' + ordre.join(' → '));
   // Champ : le focus est montré par le bord de la barre de saisie (vert) ; boutons : contour vert.
   verifier(await js(`document.activeElement.id === 'question' && ['rgb(13, 138, 107)', 'rgb(16, 163, 127)'].includes(getComputedStyle(document.getElementById('formulaire')).borderTopColor)`),
     'focus visible sur le champ : bord vert de la barre de saisie (#0D8A6B en clair, #10A37F en sombre)');
@@ -218,6 +218,80 @@ try {
     '« 🔊 Lire » lit la réponse en fr-FR');
   verifier(lecture.pendant === 'true/Arrêter la lecture' && lecture.apres === 'false/Lire', 'deuxième appui : arrêt');
   console.log('    voix locales (hors ligne) :', lecture.voix.join(', ') || 'aucune');
+
+  // Thème clair / sombre (theme.js + bouton dans l'en-tête)
+  const FONDS = { clair: 'rgb(255, 255, 255)', sombre: 'rgb(33, 33, 33)' };
+  const etatTheme = () => js(`(() => { const b = document.getElementById('theme');
+    return { theme: document.documentElement.dataset.theme || '', fond: getComputedStyle(document.body).backgroundColor,
+      label: b.getAttribute('aria-label'), titre: b.title, presse: b.getAttribute('aria-pressed') }; })()`);
+  verifier(await js(`(() => { const b = document.getElementById('theme'), r = b && b.getBoundingClientRect();
+    return !!b && r.width >= 40 && r.height >= 40 && !b.textContent.trim() && b.querySelectorAll('svg').length === 1; })()`),
+    'bouton thème : icône seule, 40 × 40 px au moins');
+  let t0 = await etatTheme();
+  const initial = t0.fond === FONDS.sombre ? 'sombre' : 'clair', autre = initial === 'sombre' ? 'clair' : 'sombre';
+  await js(`document.getElementById('theme').click()`);
+  let t1 = await etatTheme();
+  verifier(t1.theme === autre && t1.fond === FONDS[autre], `clic : data-theme="${autre}", fond ${t0.fond} → ${t1.fond}`);
+  const libelleAttendu = { fr: ['Passer en thème sombre', 'Passer en thème clair'], en: ['Switch to dark theme', 'Switch to light theme'],
+    ar: ['التبديل إلى الوضع الداكن', 'التبديل إلى الوضع الفاتح'] };
+  const libellesTheme = [];
+  for (const l of ['fr', 'en', 'ar']) {
+    await js(`document.querySelector('[data-lang=${l}]').click()`);
+    for (let k = 0; k < 2; k++) {
+      const e = await etatTheme(), sombre = e.theme === 'sombre';
+      libellesTheme.push(e.label === libelleAttendu[l][sombre ? 1 : 0] && e.titre === e.label && e.presse === String(sombre));
+      await js(`document.getElementById('theme').click()`);
+    }
+  }
+  await js(`document.querySelector('[data-lang=fr]').click()`);
+  verifier(libellesTheme.length === 6 && libellesTheme.every(Boolean), 'aria-label, title et aria-pressed du bouton thème corrects en FR, EN, AR, dans les deux thèmes');
+  // Choix gardé après rechargement, appliqué avant le premier affichage (avant même que <body> existe).
+  // Les 6 clics ci-dessus ramènent au thème « autre ».
+  const { identifier: espion } = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `new MutationObserver((m, o) => {
+    if (document.body) { window.__themeAvantBody = document.documentElement.dataset.theme || ''; o.disconnect(); } }).observe(document, { childList: true, subtree: true });` });
+  await cdp('Page.reload');
+  await attendre(300);
+  await jusqua(`!!document.getElementById('question') && !document.getElementById('question').disabled`);
+  const recharge = await js(`({ avantBody: window.__themeAvantBody, garde: localStorage.getItem('frugal-ai-theme'),
+    fond: getComputedStyle(document.body).backgroundColor, tete: !!document.querySelector('head > script[src="theme.js"]:not([defer]):not([async])') })`);
+  await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier: espion });
+  verifier(recharge.garde === autre && recharge.avantBody === autre && recharge.fond === FONDS[autre] && recharge.tete,
+    `après rechargement : thème « ${autre} » gardé (frugal-ai-theme), appliqué avant <body> par theme.js dans <head> sans defer`);
+  // Clavier : Tab depuis le bouton AR, puis Entrée.
+  await js(`document.querySelector('[data-lang=ar]').focus()`);
+  await touche('Tab');
+  const focusTheme = await js(`document.activeElement.id === 'theme' && getComputedStyle(document.activeElement).outlineStyle !== 'none'`);
+  await touche('Enter');
+  t1 = await etatTheme();
+  verifier(focusTheme && t1.theme === initial && t1.fond === FONDS[initial], 'clavier : Tab jusqu’au bouton thème (focus visible), Entrée → thème changé');
+  // Sombre forcé : micro, Envoyer et bulles lisibles (AA).
+  if (t1.theme !== 'sombre') await js(`document.getElementById('theme').click()`);
+  await js(`(() => { const c = document.getElementById('question'); c.value = 'test'; c.dispatchEvent(new Event('input')); })()`);
+  await demander('Bonjour');
+  const contrastes = await js(`(() => {
+    const rgb = c => c.match(/[\\d.]+/g).slice(0, 3).map(Number);
+    const L = c => { const v = rgb(c).map(x => x / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const ratio = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const cs = id => getComputedStyle(typeof id === 'string' ? document.getElementById(id) : id);
+    const c = document.getElementById('question'); c.value = 'test'; c.dispatchEvent(new Event('input'));
+    const barre = cs('formulaire').backgroundColor, bulle = document.querySelector('.message-vous');
+    const r = { micro: ratio(cs('parler').color, barre), envoyer: ratio(cs('envoyer').color, cs('envoyer').backgroundColor),
+      bulle: ratio(cs(bulle).color, cs(bulle).backgroundColor), reponse: ratio(cs(document.querySelector('.message-assistant .texte')).color, cs(document.body).backgroundColor) };
+    c.value = ''; c.dispatchEvent(new Event('input'));
+    return Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v * 100) / 100]));
+  })()`);
+  verifier(await js(`document.documentElement.dataset.theme === 'sombre'`) && Object.values(contrastes).every(v => v >= 4.5),
+    'thème sombre : contrastes AA ' + JSON.stringify(contrastes));
+  await js(`localStorage.removeItem('frugal-ai-theme'); delete document.documentElement.dataset.theme;`);
+
+  // Finitions : nouvelles couleurs partout, captures dans docs/ et README.
+  const ancien = /#0B6B3A/i;
+  verifier(!ancien.test(fs.readFileSync(path.join(RACINE, 'manifest.json'), 'utf8')) && !ancien.test(fs.readFileSync(path.join(RACINE, 'icon.svg'), 'utf8')),
+    'manifest.json et icon.svg sans l’ancien vert #0B6B3A');
+  const CAPTURES_DOC = ['bureau-fr-clair.png', 'bureau-ar-sombre.png', 'mobile-fr-clair.png', 'mobile-ar-clair.png'];
+  const readme = fs.readFileSync(path.join(RACINE, 'README.md'), 'utf8');
+  verifier(CAPTURES_DOC.every(f => fs.existsSync(path.join(RACINE, 'docs', 'captures', f)) && readme.includes('docs/captures/' + f)),
+    'les 4 captures de docs/captures/ existent et sont dans le README');
 
   // Voix simulées : FR locale (écrite fr_FR comme sur Android) + FR distante, EN distante seulement, aucune AR.
   const { identifier } = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
