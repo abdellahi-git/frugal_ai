@@ -297,6 +297,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
   - `tests/` : tests automatiques seulement ;
   - `scripts/` : construire.js, version.js, telecharger-voix.mjs, icones.mjs, **captures.mjs**, **mesurer-ollama.mjs** et **essai-gemini.mjs** (la vraie clé ; à lancer à la main seulement) ;
   - `docs/` : captures/ et PLAN.md.
+- **FICHE-TECHNIQUE.md** (racine, pour le jury) : architecture, modèles, frugalité, résultats, vie privée, limites. **FICHE-TECHNIQUE.pdf** est généré par `node scripts/fiche-pdf.mjs` (Edge sans interface, A4) ; le script échoue au-delà de 2 pages (2 pages le 4 décembre). **Après un changement de chiffres dans mesures.md, mettre à jour la fiche et relancer le script.**
   - dist/ contient uniquement les 16 fichiers de FICHIERS (sw.js), plus voix/.
 
 - **Une fois par clone** : `git config core.hooksPath .githooks`, pour que VERSION se recalcule à chaque commit.
@@ -323,7 +324,7 @@ Un lien vers une démonstration en ligne peut également être fourni, sans êtr
 - Pages principales de l'application du sujet national (4 au plus), puis y brancher le module.
 - Créer le dépôt GitHub, pousser, connecter Netlify. Puis tester en vrai en mode avion sur un téléphone, et installer l'application sur Android.
 - Phase 4, mode en ligne : `/api/ask` en Netlify Function (`netlify/functions/`), avec la clé API dans les variables d'environnement Netlify.
-- Phase 6 : README.md, FICHE-TECHNIQUE.md, vidéo de 3 minutes. mesures.md existe déjà, et sera à compléter avec le téléphone et Lighthouse.
+- Phase 6 : vidéo de 3 minutes (README.md et FICHE-TECHNIQUE.md/.pdf sont faits). mesures.md existe déjà, et sera à compléter avec le téléphone et Lighthouse.
 - Faire relire les phrases en hassaniya et les textes arabes par un locuteur.
 
 ## Bugs et limites connus

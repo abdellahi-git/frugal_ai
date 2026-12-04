@@ -1,5 +1,7 @@
 # Assistant Frugal AI
 
+**Fiche technique pour le jury (2 pages) : [FICHE-TECHNIQUE.md](FICHE-TECHNIQUE.md) · [PDF](FICHE-TECHNIQUE.pdf).** Mesures détaillées : [mesures.md](mesures.md).
+
 ## Structure du dépôt
 
 | Dossier | Rôle |
@@ -7,7 +9,7 @@
 | `/` (racine) | L'application publiée (index.html, app.js, search.js, classifier.js, voix.js, sw.js, knowledge.json, model.json…), plus le serveur local (server.js, ia-commune.cjs), [mesures.md](mesures.md) et la [fiche technique](FICHE-TECHNIQUE.md) |
 | `training/` | Entraînement du classifieur (`entrainer.py`) et ses données (`training/data/` : fiches et intentions) → produit model.json et knowledge.json |
 | `tests/` | Tests automatiques (`node --test`, navigateur, micro), évaluation (`eval.json`) |
-| `scripts/` | Build Netlify (`construire.js`), VERSION, téléchargement de Whisper, icônes, captures, mesures Ollama, essai réel de Gemini |
+| `scripts/` | Build Netlify (`construire.js`), VERSION, téléchargement de Whisper, icônes, captures, mesures Ollama, essai réel de Gemini, PDF de la fiche technique (`fiche-pdf.mjs`) |
 | `netlify/` | Functions `/api/ask` et `/api/etat` (mode en ligne) |
 | `docs/` | Captures d'écran, plan de travail (PLAN.md) |
 
